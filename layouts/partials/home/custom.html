@@ -6,7 +6,9 @@
 
 <div class="homepage-custom landing-body">
   {{ if .Params.rawBody }}
-    {{ .RawContent | safeHTML }}
+    {{ $body := .RawContent }}
+    {{ $recentWriting := partial "home/recent-writing.html" . }}
+    {{ strings.Replace $body "<!-- recent-writing -->" $recentWriting 1 | safeHTML }}
   {{ else }}
     {{ .Content }}
   {{ end }}

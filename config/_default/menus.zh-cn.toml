@@ -23,6 +23,14 @@
   name = "文章"
   weight = 20
   pageRef = "articles"
+[[main]]
+  name = "关于"
+  pageRef = "about"
+  weight = 30
+[[main]]
+  name = "终端之外"
+  pageRef = "others"
+  weight = 40
 
 # 子导航：指向最新发表的文章（换文章就改这里）
 [[subnavigation]]
@@ -30,15 +38,6 @@
   pageRef = "articles/nl2sql-agent-eval-measurement-validity"
   weight = 10
 
-# [[main]]
-#   name = "关于"
-#   pageRef = "about"
-#   weight = 30
-
-# [[main]]
-#   name = "其他"
-#   pageRef = "others"
-#   weight = 40
 
 # =============== main ================
 [[main]]

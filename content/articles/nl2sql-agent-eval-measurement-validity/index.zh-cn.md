@@ -5,6 +5,8 @@ draft: false
 summary: "NL2SQL Agent是一个把自然语言问题翻译成SQL查询的对话Agent，核心设计是“在信息不足时先追问，模拟真实的人类互动”，而不是硬给一个答案。在过去的一年中，harness这个概念愈发盛行、模型能力越来越强，这也催生了我的一个疑问：我当时做的NL2SQL Agent是否真的存在**追问优势**？因而诞生了针对NL2SQL Agent的评测设计与evaluation。从结论来说，检索是唯一的数量级增益。而检索的本质是对文本的数据处理，也就是说，在单轮会话的场景中，Agent的价值几乎都来自文本数据工程。"
 tags: ["NL2SQL", "评测", "LLM Agent", "RAG"]
 categories: ["Engineering"]
+authorship: "AI 协作"
+topic: "技术"
 showWordCount: true
 showReadingTime: true
 showSummary: true

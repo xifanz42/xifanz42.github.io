@@ -1,0 +1,5 @@
+{{- $articles := where site.RegularPages "Section" "articles" -}}
+{{- $articles = where $articles "Draft" false -}}
+{{- range first 3 $articles -}}
+<li><a href="{{ .RelPermalink }}"><span>{{ .Date.Format "2006·01" }}</span><strong>{{ .Title }}</strong><small>{{ if eq site.Language.Lang "zh-cn" }}{{ if eq .Params.authorship "AI-collaborated" }}AI 协作{{ else }}人工撰写{{ end }} · {{ if eq .Params.topic "Tech" }}技术{{ else }}个人{{ end }}{{ else }}{{ .Params.authorship | default "Human-written" }} · {{ .Params.topic | default "Tech" }}{{ end }}</small><b aria-hidden="true">↗</b></a></li>
+{{- end -}}

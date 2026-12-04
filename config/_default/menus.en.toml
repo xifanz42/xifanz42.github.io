@@ -28,6 +28,14 @@
   name = "Articles"
   weight = 20
   pageRef = "articles"
+[[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 30
+[[main]]
+  name = "Outside the Terminal"
+  pageRef = "others"
+  weight = 40
 
 # Sub-navigation: points at the latest article (swap here to feature another one)
 [[subnavigation]]
@@ -35,15 +43,6 @@
   pageRef = "articles/nl2sql-agent-eval-measurement-validity"
   weight = 10
 
-# [[main]]
-#   name = "About"
-#   pageRef = "about"
-#   weight = 30
-
-# [[main]]
-#   name = "Others"
-#   pageRef = "others"
-#   weight = 40
 
 # =============== main ================
 [[main]]

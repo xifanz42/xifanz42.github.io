@@ -34,6 +34,8 @@ enableEmoji = true
   category = "categories"
   author = "authors"
   series = "series"
+  authorship = "authorship"
+  topic = "topic"
 
 [sitemap]
   changefreq = 'daily'
