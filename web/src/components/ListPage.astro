@@ -76,10 +76,15 @@ const altPath = withLang(altLang(lang), `/${section}/`);
     </section>
 
     <div class={`card-grid${section === 'articles' ? ' single' : ''}`}>
-      {entries.map((entry) => (
+      {entries.map((entry) => {
+        const href =
+          section === 'portfolio' && entry.data.urlSlug === 'leadx-case-study'
+            ? withLang(lang, '/work/leadx/')
+            : withLang(lang, `/${section}/${entry.data.urlSlug}/`);
+        return (
         <a
           class="inner-card glass"
-          href={withLang(lang, `/${section}/${entry.data.urlSlug}/`)}
+          href={href}
         >
           {entry.data.featuredImage && section === 'portfolio' && (
             <img
@@ -106,7 +111,8 @@ const altPath = withLang(altLang(lang), `/${section}/`);
             </div>
           )}
         </a>
-      ))}
+        );
+      })}
     </div>
 
     <SiteFooter lang={lang} />

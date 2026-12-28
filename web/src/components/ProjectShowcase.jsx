@@ -73,7 +73,7 @@ const PROJECT_DATA = {
         'Deterministic UUIDv5 keys for cross-source entity resolution, and trial-lead distribution moved into the database.',
         '53 migrations, 30 tables, 24 RPCs, 50+ row-level security policies. 12,388 license records, 732 real user actions, 31 companies delivered.',
       ],
-      href: '/portfolio/leadx-case-study/',
+      href: '/work/leadx/',
       nodes: {
         parent: 'Parent',
         investor: 'Investor',
@@ -101,7 +101,7 @@ const PROJECT_DATA = {
         '使用确定性的 UUIDv5 键进行跨来源实体解析，并将试用线索分发迁入数据库。',
         '53 次迁移、30 张表、24 个 RPC、50 多条行级安全策略；12,388 条牌照数据、732 次真实用户操作、交付 31 家公司。',
       ],
-      href: '/zh-cn/portfolio/leadx-case-study/',
+      href: '/zh-cn/work/leadx/',
       nodes: {
         parent: '母公司',
         investor: '投资方',
