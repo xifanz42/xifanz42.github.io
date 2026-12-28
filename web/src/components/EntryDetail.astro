@@ -57,7 +57,7 @@ const sectionLabel =
 
   <main class:list={['page-main', !isStory && 'wrap', isStory && 'story-main']}>
     {isStory ? (
-      <Nl2SqlArticle entry={entry} lang={lang}>
+      <Nl2SqlArticle entry={entry} lang={lang} headings={headings}>
         <Content slot="paper" />
       </Nl2SqlArticle>
     ) : (

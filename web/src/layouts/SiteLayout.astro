@@ -135,6 +135,27 @@ const isProd = import.meta.env.PROD;
     </div>
 
     <script is:inline define:vars={{ storageKey: SITE.langStorageKey }}>
+      // Hide the topbar while scrolling down; bring it back on scroll up or keyboard focus.
+      const topbar = document.querySelector('.topbar');
+      if (topbar) {
+        let lastY = window.scrollY;
+        let ticking = false;
+        const updateTopbar = () => {
+          ticking = false;
+          const y = window.scrollY;
+          if (Math.abs(y - lastY) < 6) return;
+          topbar.classList.toggle('away', y > lastY && y > 240);
+          lastY = y;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateTopbar);
+          }
+        }, { passive: true });
+        topbar.addEventListener('focusin', () => topbar.classList.remove('away'));
+      }
+
       document.addEventListener('click', (event) => {
         const langLink = event.target.closest('[data-set-lang]');
         if (langLink) {
@@ -163,7 +184,7 @@ const isProd = import.meta.env.PROD;
       // Image zoom lightbox inside prose
       const lightbox = document.getElementById('img-lightbox');
       const lbImg = lightbox?.querySelector('img');
-      document.querySelectorAll('.prose img').forEach((img) => {
+      document.querySelectorAll('.prose:not(.paper-prose) img').forEach((img) => {
         img.addEventListener('click', () => {
           if (!lightbox || !lbImg) return;
           lbImg.src = img.currentSrc || img.src;
