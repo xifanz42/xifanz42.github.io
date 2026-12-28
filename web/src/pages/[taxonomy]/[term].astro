@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import TaxonomyTerm from '../../components/TaxonomyTerm.astro';
+import {
+  TAXONOMY_META,
+  buildTaxonomyMap,
+  withLang,
+  type IndexableEntry,
+  type TaxonomyKey,
+} from '../../lib/site';
+
+export async function getStaticPaths() {
+  const portfolio = await getCollection('portfolio', (e) => e.data.lang === 'en' && !e.data.draft);
+  const articles = await getCollection('articles', (e) => e.data.lang === 'en' && !e.data.draft);
+  const all: IndexableEntry[] = [
+    ...portfolio.map((e) => ({
+      section: 'portfolio' as const,
+      slug: e.data.urlSlug,
+      lang: e.data.lang,
+      title: e.data.title,
+      date: e.data.date,
+      summary: e.data.summary,
+      url: withLang('en', `/portfolio/${e.data.urlSlug}/`),
+      featuredImage: e.data.featuredImage,
+      tags: e.data.tags,
+      categories: e.data.categories,
+      authorship: e.data.authorship,
+      topic: e.data.topic,
+      series: e.data.series,
+      authors: e.data.authors,
+    })),
+    ...articles.map((e) => ({
+      section: 'articles' as const,
+      slug: e.data.urlSlug,
+      lang: e.data.lang,
+      title: e.data.title,
+      date: e.data.date,
+      summary: e.data.summary,
+      url: withLang('en', `/articles/${e.data.urlSlug}/`),
+      featuredImage: e.data.featuredImage,
+      tags: e.data.tags,
+      categories: e.data.categories,
+      authorship: e.data.authorship,
+      topic: e.data.topic,
+      series: e.data.series,
+      authors: e.data.authors,
+    })),
+  ];
+
+  const paths = [];
+  for (const taxonomy of Object.keys(TAXONOMY_META) as TaxonomyKey[]) {
+    for (const bucket of buildTaxonomyMap(all, taxonomy)) {
+      paths.push({
+        params: { taxonomy, term: bucket.slug },
+        props: { taxonomy, term: bucket.term, items: bucket.items },
+      });
+    }
+  }
+  return paths;
+}
+
+const { taxonomy, term, items } = Astro.props;
+---
+<TaxonomyTerm taxonomy={taxonomy} term={term} items={items} lang="en" />

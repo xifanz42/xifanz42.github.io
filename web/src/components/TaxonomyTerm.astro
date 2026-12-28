@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import {
+  TAXONOMY_META,
+  altLang,
+  formatDateShort,
+  withLang,
+  type IndexableEntry,
+  type Lang,
+  type TaxonomyKey,
+} from '../lib/site';
+
+interface Props {
+  taxonomy: TaxonomyKey;
+  term: string;
+  items: IndexableEntry[];
+  lang: Lang;
+}
+
+const { taxonomy, term, items, lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const meta = TAXONOMY_META[taxonomy];
+const sorted = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
+const altPath = withLang(altLang(lang), `/${taxonomy}/`);
+---
+<SiteLayout
+  title={`${term} · ${isZh ? meta.zh : meta.en}`}
+  description={isZh ? `${meta.zh}「${term}」下的全部内容` : `All entries under ${meta.en}: ${term}`}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="work"
+>
+  <SiteHeader lang={lang} alternatePath={altPath} />
+
+  <main class="wrap page-main">
+    <section class="page-hero glass">
+      <a class="kicker" href={withLang(lang, `/${taxonomy}/`)} style="text-decoration:none;">
+        ← {isZh ? meta.zh : meta.en}
+      </a>
+      <h1>{term}</h1>
+      <p class="lead">
+        {isZh
+          ? `共 ${sorted.length} 条已发布内容`
+          : `${sorted.length} published entr${sorted.length === 1 ? 'y' : 'ies'}`}
+      </p>
+    </section>
+
+    <div class="card-grid single">
+      {sorted.map((item) => (
+        <a class="inner-card glass" href={item.url}>
+          <div class="inner-card-meta">
+            <span>{item.section}</span>
+            <span>·</span>
+            <span>{formatDateShort(item.date)}</span>
+          </div>
+          <h2>{item.title}</h2>
+          {item.summary && <p>{item.summary}</p>}
+        </a>
+      ))}
+    </div>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>

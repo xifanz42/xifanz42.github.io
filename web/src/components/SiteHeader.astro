@@ -1,0 +1,71 @@
+---
+import { SITE, altLang, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  lang?: Lang;
+  isHome?: boolean;
+  active?: 'work' | 'writing' | 'about' | 'others' | 'search' | 'none';
+  alternatePath?: string;
+}
+
+const { lang = 'en', isHome = false, active = 'none', alternatePath } = Astro.props;
+const isZh = lang === 'zh-cn';
+const targetLang = altLang(lang);
+const switchHref =
+  alternatePath ??
+  withLang(targetLang, Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
+const homeHref = isHome ? '#top' : withLang(lang, '/');
+
+const navItems = isHome
+  ? [
+      { id: 'work', label: isZh ? '项目' : 'Work', href: '#work' },
+      { id: 'writing', label: isZh ? '写作' : 'Writing', href: '#writing' },
+      { id: 'about', label: isZh ? '关于' : 'About', href: '#about' },
+    ]
+  : [
+      { id: 'work', label: isZh ? '项目' : 'Work', href: withLang(lang, '/portfolio/') },
+      { id: 'writing', label: isZh ? '写作' : 'Writing', href: withLang(lang, '/articles/') },
+      { id: 'about', label: isZh ? '关于' : 'About', href: withLang(lang, '/about/') },
+    ];
+---
+<header class="topbar">
+  <a class="wordmark" href={homeHref}>{SITE.name}</a>
+
+  <nav class="nav-pill" aria-label={isZh ? '主导航' : 'Main navigation'}>
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        data-nav-id={item.id}
+        aria-current={active === item.id ? 'true' : undefined}
+        class={active === item.id ? 'is-active' : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
+  </nav>
+
+  <div class="topbar-actions">
+    <a
+      class="pill-btn icon-only"
+      href={withLang(lang, '/search/')}
+      aria-label={isZh ? '搜索' : 'Search'}
+      title={isZh ? '搜索' : 'Search'}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    </a>
+    <a
+      class="pill-btn mono"
+      href={switchHref}
+      data-set-lang={targetLang}
+      aria-label={isZh ? 'Switch to English' : '切换为简体中文'}
+    >
+      {isZh ? 'EN' : '中文'}
+    </a>
+    <a class="pill-btn hide-mobile" href={`mailto:${SITE.email}`}>
+      {isZh ? '联系我' : 'Say hi'}
+    </a>
+  </div>
+</header>

@@ -1,0 +1,235 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FogCanvas from '../components/FogCanvas.jsx';
+import ProjectShowcase from '../components/ProjectShowcase.jsx';
+import EvaluationChart from '../components/EvaluationChart.jsx';
+import { SITE, formatDateShort, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const articles = (
+  await getCollection('articles', (entry) => entry.data.lang === lang && !entry.data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const featured = articles[0];
+const altHome = isZh ? '/' : '/zh-cn/';
+const altCode = isZh ? 'en' : 'zh-cn';
+---
+<SiteLayout
+  title={isZh ? '数据与 AI 工程师' : 'Data & AI engineer'}
+  description={
+    isZh
+      ? '应用型 AI、Agent 工程与数据系统，让不确定性变得可应对。'
+      : 'Applied AI, agent engineering, data systems, and making uncertainty manageable.'
+  }
+  lang={lang}
+  alternatePath={altHome}
+  isHome={true}
+  bgScene="hero"
+>
+  <FogCanvas client:load />
+  <SiteHeader lang={lang} isHome={true} active="none" alternatePath={altHome} />
+
+  <main id="top">
+    <section class="wrap hero" data-bg-section="hero" data-nav-section="none">
+      <div class="hero-name-wrap rise">
+        <p class="hero-name" aria-label="Xifan">Xifan</p>
+      </div>
+      <div class="hero-inner">
+        <span class="chip rise">
+          {isZh ? '工程师与独立构建者' : 'Engineer & independent builder'}
+        </span>
+        <h1 class="rise rise-2">
+          {isZh ? (
+            <>
+              我喜欢让<br />
+              <em>不确定性变得可应对</em>
+            </>
+          ) : (
+            <>
+              I like making<br />
+              <em>uncertainty manageable</em>
+            </>
+          )}
+        </h1>
+        <p class="hero-sub rise rise-3">
+          {isZh
+            ? '我在 AI、数据与软件的交汇处构建产品。'
+            : 'I build things at the intersection of AI, data & software.'}
+        </p>
+        <p class="hero-tags rise rise-3">
+          {isZh ? (
+            <>
+              应用型 AI<span>·</span>Agent 工程<span>·</span>数据系统
+            </>
+          ) : (
+            <>
+              Applied AI<span>·</span>Agent Engineering<span>·</span>Data Systems
+            </>
+          )}
+        </p>
+        <div class="hero-actions rise rise-4">
+          <a class="pill-btn primary" href={SITE.github} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+          <a class="pill-btn" href="#about">
+            {isZh ? '关于我 ↗' : 'About ↗'}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap band band-work" id="work" data-bg-section="work" data-nav-section="work">
+      <div class="section-head">
+        <div>
+          <span class="chip">{isZh ? '01 / 精选项目' : '01 / Selected work'}</span>
+          <h2>{isZh ? '把想法做成有用的东西' : 'Built to make ideas useful'}</h2>
+        </div>
+        <a class="section-head-link" href={withLang(lang, '/portfolio/')}>
+          {isZh ? '全部项目 ↗' : 'All projects ↗'}
+        </a>
+      </div>
+
+      <ProjectShowcase client:load lang={lang} />
+    </section>
+
+    <section class="wrap band band-writing" id="writing" data-bg-section="work" data-nav-section="writing">
+      <div class="section-head">
+        <div>
+          <span class="chip">{isZh ? '02 / 写作与思考' : '02 / Writing & ideas'}</span>
+          <h2>
+            {isZh
+              ? '记录探索、学习与思考'
+              : "Things I've explored, learned, and thought about"}
+          </h2>
+        </div>
+        <a class="section-head-link" href={withLang(lang, '/articles/')}>
+          {isZh ? '全部文章 ↗' : 'All writing ↗'}
+        </a>
+      </div>
+
+      {featured && (
+        <a
+          class="article-feature glass"
+          href={withLang(lang, `/articles/${featured.data.urlSlug}/`)}
+        >
+          <span class="article-date">{formatDateShort(featured.data.date)}</span>
+          <div class="article-feature-body">
+            <h3>{featured.data.title}</h3>
+            <p>
+              {[featured.data.authorship, featured.data.topic]
+                .filter(Boolean)
+                .join(' · ')}
+            </p>
+          </div>
+          <span class="article-arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
+
+      <EvaluationChart client:load lang={lang} />
+    </section>
+
+    <section class="wrap band band-about" id="about" data-bg-section="about" data-nav-section="about">
+      <div class="about-col">
+        <div class="about-card glass light">
+          <span class="chip light">{isZh ? '03 / 关于我' : '03 / A little about me'}</span>
+          <h2>
+            {isZh
+              ? '我不需要一切都可预测。我想知道事情不按预期时会怎样。'
+              : "I don't need everything to be predictable. I need to know what happens when it isn't."}
+          </h2>
+          <p>
+            {isZh
+              ? '我习惯追问假设、预想可能出错的地方，并为变化留出空间。我看重清晰、可控与可恢复——无论是在系统、产品还是新的方向上。'
+              : 'I question assumptions, anticipate what could go wrong, and leave room to adapt. I value clarity, controllability, and recoverability—in systems, products, and new directions.'}
+          </p>
+          <a class="about-link" href={withLang(lang, '/about/')}>
+            {isZh ? '更多关于我的工程思考 ↗' : 'More about how I think ↗'}
+          </a>
+        </div>
+
+        <div class="contact-card glass light" id="contact">
+          <p class="kicker dark">{isZh ? '打个招呼' : 'SAY HI'}</p>
+          <a class="email-link" href={`mailto:${SITE.email}`}>
+            {SITE.email}
+          </a>
+          <div class="contact-actions">
+            <a class="pill-btn dark" href={SITE.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+            <a class="pill-btn light-ghost" href={altHome} data-set-lang={altCode}>
+              {isZh ? 'English ↗' : '简体中文 ↗'}
+            </a>
+            <a class="pill-btn light-ghost" href={withLang(lang, '/others/')}>
+              {isZh ? '终端之外 ↗' : 'Outside the terminal ↗'}
+            </a>
+          </div>
+          <footer class="foot">
+            <span>© 2026 {SITE.name}</span>
+            <div class="foot-links">
+              <a href={withLang(lang, '/tags/')}>{isZh ? '标签' : 'Tags'}</a>
+              <a href={withLang(lang, '/search/')}>{isZh ? '搜索' : 'Search'}</a>
+              <a href={isZh ? '/zh-cn/index.xml' : '/index.xml'}>RSS</a>
+              <a href="#top">{isZh ? '回到顶部 ↑' : 'Back to top ↑'}</a>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    const observed = [...document.querySelectorAll('[data-bg-section]')];
+    const bgs = [...document.querySelectorAll('.bg-layer')];
+    const navLinks = [...document.querySelectorAll('.nav-pill a[data-nav-id]')];
+
+    let currentBg = '';
+    let currentNav = '';
+
+    const setActive = (bgKey, navKey) => {
+      if (bgKey !== currentBg) {
+        currentBg = bgKey;
+        bgs.forEach((layer) => layer.classList.toggle('is-active', layer.dataset.bg === bgKey));
+      }
+      if (navKey !== currentNav) {
+        currentNav = navKey;
+        navLinks.forEach((link) => {
+          const match = link.dataset.navId === navKey;
+          link.classList.toggle('is-active', match);
+          if (match) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+    };
+
+    const syncFromScroll = () => {
+      document.body.classList.toggle('home-name-corner', window.scrollY > window.innerHeight * 0.55);
+      const probeY = window.scrollY + window.innerHeight * 0.36;
+      let activeSection = observed[0];
+      for (const section of observed) {
+        if (section.offsetTop <= probeY) activeSection = section;
+      }
+      if (activeSection) {
+        setActive(activeSection.dataset.bgSection, activeSection.dataset.navSection);
+      }
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        syncFromScroll();
+      });
+    };
+
+    syncFromScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  </script>
+</SiteLayout>

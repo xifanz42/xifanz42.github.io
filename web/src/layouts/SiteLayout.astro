@@ -1,0 +1,205 @@
+---
+import { SITE, altLang, withLang, type Lang } from '../lib/site';
+import '../styles/design.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: Lang;
+  alternatePath?: string;
+  ogImage?: string;
+  hasMath?: boolean;
+  isHome?: boolean;
+  bgScene?: 'hero' | 'work' | 'about';
+}
+
+const {
+  title,
+  description = 'Applied AI, agent engineering, data systems, and making uncertainty manageable.',
+  lang = 'en',
+  alternatePath,
+  ogImage = '/art/front-page.jpg',
+  hasMath = false,
+  isHome = false,
+  bgScene = 'hero',
+} = Astro.props;
+
+const isZh = lang === 'zh-cn';
+const pageTitle = isHome ? `${SITE.name} · ${title}` : `${title} · ${SITE.name}`;
+const canonicalUrl = `${SITE.url}${Astro.url.pathname}`;
+const targetAlt = alternatePath ?? withLang(altLang(lang), Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
+const enPath = isZh ? targetAlt : Astro.url.pathname;
+const zhPath = isZh ? Astro.url.pathname : targetAlt;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
+const isProd = import.meta.env.PROD;
+---
+<!doctype html>
+<html lang={isZh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1d3a44" />
+    <meta name="google-site-verification" content={SITE.gscVerification} />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={`${SITE.url}${enPath}`} />
+    <link rel="alternate" hreflang="zh-CN" href={`${SITE.url}${zhPath}`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE.url}${enPath}`} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href={isZh ? '/zh-cn/index.xml' : '/index.xml'} />
+
+    <meta property="og:type" content={isHome ? 'website' : 'article'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    {hasMath && (
+      <>
+        <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
+        <script defer src="/vendor/katex/katex.min.js"></script>
+      </>
+    )}
+
+    {isHome && (
+      <script is:inline define:vars={{ storageKey: SITE.langStorageKey, isZh, altUrl: targetAlt }}>
+        (() => {
+          try {
+            if (window.location.search.includes('noredirect')) return;
+            const stored = localStorage.getItem(storageKey);
+            if (stored === 'en' && isZh) {
+              window.location.replace(altUrl);
+              return;
+            }
+            if (stored === 'zh-cn' && !isZh) {
+              window.location.replace(altUrl);
+              return;
+            }
+            if (!stored) {
+              const langs = (navigator.languages || [navigator.language || '']).map((l) => String(l).toLowerCase());
+              const prefersZh = langs.some((l) => l.startsWith('zh'));
+              if (prefersZh && !isZh) {
+                window.location.replace(altUrl);
+              }
+            }
+          } catch (_) {}
+        })();
+      </script>
+    )}
+
+    {isProd && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
+        <script is:inline define:vars={{ ga4Id: SITE.ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+        <script is:inline define:vars={{ clarityId: SITE.clarityId }}>
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", clarityId);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <div class="bgs" aria-hidden="true">
+      <div class={`bg-layer bg-hero${bgScene === 'hero' ? ' is-active' : ''}`} data-bg="hero"></div>
+      <div class={`bg-layer bg-work${bgScene === 'work' ? ' is-active' : ''}`} data-bg="work"></div>
+      <div class={`bg-layer bg-about${bgScene === 'about' ? ' is-active' : ''}`} data-bg="about"></div>
+    </div>
+
+    <slot />
+
+    <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+      <img alt="" />
+    </div>
+
+    <script is:inline define:vars={{ storageKey: SITE.langStorageKey }}>
+      document.addEventListener('click', (event) => {
+        const langLink = event.target.closest('[data-set-lang]');
+        if (langLink) {
+          try {
+            localStorage.setItem(storageKey, langLink.getAttribute('data-set-lang'));
+          } catch (_) {}
+        }
+      });
+
+      // Carousel controls
+      document.querySelectorAll('[data-carousel]').forEach((root) => {
+        const slides = [...root.querySelectorAll('.carousel-slide')];
+        const dots = [...root.querySelectorAll('[data-carousel-dot]')];
+        if (!slides.length) return;
+        let idx = 0;
+        const show = (next) => {
+          idx = (next + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+        };
+        root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => show(idx - 1));
+        root.querySelector('[data-carousel-next]')?.addEventListener('click', () => show(idx + 1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+      });
+
+      // Image zoom lightbox inside prose
+      const lightbox = document.getElementById('img-lightbox');
+      const lbImg = lightbox?.querySelector('img');
+      document.querySelectorAll('.prose img').forEach((img) => {
+        img.addEventListener('click', () => {
+          if (!lightbox || !lbImg) return;
+          lbImg.src = img.currentSrc || img.src;
+          lbImg.alt = img.alt || '';
+          lightbox.classList.add('is-open');
+        });
+      });
+      lightbox?.addEventListener('click', () => lightbox.classList.remove('is-open'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox?.classList.remove('is-open');
+      });
+    </script>
+
+    {hasMath && (
+      <script is:inline>
+        (() => {
+          const renderAllMath = () => {
+            if (typeof window.katex?.render !== 'function') return false;
+            document.querySelectorAll('[data-math]').forEach((el) => {
+              const expr = el.getAttribute('data-math') || '';
+              if (!expr || el.dataset.mathRendered === '1') return;
+              window.katex.render(expr, el, {
+                displayMode: el.classList.contains('math-display'),
+                throwOnError: false,
+                strict: false,
+              });
+              el.dataset.mathRendered = '1';
+            });
+            return true;
+          };
+          if (!renderAllMath()) {
+            window.addEventListener('load', renderAllMath, { once: true });
+            document.addEventListener('DOMContentLoaded', renderAllMath, { once: true });
+          }
+        })();
+      </script>
+    )}
+  </body>
+</html>

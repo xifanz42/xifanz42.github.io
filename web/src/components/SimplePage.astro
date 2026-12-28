@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { altLang, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  pageKey: 'about' | 'others';
+  lang: Lang;
+}
+
+const { pageKey, lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const [page] = await getCollection(
+  'pages',
+  (p) => p.data.key === pageKey && p.data.lang === lang
+);
+const { Content } = await render(page);
+const altPath = withLang(altLang(lang), `/${pageKey}/`);
+---
+<SiteLayout
+  title={page.data.title}
+  description={page.data.description}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="about"
+>
+  <SiteHeader
+    lang={lang}
+    active={pageKey === 'about' ? 'about' : 'others'}
+    alternatePath={altPath}
+  />
+
+  <main class="wrap page-main">
+    <div style="max-width: 860px;">
+      <header class="page-hero glass light">
+        <span class="chip light">
+          {pageKey === 'about'
+            ? isZh
+              ? '关于 / 工程思考'
+              : 'ABOUT / ENGINEERING PHILOSOPHY'
+            : isZh
+              ? '终端之外 / 兴趣'
+              : 'OUTSIDE THE TERMINAL'}
+        </span>
+        <h1 style="color: var(--ink-d);">{page.data.title}</h1>
+        {page.data.description && (
+          <p class="lead" style="color: var(--ink-d2);">{page.data.description}</p>
+        )}
+      </header>
+
+      <article class="prose-shell prose">
+        <Content />
+      </article>
+    </div>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>

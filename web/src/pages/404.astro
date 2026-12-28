@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<SiteLayout title="404" description="Page not found." lang="en" alternatePath="/zh-cn/" bgScene="about">
+  <SiteHeader lang="en" alternatePath="/zh-cn/" />
+  <main class="wrap page-main">
+    <section class="page-hero glass light" style="max-width: 720px;">
+      <span class="chip light">404 / NOT FOUND</span>
+      <h1 style="color: var(--ink-d);">This path fades into the fog.</h1>
+      <p class="lead" style="color: var(--ink-d2);">
+        The page you are looking for does not exist or has moved.
+      </p>
+      <div class="hero-actions">
+        <a class="pill-btn dark" href="/">Back home ↗</a>
+        <a class="pill-btn light-ghost" href="/zh-cn/">返回中文首页 ↗</a>
+      </div>
+    </section>
+    <SiteFooter lang="en" />
+  </main>
+</SiteLayout>

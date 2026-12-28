@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import SearchBox from './SearchBox.jsx';
+import { altLang, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const altPath = withLang(altLang(lang), '/search/');
+const indexUrl = isZh ? '/zh-cn/index.json' : '/index.json';
+---
+<SiteLayout
+  title={isZh ? '搜索' : 'Search'}
+  description={isZh ? '搜索全站文章、项目与标签。' : 'Search articles, projects, and tags across the site.'}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="work"
+>
+  <SiteHeader lang={lang} active="search" alternatePath={altPath} />
+
+  <main class="wrap page-main">
+    <section class="page-hero glass">
+      <span class="chip">{isZh ? '站内搜索 / SEARCH' : 'SITE SEARCH'}</span>
+      <h1>{isZh ? '搜索内容' : 'Search'}</h1>
+      <p class="lead">
+        {isZh
+          ? '按标题、摘要、标签或正文关键词快速查找已发布内容（不含草稿）。'
+          : 'Filter published projects, essays, tags, and body text instantly.'}
+      </p>
+    </section>
+
+    <SearchBox client:load lang={lang} indexUrl={indexUrl} />
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import EntryDetail from '../../../components/EntryDetail.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('portfolio', (e) => e.data.lang === 'zh-cn' && !e.data.draft);
+  const enSlugs = new Set(
+    (await getCollection('portfolio', (e) => e.data.lang === 'en' && !e.data.draft)).map((e) => e.data.urlSlug)
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.data.urlSlug },
+    props: { entry, hasAlt: enSlugs.has(entry.data.urlSlug) },
+  }));
+}
+
+const { entry, hasAlt } = Astro.props;
+---
+<EntryDetail entry={entry} section="portfolio" lang="zh-cn" hasAlt={hasAlt} />
