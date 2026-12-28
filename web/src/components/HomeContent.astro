@@ -191,6 +191,87 @@ const altCode = isZh ? 'en' : 'zh-cn';
     let currentBg = '';
     let currentNav = '';
 
+    // Scroll-linked FLIP morph for the hero name: Xifan glides from the hero
+    // centre into the top-left brand slot as the user scrolls, instead of
+    // snapping to the corner at a fixed threshold.
+    const heroName = document.querySelector('.hero-name');
+    const wordmark = document.querySelector('.topbar .wordmark');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let nameStart = null;
+    let morphRaf = 0;
+
+    const measureName = () => {
+      if (!heroName) return;
+      heroName.style.transform = '';
+      const rect = heroName.getBoundingClientRect();
+      const fontSize = parseFloat(getComputedStyle(heroName).fontSize) || 1;
+      const mobile = window.innerWidth <= 640;
+      let targetLeft = mobile ? 12 : 28;
+      let targetTop = mobile ? 14 : 18;
+      let targetWidth = rect.width * (mobile ? 0.42 : 0.16);
+      if (wordmark) {
+        const wr = wordmark.getBoundingClientRect();
+        if (wr.width > 0 && wr.height > 0) {
+          targetLeft = wr.left;
+          targetTop = wr.top;
+          targetWidth = wr.width;
+        }
+      }
+      nameStart = {
+        left: rect.left,
+        top: rect.top + window.scrollY,
+        width: rect.width,
+        fontSize,
+        targetLeft,
+        targetTop,
+        targetWidth,
+      };
+    };
+
+    const updateNameMorph = () => {
+      morphRaf = 0;
+      if (!heroName || !nameStart || reducedMotion) return;
+      const y = window.scrollY;
+      const docTop = nameStart.top;
+      // Start as soon as the user scrolls; finish before the first section lands.
+      const distance = Math.max(320, window.innerHeight * 0.82);
+      const p = Math.min(1, Math.max(0, y / distance));
+      const eased = p * p * (3 - 2 * p);
+      if (p <= 0) {
+        heroName.style.transform = '';
+        heroName.style.opacity = '';
+        heroName.style.visibility = '';
+        if (wordmark) {
+          wordmark.style.opacity = '';
+          wordmark.style.pointerEvents = '';
+        }
+        return;
+      }
+      const targetScale = nameStart.targetWidth / Math.max(1, nameStart.width);
+      const scale = 1 + (targetScale - 1) * eased;
+      const dx = (nameStart.targetLeft - nameStart.left) * eased;
+      const dy = y + (nameStart.targetTop - docTop) * eased;
+      heroName.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      if (wordmark) {
+        // Hide the header wordmark while the big hero name travels toward it,
+        // then crossfade into the real fixed topbar wordmark once landed.
+        const landed = eased >= 0.999;
+        const fadeOut = Math.min(1, Math.max(0, (eased - 0.58) / 0.32));
+        const fadeIn = Math.min(1, Math.max(0, (eased - 0.92) / 0.08));
+        const wordmarkOpacity = landed ? 1 : Math.max(1 - fadeOut, fadeIn);
+        heroName.style.opacity = landed ? '0' : String(1 - fadeIn);
+        heroName.style.visibility = landed ? 'hidden' : 'visible';
+        wordmark.style.opacity = String(wordmarkOpacity);
+        wordmark.style.pointerEvents = wordmarkOpacity > 0.5 ? '' : 'none';
+      } else if (eased >= 1) {
+        heroName.style.visibility = 'hidden';
+      }
+    };
+
+    const scheduleNameMorph = () => {
+      if (!morphRaf) morphRaf = requestAnimationFrame(updateNameMorph);
+    };
+
     const setActive = (bgKey, navKey) => {
       if (bgKey !== currentBg) {
         currentBg = bgKey;
@@ -208,7 +289,7 @@ const altCode = isZh ? 'en' : 'zh-cn';
     };
 
     const syncFromScroll = () => {
-      document.body.classList.toggle('home-name-corner', window.scrollY > window.innerHeight * 0.55);
+      updateNameMorph();
       const probeY = window.scrollY + window.innerHeight * 0.36;
       let activeSection = observed[0];
       for (const section of observed) {
@@ -228,8 +309,32 @@ const altCode = isZh ? 'en' : 'zh-cn';
       });
     };
 
+    if (heroName && !reducedMotion) {
+      measureName();
+      document.fonts?.ready.then(() => {
+        measureName();
+        updateNameMorph();
+      });
+      // The intro .rise animation moves the wrapper for ~0.8s; re-measure once
+      // it settles so the morph starts from the final resting position.
+      const nameWrap = heroName.parentElement;
+      nameWrap?.addEventListener('animationend', () => {
+        measureName();
+        updateNameMorph();
+      }, { once: true });
+      window.addEventListener('load', () => {
+        measureName();
+        updateNameMorph();
+      }, { once: true });
+    }
     syncFromScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      if (heroName && !reducedMotion) {
+        measureName();
+        updateNameMorph();
+      }
+      onScroll();
+    }, { passive: true });
   </script>
 </SiteLayout>

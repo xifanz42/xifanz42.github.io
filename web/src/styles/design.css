@@ -442,31 +442,15 @@ img, video, svg {
   color: rgba(255, 255, 255, 0.94);
   text-shadow: 0 10px 44px rgba(14, 42, 62, 0.26);
   user-select: none;
-  transition: font-size 0.42s ease, transform 0.42s ease, opacity 0.3s ease;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
 }
 
-body.home-name-corner .wordmark { opacity: 0; pointer-events: none; }
-body.home-name-corner .hero-name-wrap {
-  position: fixed;
-  z-index: 42;
-  top: 18px;
-  left: 28px;
-  width: max-content;
-  height: 30px;
-  padding: 0;
-  justify-content: flex-start;
-  text-align: left;
-  pointer-events: none;
-  animation: name-corner-in 0.42s ease both;
-}
-body.home-name-corner .hero-name {
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
-@keyframes name-corner-in {
-  from { opacity: 0.35; transform: translate(34vw, 20vh) scale(3.8); transform-origin: top left; }
-  to { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-name {
+    will-change: auto;
+  }
 }
 
 .hero-inner {

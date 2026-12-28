@@ -134,10 +134,10 @@ const isProd = import.meta.env.PROD;
       <img alt="" />
     </div>
 
-    <script is:inline define:vars={{ storageKey: SITE.langStorageKey }}>
-      // Hide the topbar while scrolling down; bring it back on scroll up or keyboard focus.
+    <script is:inline define:vars={{ storageKey: SITE.langStorageKey, isHome }}>
+      // Hide the topbar while scrolling down on inner pages; keep it fixed on the homepage.
       const topbar = document.querySelector('.topbar');
-      if (topbar) {
+      if (topbar && !isHome) {
         let lastY = window.scrollY;
         let ticking = false;
         const updateTopbar = () => {
