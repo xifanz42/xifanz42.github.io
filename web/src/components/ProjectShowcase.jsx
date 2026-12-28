@@ -21,7 +21,7 @@ const PROJECT_DATA = {
         'A human-written database dictionary (field, type, unit, examples, business meaning) fed into retrieval by default, for columns with similar names but different meanings.',
         'Web interface and CLI, open source on GitHub.',
       ],
-      href: '/portfolio/nl2sql-dify-case-study/',
+      href: '/work/nl2sql/',
       asksFirst: 'ASKS FIRST',
       turns: [
         { role: 'user', text: 'Show me the error logs' },
@@ -43,7 +43,7 @@ const PROJECT_DATA = {
         '将人工编写的数据库词典（字段、类型、单位、示例和业务含义）默认用于检索，帮助区分名称相近但含义不同的字段。',
         '提供 Web 界面与 CLI，并在 GitHub 开源。',
       ],
-      href: '/zh-cn/portfolio/nl2sql-dify-case-study/',
+      href: '/zh-cn/work/nl2sql/',
       asksFirst: '先追问',
       turns: [
         { role: 'user', text: '帮我查一下 error logs' },

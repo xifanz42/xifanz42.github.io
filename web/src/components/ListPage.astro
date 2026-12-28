@@ -77,9 +77,13 @@ const altPath = withLang(altLang(lang), `/${section}/`);
 
     <div class={`card-grid${section === 'articles' ? ' single' : ''}`}>
       {entries.map((entry) => {
+        const workRoutes: Record<string, string> = {
+          'leadx-case-study': '/work/leadx/',
+          'nl2sql-dify-case-study': '/work/nl2sql/',
+        };
         const href =
-          section === 'portfolio' && entry.data.urlSlug === 'leadx-case-study'
-            ? withLang(lang, '/work/leadx/')
+          section === 'portfolio' && workRoutes[entry.data.urlSlug]
+            ? withLang(lang, workRoutes[entry.data.urlSlug])
             : withLang(lang, `/${section}/${entry.data.urlSlug}/`);
         return (
         <a

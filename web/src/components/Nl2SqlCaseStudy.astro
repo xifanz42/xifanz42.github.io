@@ -1,0 +1,981 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { altLang, withLang, type Lang } from '../lib/site';
+import '../styles/leadx.css';
+
+interface Props {
+  lang?: Lang;
+  headings?: { depth: number; slug: string; text: string }[];
+}
+
+const { lang = 'en', headings = [] } = Astro.props;
+const isZh = lang === 'zh-cn';
+const altPath = withLang(altLang(lang), '/work/nl2sql/');
+const paperToc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const assets = {
+  poster: '/img/nl2sql/cover.png',
+  video: '/video/nl2sql-demo.mp4',
+  arch: isZh ? '/img/nl2sql/system_arch_zh-cn.png' : '/img/nl2sql/system_arch_en.png',
+};
+
+const copy = isZh
+  ? {
+      back: '← 作品集',
+      meta: '案例研究 · 先问再查的 NL2SQL',
+      title: 'NL2SQL Agent',
+      sub: '一个自研的 agent：遇到含义模糊的提问，它会先停下来追问澄清，再生成 SQL——而不是像大多数 NL2SQL chatbot 那样直接靠猜。',
+      tags: ['小分类器 + SQL coder + reasoner', 'RAG · 数据库字典', 'Web 界面 + CLI'],
+      statsLabels: [
+        'agent 中的专职角色',
+        '数据库字典的核心字段',
+        '要解决的根因',
+        '交互入口：Web 与 CLI',
+      ],
+      chaptersLabel: '章节',
+      problemTitle: '为什么 chatbot 宁愿猜，也不先问？',
+      problemLead:
+        '这个项目源自我 2024 年底第一次创业试水：当时我们想用 Dify 搭一套多智能体咨询系统。我把 Dify 摸了一遍，发现了一个核心限制：它并不支持真正的 agentic loop。Chatflow 可以画出丰富的节点和分支，但整条路径必须提前手工画好。',
+      problemQuote:
+        '模型并非凭空编造，它只是做了这套架构允许它做的唯一一件事。',
+      askLabel: '问一个模糊的问题',
+      questionsLabel: '示例问题',
+      badLabel: '普通 chatbot',
+      goodLabel: 'NL2SQL Agent',
+      sampleNote: '示例来自 Dify chatflow 无法在运行时追问的限制',
+      solutionTitle: '三个角色，一份人工写的数据库字典',
+      solutionLead:
+        '2025 年初，我认为最优解是自己手写一套最小化的 agent 架构：它带对话记忆，并能自行判断用户输入是否足以生成 SQL。',
+      rolesLabel: '角色',
+      roles: [
+        {
+          t: '小助手',
+          snippet: 'classify("给我看错误日志")\n→ needs_clarification: true',
+          d: '一个小助手只做两件简单的事：对用户的问题做分类，以及判断用户是否需要进一步澄清。它不负责写 SQL。',
+        },
+        {
+          t: 'SQL coder',
+          snippet:
+            '-- 只有在问题澄清后才调用\nSELECT vehicle_id, AVG(stop_duration)\nFROM logs\nWHERE ...\nGROUP BY vehicle_id;',
+          d: '一个只负责生成 SQL 的 coder。把职责收窄，避免澄清和查询生成混在一起。',
+        },
+        {
+          t: 'Reasoner',
+          snippet: 'result → reasoner(synthesise)\n→ 清晰的回答，而不是一堆原始行',
+          d: '一个 reasoner 负责把查询结果综合成最终回复，让用户拿到的是解释，而不是裸数据。',
+        },
+        {
+          t: '上下文工程',
+          snippet: 'embed → chunk → retrieve\n+ 默认注入的数据库字典',
+          d: '除了常规 RAG（embedding、chunking、retrieving），还要把一份人工撰写的数据库字典默认喂进 RAG 管线，让业务语义随 schema 一起传给模型。',
+        },
+      ],
+      dictTitle: '数据库字典：把业务含义写下来',
+      dictLead:
+        '同一个数据库里可能有多个列名相似、但业务含义略有差异的字段，这是 LLM 自造答案的另一个来源。设计上的解法，是一份人工撰写的数据库字典，默认注入 RAG 管线。',
+      columnsLabel: '示例字段',
+      showOptional: '显示可选字段',
+      dictCoreLabels: ['字段名', '数据类型', '数据单位', '示例值', '业务解释'],
+      dictOptionalLabels: ['数据类别', '数据范围'],
+      dictNote:
+        '可选的类别与范围能把数据边界定义得更清楚，从而进一步提升表现。',
+      dictColumns: [
+        {
+          name: 'stop_duration_sec',
+          type: 'INTEGER',
+          unit: '秒',
+          example: '184',
+          explanation:
+            '车辆在检查点停下的时长（速度从 0 到重新移动），不含装卸时间。',
+          category: '',
+          range: '0 – 7,200 秒',
+        },
+        {
+          name: 'idle_time_sec',
+          type: 'INTEGER',
+          unit: '秒',
+          example: '62',
+          explanation: '发动机运转但车辆静止的时长。',
+          category: '',
+          range: '0 – 3,600 秒',
+        },
+        {
+          name: 'vehicle_type',
+          type: 'TEXT',
+          unit: '—',
+          example: 'AT',
+          explanation: '车辆类型：AT = 自动导引车（automated transfer vehicle），MT = 手动车辆。',
+          category: 'AT / MT',
+          range: '',
+        },
+      ],
+      architectureTitle: '围绕数据库的最小 agent 循环',
+      architectureLead:
+        '这个 agent 同时支持 Web 界面和 CLI。除了核心工作流，它也支持一般的探索式交互。',
+      sysLoop:
+        '追问会先把问题交还给用户；在澄清之前，不会调用 SQL coder。',
+      badgeAskFirst: '先问',
+      badgeRag: 'RAG',
+      layers: [
+        { k: '输入', items: ['Web 界面或 CLI', '跨轮次的对话记忆'] },
+        { k: '分类', items: ['小助手对用户问题做分类', '判断信息是否足够'] },
+        { k: '澄清循环', items: ['问题模糊时先追问', '等待用户回答，而不是猜测'], badge: '先问' },
+        { k: '上下文', items: ['RAG：embedding、chunking、retrieving', '默认注入人工撰写的数据库字典'], badge: 'RAG' },
+        { k: 'SQL coder', items: ['只负责生成 SQL', '在问题澄清后被调用'] },
+        { k: '数据库', items: ['执行生成的 SQL', '按选定的范围返回结果'] },
+        { k: 'Reasoner', items: ['综合出最终回复', '用自然语言解释查询结果'] },
+      ],
+      diagramCaption: '系统架构',
+      demoNote: '演示：第一个关于错误日志的模糊问题，agent 没有生成 SQL，而是先追问澄清',
+      lookingTitle: '回望：这个设计押注了什么',
+      lessons: [
+        {
+          label: '设计',
+          t: '拆分角色，而不是一个大 prompt',
+          d: '把问题分类、SQL 生成和最终回复交给不同的模型。SQL coder 只负责写 SQL，澄清与查询生成互不干扰。',
+        },
+        {
+          label: '上下文',
+          t: '写清楚业务含义，而不只是 schema',
+          d: '人工撰写的数据库字典为每个字段补充单位、示例值和业务解释。只靠列名，无法区分含义相近的字段。',
+        },
+        {
+          label: '平台',
+          t: '平台无法追问时，就自己掌握循环',
+          d: '当时的 Dify chatflow 没有真正的 agentic loop。如果工具不能停下来问用户，澄清循环就必须自己实现。',
+        },
+      ],
+      evalNote:
+        '后来我用单轮评测检验了这个设计：检索是唯一的数量级提升，而「先问」的优势需要多轮交互才能体现。',
+      evalLink: '阅读评测文章 ↗',
+      endLabel: '简要版就到这里',
+      endTitle: '想看完整的构建过程？已经全部写下来了',
+      fullWriteUp: '阅读完整文章 ↓',
+      paperChip: '完整长文',
+      contents: '目录',
+      email: '发邮件',
+      backToWork: '返回作品',
+    }
+  : {
+      back: '← Work',
+      meta: 'Case study · Ask-first NL2SQL',
+      title: 'NL2SQL Agent',
+      sub: 'An agent that pauses to ask clarifying questions before generating SQL — instead of guessing at ambiguous requests like most NL2SQL chatbots do.',
+      tags: ['Small classifier + SQL coder + reasoner', 'RAG · Database dictionary', 'Web UI + CLI'],
+      statsLabels: [
+        'specialised roles in the agent',
+        'core fields in the database dictionary',
+        'root causes addressed',
+        'interfaces: web UI and CLI',
+      ],
+      chaptersLabel: 'Chapters',
+      problemTitle: 'Why would a chatbot guess instead of asking?',
+      problemLead:
+        "This project grew out of my first start-up trial in late 2024, where we set out to build a multi-agent consulting system on Dify. After exploring Dify end to end, I ran into a core limit: it doesn't support a true agentic loop. Chatflow lets you draw rich nodes and branches, but the whole path has to be drawn by hand in advance.",
+      problemQuote:
+        "The model didn't invent this out of nowhere; it did the only thing the architecture let it do.",
+      askLabel: 'Ask a vague question',
+      questionsLabel: 'Questions',
+      badLabel: 'Generic chatbot',
+      goodLabel: 'NL2SQL Agent',
+      sampleNote: 'Illustrative examples based on the Dify chatflow limitation',
+      solutionTitle: 'Three roles and a human-written database dictionary',
+      solutionLead:
+        'In early 2025, the best solution was a minimal agent architecture of my own: one with conversational memory that could decide whether the user’s input was sufficient to generate SQL.',
+      rolesLabel: 'Roles',
+      roles: [
+        {
+          t: 'Small helper',
+          snippet: 'classify("Show me the error logs")\n→ needs_clarification: true',
+          d: 'A small helper handles two simple tasks: classify the user’s question and decide whether the user needs to clarify further. It does not write SQL.',
+        },
+        {
+          t: 'SQL coder',
+          snippet:
+            '-- only called once the question is clear\nSELECT vehicle_id, AVG(stop_duration)\nFROM logs\nWHERE ...\nGROUP BY vehicle_id;',
+          d: 'A coder responsible only for generating SQL. Keeping its job narrow avoids mixing clarification with query generation.',
+        },
+        {
+          t: 'Reasoner',
+          snippet: 'result → reasoner(synthesise)\n→ a clear answer, not raw rows',
+          d: 'A reasoner that synthesises the final response from the query result, so users get an explanation rather than raw rows.',
+        },
+        {
+          t: 'Context engineering',
+          snippet: 'embed → chunk → retrieve\n+ database dictionary injected by default',
+          d: 'Beyond ordinary RAG (embedding, chunking, retrieving), the agent always injects a human-written database dictionary so business meaning travels with the schema.',
+        },
+      ],
+      dictTitle: 'The database dictionary: writing down what columns mean',
+      dictLead:
+        'One database can hold several columns with similar names but slightly different business meanings. That is another source of LLM hallucinations. The design answer is a human-written database dictionary fed into the RAG pipeline by default.',
+      columnsLabel: 'Sample columns',
+      showOptional: 'Show optional fields',
+      dictCoreLabels: ['Field name', 'Data type', 'Data unit', 'Example value', 'Business explanation'],
+      dictOptionalLabels: ['Data category', 'Data range'],
+      dictNote:
+        'Optional category and range fields define the data boundary more clearly, which improves performance.',
+      dictColumns: [
+        {
+          name: 'stop_duration_sec',
+          type: 'INTEGER',
+          unit: 'seconds',
+          example: '184',
+          explanation:
+            'Time a vehicle stays stopped at a checkpoint (speed = 0) before moving again; excludes loading time.',
+          category: '',
+          range: '0 – 7,200 s',
+        },
+        {
+          name: 'idle_time_sec',
+          type: 'INTEGER',
+          unit: 'seconds',
+          example: '62',
+          explanation: 'Time the engine is running while the vehicle is stationary.',
+          category: '',
+          range: '0 – 3,600 s',
+        },
+        {
+          name: 'vehicle_type',
+          type: 'TEXT',
+          unit: '—',
+          example: 'AT',
+          explanation:
+            'Vehicle kind: AT = automated transfer vehicle, MT = manual vehicle.',
+          category: 'AT / MT',
+          range: '',
+        },
+      ],
+      architectureTitle: 'A minimal agent loop around a database',
+      architectureLead:
+        'The agent supports both a web interface and a CLI. Beyond its core workflow, it also supports general exploratory interaction.',
+      sysLoop:
+        'A follow-up question returns to the user before the SQL coder is ever called.',
+      badgeAskFirst: 'Ask-first',
+      badgeRag: 'RAG',
+      layers: [
+        { k: 'Input', items: ['Web interface or CLI', 'Conversational memory across turns'] },
+        { k: 'Classify', items: ['Small helper classifies the user question', 'Decides whether more detail is needed'] },
+        { k: 'Clarify loop', items: ['Asks a follow-up when the question is ambiguous', 'Waits for the user instead of guessing'], badge: 'Ask-first' },
+        { k: 'Context', items: ['RAG: embedding, chunking, retrieving', 'Human-written database dictionary injected by default'], badge: 'RAG' },
+        { k: 'SQL coder', items: ['Generates SQL only', 'Called after the question is clear'] },
+        { k: 'Database', items: ['Executes the generated SQL', 'Returns rows for the selected scope'] },
+        { k: 'Reasoner', items: ['Synthesises the final response', 'Explains the result in plain language'] },
+      ],
+      diagramCaption: 'System architecture',
+      demoNote: 'Demo: the first vague question about error logs triggers a follow-up instead of SQL',
+      lookingTitle: 'Looking back: what this design bet on',
+      lessons: [
+        {
+          label: 'Design',
+          t: 'Separate roles, not one prompt',
+          d: 'Give classification, SQL generation and final synthesis to different models. The SQL coder only writes SQL, so clarification does not leak into query generation.',
+        },
+        {
+          label: 'Context',
+          t: 'Document meaning, not just the schema',
+          d: 'A human-written dictionary gives each column its unit, example value and business explanation. Schema names alone cannot tell similar columns apart.',
+        },
+        {
+          label: 'Platform',
+          t: "Own the loop when the platform can't ask",
+          d: "Dify's chatflow had no true agentic loop at the time. If the tool cannot pause and ask the user, the clarifying loop has to be built directly.",
+        },
+      ],
+      evalNote:
+        'Later I evaluated this design in single-turn use: retrieval was the only order-of-magnitude gain, and the ask-first advantage needs multi-turn to show.',
+      evalLink: 'Read the evaluation ↗',
+      endLabel: "That's the short version",
+      endTitle: "Want the full build story? It's all written up",
+      fullWriteUp: 'Full write-up ↓',
+      paperChip: 'THE FULL WRITE-UP',
+      contents: 'Contents',
+      email: 'Email me',
+      backToWork: 'Back to work',
+    };
+
+const chapters = [
+  { id: 'problem', label: isZh ? '猜测的问题' : 'The guessing problem' },
+  { id: 'solution', label: isZh ? '三个角色' : 'Three roles' },
+  { id: 'dictionary', label: isZh ? '数据库字典' : 'The database dictionary' },
+  { id: 'architecture', label: isZh ? '系统架构' : 'The architecture' },
+  { id: 'looking', label: isZh ? '回望' : 'Looking back' },
+];
+
+const questions = isZh
+  ? [
+      {
+        q: '我想知道平均停止时长是多少',
+        bad: '泰国红色车辆的平均停止时长是……',
+        good: '你指的是哪辆车或哪种车型？时间范围是什么？',
+      },
+      {
+        q: '给我看错误日志',
+        bad: '以下是所有车辆的错误日志。',
+        good: '你找的是通用错误日志，还是某台特定车辆的日志？',
+      },
+      {
+        q: '上个季度营收多少？',
+        bad: '默认地区与口径下的营收。',
+        good: '哪个地区？营收按哪种口径计算？',
+      },
+    ]
+  : [
+      {
+        q: 'I want to know the average stopping time',
+        bad: 'The average stopping time of red cars in Thailand is …',
+        good: 'Which vehicle or vehicle type, and over what time range?',
+      },
+      {
+        q: 'Show me the error logs',
+        bad: 'Here are the error logs for all vehicles.',
+        good: 'General error logs, or logs for a specific vehicle?',
+      },
+      {
+        q: "What was last quarter's revenue?",
+        bad: 'Revenue for the default region and metric.',
+        good: 'Which region, and which revenue definition should I use?',
+      },
+    ];
+---
+
+<SiteLayout
+  title={isZh ? 'NL2SQL Agent 案例研究' : 'NL2SQL Agent case study'}
+  description={copy.sub}
+  lang={lang}
+  alternatePath={altPath}
+  ogImage={assets.poster}
+  bgScene="work"
+>
+  <SiteHeader lang={lang} active="work" alternatePath={altPath} />
+
+  <main class="leadx-main">
+    <article class="leadx-page nl2sql-page">
+      <div class="readbar" aria-hidden="true"><i></i></div>
+
+      <header class="wrap cs-head">
+        <a class="story-back" href={withLang(lang, '/portfolio/')}>{copy.back}</a>
+        <div class="rise"><span class="label chip cs-chip">{copy.meta}</span></div>
+        <h1 class="cs-title rise" style="animation-delay: 0.1s">{copy.title}</h1>
+        <p class="cs-sub rise" style="animation-delay: 0.2s; max-width: 820px">{copy.sub}</p>
+        <div class="cs-meta rise" style="animation-delay: 0.25s">
+          {copy.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+        <div class="glass light cs-stats rise" style="animation-delay: 0.3s" data-stats>
+          <div>
+            <b class="cs-num" data-counter="3">0</b>
+            <span>{copy.statsLabels[0]}</span>
+          </div>
+          <div>
+            <b class="cs-num" data-counter="5">0</b>
+            <span>{copy.statsLabels[1]}</span>
+          </div>
+          <div>
+            <b class="cs-num" data-counter="2">0</b>
+            <span>{copy.statsLabels[2]}</span>
+          </div>
+          <div>
+            <b class="cs-num cs-num-sm">Web + CLI</b>
+            <span>{copy.statsLabels[3]}</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap cs-grid">
+        <nav class="cs-toc glass light" aria-label={copy.chaptersLabel}>
+          <p class="label">{copy.chaptersLabel}</p>
+          <ol class="cs-toc-list">
+            {chapters.map((chapter, index) => (
+              <li>
+                <a href={`#${chapter.id}`} aria-current={index === 0 ? 'true' : undefined}>
+                  {String(index + 1).padStart(2, '0')} · {chapter.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <details class="cs-toc-m glass light">
+          <summary>{copy.chaptersLabel}</summary>
+          <ol class="cs-toc-list">
+            {chapters.map((chapter, index) => (
+              <li>
+                <a href={`#${chapter.id}`} aria-current={index === 0 ? 'true' : undefined}>
+                  {String(index + 1).padStart(2, '0')} · {chapter.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </details>
+
+        <div class="cs-body">
+          <section id="problem" class="glass light cs-sec">
+            <p class="label">01</p>
+            <h2 class="cs-h2">{copy.problemTitle}</h2>
+            <div class="cs-split">
+              <div>
+                <p class="cs-lead">{copy.problemLead}</p>
+                <blockquote class="cs-quote">{copy.problemQuote}</blockquote>
+              </div>
+              <div class="cs-ask">
+                <p class="label">{copy.askLabel}</p>
+                <div class="cs-qs" role="group" aria-label={copy.questionsLabel}>
+                  {questions.map((item, index) => (
+                    <button
+                      class="cs-q"
+                      type="button"
+                      aria-pressed={index === 0 ? 'true' : 'false'}
+                      data-question
+                      data-bad={item.bad}
+                      data-good={item.good}
+                    >
+                      {item.q}
+                    </button>
+                  ))}
+                </div>
+                <div class="cs-answers" aria-live="polite">
+                  <div class="cs-ans muted">
+                    <span class="label">{copy.badLabel}</span>
+                    <span data-answer-bad>{questions[0].bad}</span>
+                  </div>
+                  <div class="cs-ans hit">
+                    <span class="label">{copy.goodLabel}</span>
+                    <span data-answer-good>{questions[0].good}</span>
+                  </div>
+                </div>
+                <p class="cs-note">{copy.sampleNote}</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="solution" class="glass light cs-sec">
+            <p class="label">02</p>
+            <h2 class="cs-h2">{copy.solutionTitle}</h2>
+            <p class="cs-lead">{copy.solutionLead}</p>
+            <div class="cs-tabs">
+              <div class="cs-tablist" role="tablist" aria-label={copy.rolesLabel} data-role-tabs>
+                {copy.roles.map((role, index) => (
+                  <button
+                    class="cs-tab"
+                    type="button"
+                    role="tab"
+                    id={`role-${index}`}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    aria-controls="role-panel"
+                    tabindex={index === 0 ? 0 : -1}
+                    data-role-tab={index}
+                  >
+                    <span class="mono">{String(index + 1).padStart(2, '0')}</span>
+                    {role.t}
+                  </button>
+                ))}
+              </div>
+              <div class="cs-panel" role="tabpanel" id="role-panel" aria-labelledby="role-0">
+                {copy.roles.map((role, index) => (
+                  <div class="role-panel" data-role-panel={index} hidden={index !== 0}>
+                    <pre class="sql">{role.snippet}</pre>
+                    <p>{role.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="dictionary" class="glass light cs-sec">
+            <p class="label">03</p>
+            <h2 class="cs-h2">{copy.dictTitle}</h2>
+            <p class="cs-lead">{copy.dictLead}</p>
+            <div class="lab" data-dict>
+              <div class="fctl dict-ctl">
+                <div class="fseg" role="group" aria-label={copy.columnsLabel}>
+                  {copy.dictColumns.map((column, index) => (
+                    <button
+                      class="seg"
+                      type="button"
+                      data-dict-col={index}
+                      aria-pressed={index === 0 ? 'true' : 'false'}
+                    >
+                      {column.name}
+                    </button>
+                  ))}
+                </div>
+                <button class="fbtn" type="button" data-dict-optional aria-pressed="false">
+                  {copy.showOptional}
+                </button>
+              </div>
+
+              <div class="dict-rows">
+                {copy.dictColumns.map((column, index) => (
+                  <div class="dict-column" data-dict-panel={index} hidden={index !== 0}>
+                    <div class="dict-row">
+                      <span class="mono dict-k">{copy.dictCoreLabels[0]}</span>
+                      <span class="dict-v mono">{column.name}</span>
+                    </div>
+                    <div class="dict-row">
+                      <span class="mono dict-k">{copy.dictCoreLabels[1]}</span>
+                      <span class="dict-v mono">{column.type}</span>
+                    </div>
+                    <div class="dict-row">
+                      <span class="mono dict-k">{copy.dictCoreLabels[2]}</span>
+                      <span class="dict-v">{column.unit}</span>
+                    </div>
+                    <div class="dict-row">
+                      <span class="mono dict-k">{copy.dictCoreLabels[3]}</span>
+                      <span class="dict-v mono">{column.example}</span>
+                    </div>
+                    <div class="dict-row">
+                      <span class="mono dict-k">{copy.dictCoreLabels[4]}</span>
+                      <span class="dict-v">{column.explanation}</span>
+                    </div>
+                    {column.category && (
+                      <div class="dict-row" data-dict-optional-row hidden>
+                        <span class="mono dict-k">{copy.dictOptionalLabels[0]}</span>
+                        <span class="dict-v mono">{column.category}</span>
+                      </div>
+                    )}
+                    {column.range && (
+                      <div class="dict-row" data-dict-optional-row hidden>
+                        <span class="mono dict-k">{copy.dictOptionalLabels[1]}</span>
+                        <span class="dict-v mono">{column.range}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <p class="cs-note">{copy.dictNote}</p>
+            </div>
+          </section>
+
+          <section id="architecture" class="glass light cs-sec">
+            <p class="label">04</p>
+            <h2 class="cs-h2">{copy.architectureTitle}</h2>
+            <p class="cs-lead">{copy.architectureLead}</p>
+            <div class="sys">
+              <ol class="sys-stack">
+                {copy.layers.map((layer, index) => (
+                  <li>
+                    <button
+                      class="sys-layer"
+                      type="button"
+                      aria-pressed={index === 2 ? 'true' : 'false'}
+                      style={`--d:${index / (copy.layers.length - 1)}`}
+                      data-sys-layer={index}
+                      data-name={layer.k}
+                      data-items={JSON.stringify(layer.items)}
+                    >
+                      <span class="mono">{String(index + 1).padStart(2, '0')}</span>
+                      <span>{layer.k}</span>
+                      {'badge' in layer && layer.badge && <span class="sys-fork">{layer.badge}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <div class="sys-detail" aria-live="polite">
+                <p class="label" data-sys-title>03 · {copy.layers[2].k}</p>
+                <ul class="cs-pop" data-sys-list>
+                  {copy.layers[2].items.map((item) => <li>{item}</li>)}
+                </ul>
+                <p class="sys-loop">
+                  <span class="sys-dot" aria-hidden="true"></span>
+                  {copy.sysLoop}
+                </p>
+              </div>
+            </div>
+
+            <figure class="nl2sql-diagram">
+              <button
+                class="fig-zoom"
+                type="button"
+                aria-label={`${isZh ? '放大' : 'Enlarge'}: ${copy.diagramCaption}`}
+              >
+                <img src={assets.arch} alt={copy.diagramCaption} loading="lazy" decoding="async" />
+              </button>
+              <figcaption>{copy.diagramCaption}</figcaption>
+            </figure>
+
+            <div class="cs-video" style="margin-top: 24px">
+              <video controls muted playsinline preload="metadata" poster={assets.poster} width="1600" height="900">
+                <source src={assets.video} type="video/mp4" />
+              </video>
+            </div>
+            <p class="cs-note" style="text-align: center">{copy.demoNote}</p>
+          </section>
+
+          <section id="looking" class="glass light cs-sec">
+            <p class="label">05</p>
+            <h2 class="cs-h2">{copy.lookingTitle}</h2>
+            <div class="lessons three">
+              {copy.lessons.map((lesson) => (
+                <div class="lesson">
+                  <span class="label">{lesson.label}</span>
+                  <p class="lesson-t">{lesson.t}</p>
+                  <p>{lesson.d}</p>
+                </div>
+              ))}
+            </div>
+            <p class="cs-note">
+              {copy.evalNote}{' '}
+              <a href={withLang(lang, '/articles/nl2sql-agent-eval-measurement-validity/')}>{copy.evalLink}</a>
+            </p>
+          </section>
+
+          <div class="glass light a-next">
+            <div>
+              <p class="label">{copy.endLabel}</p>
+              <p class="serif a-next-title">{copy.endTitle}</p>
+            </div>
+            <div class="a-next-actions">
+              <button class="btn-dark" type="button" data-open-writeup>
+                {copy.fullWriteUp}
+              </button>
+              <a class="btn-glass glass pill" href="mailto:xifan.zou@outlook.com">{copy.email}</a>
+              <a class="btn-glass glass pill" href={`${withLang(lang, '/')}#work`}>{copy.backToWork}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-head wrap" id="nl2sql-paper" hidden>
+        <p class="label chip">{copy.paperChip}</p>
+      </div>
+
+      <div class="paper-grid wrap" id="nl2sql-paper-grid" hidden>
+        <nav class="toc glass light paper-toc" aria-label={copy.contents}>
+          <p class="label">{copy.contents}</p>
+          <ol class="toc-list">
+            {paperToc.map((h) => (
+              <li class:list={[h.depth === 3 && 'toc-sub']}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <details class="toc-m glass light paper-toc">
+          <summary>{copy.contents}</summary>
+          <ol class="toc-list">
+            {paperToc.map((h) => (
+              <li class:list={[h.depth === 3 && 'toc-sub']}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+
+        <article class="prose paper-prose glass light" id="nl2sql-paper-prose">
+          <slot name="paper" />
+        </article>
+      </div>
+
+      <dialog class="zoom" id="nl2sql-zoom" tabindex="-1" aria-label={isZh ? '图片预览' : 'Figure preview'}>
+        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>×</button>
+        <img alt="" />
+        <p class="zoom-cap"></p>
+      </dialog>
+    </article>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>
+
+<script>
+  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animated stats counters.
+  const counters = [...document.querySelectorAll<HTMLElement>('[data-counter]')];
+  const runCounters = () => {
+    counters.forEach((el) => {
+      const target = Number(el.dataset.counter || 0);
+      if (reduced) {
+        el.textContent = target.toLocaleString('en-US');
+        return;
+      }
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / 1400);
+        el.textContent = Math.round(target * (1 - (1 - p) ** 3)).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+  const statsEl = document.querySelector<HTMLElement>('[data-stats]');
+  if (statsEl && 'IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          runCounters();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(statsEl);
+  } else {
+    runCounters();
+  }
+
+  // Chapter TOC scroll-spy + smooth scrolling.
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.cs-toc-list a')];
+  const chapterIds = ['problem', 'solution', 'dictionary', 'architecture', 'looking'];
+  const chapterSections = chapterIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+  let tocFrame = 0;
+  const updateToc = () => {
+    tocFrame = 0;
+    let active = chapterSections[0]?.id || '';
+    for (const section of chapterSections) {
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.35) active = section.id;
+    }
+    tocLinks.forEach((link) => {
+      if (link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!tocFrame) tocFrame = requestAnimationFrame(updateToc);
+    },
+    { passive: true },
+  );
+  updateToc();
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('.cs-toc-list a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById((link.getAttribute('href') || '').slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  const replayPop = (el: Element | null) => {
+    if (!el) return;
+    el.classList.remove('cs-pop');
+    void (el as HTMLElement).offsetWidth;
+    el.classList.add('cs-pop');
+  };
+
+  // Problem: vague question vs chatbot guess vs agent follow-up.
+  const questionButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-question]')];
+  const answerBad = document.querySelector<HTMLElement>('[data-answer-bad]');
+  const answerGood = document.querySelector<HTMLElement>('[data-answer-good]');
+  questionButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      questionButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      if (answerBad) answerBad.textContent = button.dataset.bad || '';
+      if (answerGood) answerGood.textContent = button.dataset.good || '';
+      replayPop(answerBad);
+      replayPop(answerGood);
+    });
+  });
+
+  // Roles: tab switching with click + arrow keys.
+  const roleTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-role-tab]')];
+  const rolePanels = [...document.querySelectorAll<HTMLElement>('[data-role-panel]')];
+  const rolePanel = document.getElementById('role-panel');
+  const selectRole = (index: number, focusTab = false) => {
+    const tab = roleTabs[index];
+    if (!tab) return;
+    roleTabs.forEach((candidate, i) => {
+      candidate.setAttribute('aria-selected', String(i === index));
+      candidate.tabIndex = i === index ? 0 : -1;
+    });
+    rolePanels.forEach((panel, i) => {
+      panel.hidden = i !== index;
+      if (i === index) replayPop(panel);
+    });
+    rolePanel?.setAttribute('aria-labelledby', tab.id);
+    if (focusTab) tab.focus();
+  };
+  roleTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectRole(index));
+  });
+  document.querySelector<HTMLElement>('[data-role-tabs]')?.addEventListener('keydown', (event) => {
+    if (!roleTabs.length) return;
+    const current = Math.max(0, roleTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      selectRole((current + 1) % roleTabs.length, true);
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      selectRole((current + roleTabs.length - 1) % roleTabs.length, true);
+    }
+  });
+
+  // Dictionary inspector: column tabs + optional fields toggle.
+  const dictColButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-dict-col]')];
+  const dictPanels = [...document.querySelectorAll<HTMLElement>('[data-dict-panel]')];
+  const dictOptionalRows = [...document.querySelectorAll<HTMLElement>('[data-dict-optional-row]')];
+  const dictOptionalBtn = document.querySelector<HTMLButtonElement>('[data-dict-optional]');
+  dictColButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      dictColButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      dictPanels.forEach((panel, i) => {
+        panel.hidden = i !== index;
+      });
+    });
+  });
+  dictOptionalBtn?.addEventListener('click', () => {
+    const on = dictOptionalBtn.getAttribute('aria-pressed') !== 'true';
+    dictOptionalBtn.setAttribute('aria-pressed', String(on));
+    dictOptionalBtn.classList.toggle('on', on);
+    dictOptionalRows.forEach((row) => {
+      row.hidden = !on;
+    });
+  });
+
+  // Architecture layers: click to update the detail panel.
+  const layerButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-sys-layer]')];
+  const sysTitle = document.querySelector<HTMLElement>('[data-sys-title]');
+  const sysList = document.querySelector<HTMLElement>('[data-sys-list]');
+  layerButtons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      layerButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      const name = button.dataset.name || '';
+      if (sysTitle) sysTitle.textContent = `${String(index + 1).padStart(2, '0')} · ${name}`;
+      if (sysList) {
+        let items: string[] = [];
+        try {
+          items = JSON.parse(button.dataset.items || '[]');
+        } catch (_) {}
+        sysList.replaceChildren(
+          ...items.map((item) => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            return li;
+          }),
+        );
+        replayPop(sysList);
+      }
+    });
+  });
+
+  // Full write-up: reveal inline (same reading system as the article page).
+  const writeUpHead = document.querySelector<HTMLElement>('#nl2sql-paper');
+  const writeUpGrid = document.querySelector<HTMLElement>('#nl2sql-paper-grid');
+  const writeUpProse = document.querySelector<HTMLElement>('#nl2sql-paper-prose');
+  const readbar = document.querySelector<HTMLElement>('.nl2sql-page .readbar i');
+  const writeUpLinks = [...document.querySelectorAll<HTMLAnchorElement>('#nl2sql-paper-grid .paper-toc .toc-list a')];
+
+  const openWriteUp = () => {
+    if (!writeUpHead || !writeUpGrid) return;
+    writeUpHead.hidden = false;
+    writeUpGrid.hidden = false;
+    requestAnimationFrame(() => {
+      writeUpHead.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-open-writeup]').forEach((button) => {
+    button.addEventListener('click', openWriteUp);
+  });
+
+  if (writeUpProse) {
+    writeUpProse.querySelectorAll('img').forEach((img) => {
+      if (img.closest('.fig-zoom') || img.closest('[data-carousel]')) return;
+      const alt = img.getAttribute('alt') || '';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'fig-zoom';
+      button.setAttribute('aria-label', `${zh ? '放大' : 'Enlarge'}: ${alt || 'figure'}`);
+      const existingFigure = img.closest('figure');
+      let figure: HTMLElement;
+      if (existingFigure) {
+        figure = existingFigure;
+        figure.insertBefore(button, figure.firstChild);
+      } else {
+        figure = document.createElement('figure');
+        const parent = img.parentElement;
+        if (parent && parent.tagName === 'P' && !(parent.textContent || '').trim()) {
+          parent.replaceWith(figure);
+        } else {
+          img.replaceWith(figure);
+        }
+        figure.appendChild(button);
+      }
+      button.appendChild(img);
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+      img.removeAttribute('fetchpriority');
+      if (alt && !figure.querySelector('figcaption')) {
+        const caption = document.createElement('figcaption');
+        caption.textContent = alt;
+        figure.appendChild(caption);
+      }
+    });
+
+    writeUpProse.querySelectorAll('table').forEach((table) => {
+      if (table.closest('.tbl')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tbl';
+      wrapper.setAttribute('tabindex', '0');
+      table.replaceWith(wrapper);
+      wrapper.appendChild(table);
+    });
+
+    writeUpProse.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#')) return;
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noreferrer');
+      try {
+        link.href = new URL(href, window.location.origin).href;
+      } catch (_) {}
+    });
+  }
+
+  const zoomDialog = document.querySelector<HTMLDialogElement>('#nl2sql-zoom');
+  const zoomImg = zoomDialog?.querySelector<HTMLImageElement>('img');
+  const zoomCap = zoomDialog?.querySelector<HTMLElement>('.zoom-cap');
+  document.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.nl2sql-page .fig-zoom');
+    if (!button) return;
+    const img = button.querySelector<HTMLImageElement>('img');
+    if (!img || !zoomDialog || !zoomImg) return;
+    event.preventDefault();
+    zoomImg.src = img.currentSrc || img.src;
+    zoomImg.alt = img.alt || '';
+    if (zoomCap) zoomCap.textContent = img.alt || '';
+    zoomDialog.showModal();
+    zoomDialog.focus();
+  });
+  zoomDialog?.addEventListener('click', (event) => {
+    if (event.target === zoomDialog) zoomDialog.close();
+  });
+  zoomDialog?.querySelector<HTMLButtonElement>('.close')?.addEventListener('click', () => zoomDialog?.close());
+
+  let paperFrame = 0;
+  const updatePaperReading = () => {
+    paperFrame = 0;
+    let progress = 0;
+    const visible = writeUpProse && writeUpGrid && !writeUpGrid.hidden;
+    if (visible && writeUpProse) {
+      const rect = writeUpProse.getBoundingClientRect();
+      const total = rect.height - window.innerHeight * 0.6;
+      progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
+    }
+    if (readbar) readbar.style.transform = `scaleX(${progress})`;
+
+    let active = '';
+    if (visible && writeUpProse) {
+      for (const heading of writeUpProse.querySelectorAll<HTMLElement>('h2[id], h3[id]')) {
+        if (heading.getBoundingClientRect().top < window.innerHeight * 0.3) active = heading.id;
+        else break;
+      }
+    }
+    writeUpLinks.forEach((link) => {
+      if (active && link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const schedulePaperReading = () => {
+    if (!paperFrame) paperFrame = requestAnimationFrame(updatePaperReading);
+  };
+  window.addEventListener('scroll', schedulePaperReading, { passive: true });
+  window.addEventListener('resize', schedulePaperReading);
+  updatePaperReading();
+</script>
