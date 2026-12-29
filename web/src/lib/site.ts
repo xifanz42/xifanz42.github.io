@@ -10,6 +10,7 @@ export const SITE = {
   clarityId: 'yk3e1tw4zc',
   gscVerification: 'vv6XQcPp1r31BKdT4Gt2_LHDXm-eSv6JnqmJNn7ozUA',
   langStorageKey: 'xifan_preferred_language',
+  themeStorageKey: 'xifan_theme',
 };
 
 export function langPrefix(lang: Lang): string {

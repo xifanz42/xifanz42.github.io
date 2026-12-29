@@ -34,10 +34,20 @@ const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}
 const isProd = import.meta.env.PROD;
 ---
 <!doctype html>
-<html lang={isZh ? 'zh-CN' : 'en'}>
+<html lang={isZh ? 'zh-CN' : 'en'} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ themeKey: SITE.themeStorageKey }}>
+      (() => {
+        try {
+          const saved = localStorage.getItem(themeKey);
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (_) {}
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1d3a44" />
@@ -134,7 +144,32 @@ const isProd = import.meta.env.PROD;
       <img alt="" />
     </div>
 
-    <script is:inline define:vars={{ storageKey: SITE.langStorageKey, isHome }}>
+    <script is:inline define:vars={{ storageKey: SITE.langStorageKey, themeKey: SITE.themeStorageKey, isHome }}>
+      // Theme toggle: dark (default) / light, persisted in localStorage.
+      const themeButtons = [...document.querySelectorAll('[data-theme-toggle]')];
+      const syncThemeButtons = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        themeButtons.forEach((btn) => {
+          const label = light ? btn.dataset.labelDark : btn.dataset.labelLight;
+          if (label) {
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+          }
+          btn.setAttribute('aria-pressed', String(light));
+        });
+      };
+      syncThemeButtons();
+      document.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem(themeKey, next);
+        } catch (_) {}
+        syncThemeButtons();
+      });
+
       // Hide the topbar while scrolling down on inner pages; keep it fixed on the homepage.
       const topbar = document.querySelector('.topbar');
       if (topbar && !isHome) {
