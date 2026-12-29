@@ -16,13 +16,6 @@ Risk-aware engineering is not about eliminating uncertainty or avoiding experime
 
 That means paying attention to observability and evaluation, checking whether a measurement supports the conclusion being drawn, protecting data integrity, and considering how a system can recover. The right balance depends on context: reliability, speed, cost and reversibility all involve trade-offs.
 
-## A path through systems and software
-
-- **Explainable AI and NLP — Mishcon de Reya placement.** An early interest in how model behavior can be understood and explained.
-- **Operational analytics and data engineering — Westwell.** Working with operational data and recurring analysis in an autonomous commercial vehicle setting.
-- **Full-stack SaaS and product development — LeadX.** Building a Web3 compliance sales intelligence product with a startup team.
-- **Agent engineering and LLM evaluation — NL2SQL Agent.** Exploring clarification, controlled query execution, and how to evaluate agent behavior.
-
 ## Current interests
 
 Applied AI, agent engineering, LLM evaluation, data systems, and the practical work of making AI applications more reliable.

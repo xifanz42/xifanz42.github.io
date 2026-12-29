@@ -1,0 +1,338 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { altLang, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const altPath = withLang(altLang(lang), '/journey/');
+
+const journey = isZh
+  ? [
+      {
+        place: '荷兰 · 阿姆斯特丹',
+        meta: '2018 · 商业经济学',
+        why: '为什么选荷兰？因为这里不是中国学生热门的留学目的地，我可以把英语真正用起来。毕竟，学习一件事最好的方式就是去做。',
+      },
+      {
+        place: '荷兰 · 阿姆斯特丹',
+        meta: '2020 · 阿姆斯特丹大学 AI & Data Science 方向',
+        why: '我着迷于计算机如何理解文本与自然语言，以及机器学习算法如何预测现实世界中的事情。',
+      },
+      {
+        place: '英国 · 伦敦',
+        meta: '2021 · 商业分析硕士（MSc Business Analytics）',
+        why: '在伦敦读书时，我发现自己对写代码更感兴趣，于是选修了工程学院的 Data Engineering、NLP 和 Predictive Analytics。',
+      },
+      {
+        place: 'Mishcon de Reya',
+        meta: '可解释 AI 与 NLP · 实习',
+        why: '早期关注模型行为如何被理解与解释。',
+      },
+      {
+        place: 'Westwell',
+        meta: '运营分析与数据工程',
+        why: '在无人驾驶商用车场景中接触运营数据与重复性分析工作。',
+      },
+      {
+        place: 'LeadX',
+        meta: '全栈 SaaS 与产品开发',
+        why: '与初创团队共同构建 Web3 合规销售情报产品。',
+      },
+      {
+        place: 'NL2SQL Agent',
+        meta: 'Agent 工程与 LLM 评估',
+        why: '探索需求澄清、可控查询执行，以及如何评估 Agent 行为。',
+      },
+    ]
+  : [
+      {
+        place: 'Amsterdam, Netherlands',
+        meta: '2018 · Business Economics',
+        why: "Why the Netherlands? It isn't a popular study-abroad destination for Chinese students, so I could fully practise my English. After all, the best way to learn something is to put it into practice.",
+      },
+      {
+        place: 'Amsterdam, Netherlands',
+        meta: '2020 · AI & Data Science track, UvA',
+        why: 'I was fascinated by how computers can understand text and natural language, and how machine learning algorithms can predict things in real life.',
+      },
+      {
+        place: 'London, UK',
+        meta: '2021 · MSc Business Analytics',
+        why: 'While studying, I found coding more attractive, so I took Data Engineering, NLP and Predictive Analytics from the Engineering department.',
+      },
+      {
+        place: 'Mishcon de Reya',
+        meta: 'Explainable AI and NLP · placement',
+        why: 'An early interest in how model behavior can be understood and explained.',
+      },
+      {
+        place: 'Westwell',
+        meta: 'Operational analytics and data engineering',
+        why: 'Working with operational data and recurring analysis in an autonomous commercial vehicle setting.',
+      },
+      {
+        place: 'LeadX',
+        meta: 'Full-stack SaaS and product development',
+        why: 'Building a Web3 compliance sales intelligence product with a startup team.',
+      },
+      {
+        place: 'NL2SQL Agent',
+        meta: 'Agent engineering and LLM evaluation',
+        why: 'Exploring clarification, controlled query execution, and how to evaluate agent behavior.',
+      },
+    ];
+
+const endLabel = isZh ? '未完待续……' : 'To be continued…';
+
+const journeyArt = [
+  // 2018 Amsterdam: canal houses + bicycle
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M26 150V88l15-17 15 17v62M60 150V72l17-15 17 15v78M98 150V94l14-13 14 13v56" fill="rgba(36,92,134,.06)"/>
+    <path d="M20 150h110"/>
+    <path d="M38 104h6M38 120h6M72 92h6M72 108h6M72 124h6M108 108h6M108 124h6"/>
+    <path d="M30 140c18 8 42 8 66 0s44-8 66 0" stroke-dasharray="4 6"/>
+    <circle cx="186" cy="142" r="14"/><circle cx="228" cy="142" r="14"/>
+    <path d="M186 142l14-26h18l10 26M200 116l-4-10h-10M214 116l8 26M198 132h18"/>
+    <path d="M146 172h84" stroke-dasharray="2 7"/>
+    <circle cx="172" cy="58" r="1.6" fill="currentColor"/><circle cx="236" cy="84" r="1.4" fill="currentColor"/><circle cx="128" cy="42" r="1.4" fill="currentColor"/>
+  </svg>`,
+  // 2020 UvA: language bubbles + ML network + prediction line
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="30" y="38" width="108" height="70" rx="12" fill="rgba(36,92,134,.07)"/>
+    <path d="M34 108l-4 14 18-10" />
+    <path d="M50 62h62M50 78h44M50 94h52"/>
+    <circle cx="186" cy="64" r="10" fill="#f8fbfb"/>
+    <circle cx="158" cy="116" r="8" fill="rgba(36,92,134,.14)"/>
+    <circle cx="212" cy="116" r="8" fill="rgba(36,92,134,.14)"/>
+    <circle cx="236" cy="72" r="7" fill="#f8fbfb"/>
+    <path d="M177 71l-13 37M196 70l14 38M166 116h38"/>
+    <path d="M142 176h98M142 176v-46" />
+    <path d="M150 162l24-12 22 6 26-30" />
+    <circle cx="174" cy="150" r="2.4" fill="currentColor"/><circle cx="196" cy="156" r="2.4" fill="currentColor"/><circle cx="222" cy="126" r="2.4" fill="currentColor"/>
+    <circle cx="32" cy="156" r="1.5" fill="currentColor"/><circle cx="118" cy="34" r="1.4" fill="currentColor"/>
+  </svg>`,
+  // 2021 London: Big Ben + skyline + code and analytics bars
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M58 36l-12 30h24zM48 66h20v94H48zM58 66V42" fill="rgba(36,92,134,.06)"/>
+    <circle cx="58" cy="86" r="9"/>
+    <path d="M58 80v6l4 4"/>
+    <path d="M88 160v-34h20v34M116 160V94h26v66M150 160v-48h24v48" fill="rgba(36,92,134,.05)"/>
+    <path d="M30 160h166"/>
+    <path d="M188 66l-12 14 12 14M228 66l12 14-12 14M216 54l-14 44"/>
+    <path d="M190 154v-26M206 154v-42M222 154v-32M238 154v-20"/>
+    <path d="M38 176h186" stroke-dasharray="2 7"/>
+    <circle cx="244" cy="94" r="1.5" fill="currentColor"/><circle cx="34" cy="50" r="1.4" fill="currentColor"/>
+  </svg>`,
+  // Mishcon de Reya: document + magnifier
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="28" y="24" width="118" height="152" rx="10" fill="rgba(36,92,134,.07)"/>
+    <path d="M50 56h74M50 78h58M50 100h74M50 122h44M50 144h62"/>
+    <circle cx="172" cy="102" r="34" fill="rgba(36,92,134,.09)"/>
+    <path d="M197 127l25 25M159 96c5-9 17-9 22 0M157 110h30"/>
+    <path d="M34 180h112" stroke-dasharray="2 7"/>
+    <circle cx="122" cy="36" r="1.6" fill="currentColor"/><circle cx="236" cy="58" r="1.4" fill="currentColor"/><circle cx="214" cy="176" r="1.6" fill="currentColor"/>
+  </svg>`,
+  // Westwell: autonomous truck + route + data bars
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="40" y="92" width="112" height="52" rx="6" fill="rgba(36,92,134,.07)"/>
+    <path d="M152 106h32l22 22v16h-54z"/>
+    <circle cx="78" cy="150" r="13" fill="#f8fbfb"/>
+    <circle cx="180" cy="150" r="13" fill="#f8fbfb"/>
+    <path d="M32 178c38-16 78 16 118 0s72-14 82-10" stroke-dasharray="5 7"/>
+    <path d="M56 112h40M110 112h30"/>
+    <path d="M204 46l-8 12h16l-8 12"/>
+    <rect x="196" y="76" width="10" height="22" rx="2" fill="rgba(36,92,134,.18)"/>
+    <rect x="212" y="64" width="10" height="34" rx="2" fill="rgba(36,92,134,.18)"/>
+    <rect x="228" y="54" width="10" height="44" rx="2" fill="rgba(36,92,134,.18)"/>
+    <circle cx="44" cy="62" r="1.6" fill="currentColor"/><circle cx="138" cy="48" r="1.4" fill="currentColor"/>
+  </svg>`,
+  // LeadX: company graph in a browser
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="30" y="26" width="200" height="148" rx="12" fill="rgba(36,92,134,.06)"/>
+    <path d="M54 50h150M54 66h96"/>
+    <circle cx="76" cy="120" r="14" fill="#f8fbfb"/>
+    <circle cx="132" cy="86" r="12" fill="rgba(36,92,134,.14)"/>
+    <circle cx="132" cy="150" r="12" fill="#f8fbfb"/>
+    <circle cx="192" cy="114" r="14" fill="rgba(36,92,134,.14)"/>
+    <circle cx="188" cy="64" r="9" fill="#f8fbfb"/>
+    <path d="M90 112l30-16M90 128l30 14M144 94l32 12M144 146l36-22M180 70l6 28"/>
+    <circle cx="222" cy="38" r="1.5" fill="currentColor"/><circle cx="40" cy="182" r="1.5" fill="currentColor"/>
+  </svg>`,
+  // NL2SQL Agent: database + chat bubbles
+  `<svg viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <ellipse cx="82" cy="54" rx="44" ry="15" fill="rgba(36,92,134,.09)"/>
+    <path d="M38 54v72c0 8 20 15 44 15s44-7 44-15V54"/>
+    <path d="M38 82c0 8 20 15 44 15s44-7 44-15M38 110c0 8 20 15 44 15s44-7 44-15"/>
+    <path d="M150 44h70a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10h-28l-18 16v-16h-24a10 10 0 0 1-10-10V54a10 10 0 0 1 10-10z" fill="rgba(36,92,134,.07)"/>
+    <path d="M158 66h54M158 82h34"/>
+    <path d="M138 146h74M138 168h52"/>
+    <circle cx="126" cy="154" r="11" fill="#f8fbfb"/>
+    <circle cx="236" cy="176" r="1.5" fill="currentColor"/><circle cx="30" cy="34" r="1.4" fill="currentColor"/>
+  </svg>`
+];
+---
+
+<SiteLayout
+  title={isZh ? '旅程' : 'Journey'}
+  description={isZh ? '一段从商业经济学到 AI、数据与工程的旅程。' : 'A journey from business economics to AI, data and engineering.'}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="about-dark"
+>
+  <SiteHeader lang={lang} active="journey" alternatePath={altPath} />
+
+  <main class="wrap page-main about-page journey-page">
+    <svg class="jr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="jr-ink" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <section class="page-hero glass">
+      <span class="chip">{isZh ? '关于 / 旅程' : 'ABOUT / JOURNEY'}</span>
+      <h1>{isZh ? '旅程' : 'Journey'}</h1>
+      <p class="lead">
+        {isZh
+          ? '一段从商业经济学到 AI、数据与工程的旅程。'
+          : 'A journey from business economics to AI, data and engineering.'}
+      </p>
+    </section>
+
+    <section class="inner-card glass journey-card">
+      <div class="jr" data-journey>
+        <div class="jr__line" aria-hidden="true">
+          <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+            <path
+              d="M20 0 C 34 60, 6 120, 20 180 S 34 300, 20 360 S 6 480, 20 540 S 34 660, 20 720 S 6 840, 20 900 S 26 970, 20 1000"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+        </div>
+        <ol class="jr__list">
+          {journey.map((item, index) => (
+            <li class:list={['jr__item', index % 2 === 1 && 'jr__item--r']}>
+              {item.why && (
+                <div class="jr__move" data-why-move>
+                  <button
+                    class="jr__why"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls={`why-${index}`}
+                    data-why-btn
+                  >
+                    {isZh ? '为什么？' : 'Why?'}
+                  </button>
+                  <p class="jr__bubble" id={`why-${index}`} role="note">{item.why}</p>
+                </div>
+              )}
+              <div class="jr__stop" data-stop>
+                <span class="jr__dot" aria-hidden="true"></span>
+                <div class="jr__art" aria-hidden="true" set:html={journeyArt[index % journeyArt.length]} />
+                <div class="jr__text">
+                  <span class="jr__org">{item.meta}</span>
+                  <h3 class="jr__area">{item.place}</h3>
+                </div>
+              </div>
+            </li>
+          ))}
+          <li class="jr__end" data-stop>
+            <svg class="jr__curl" viewBox="0 0 160 150" aria-hidden="true">
+              <path
+                pathLength="1"
+                d="M80 0 C 80 26, 66 40, 70 60 C 74 84, 112 86, 112 62 C 112 42, 86 40, 84 58 C 82 76, 96 96, 80 112 C 72 120, 76 128, 80 132"
+              />
+              <circle class="jr__curl-circle" cx="80" cy="134" r="11" />
+            </svg>
+            <p class="jr__end-text">{endLabel}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>
+
+<script>
+  const jr = document.querySelector<HTMLElement>('[data-journey]');
+  if (jr) {
+    const line = jr.querySelector<HTMLElement>('.jr__line');
+    const stops = [...jr.querySelectorAll<HTMLElement>('[data-stop]')];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+
+    const updateJourney = () => {
+      frame = 0;
+      if (!line) return;
+      if (reduced) {
+        jr.style.setProperty('--drawn', '1');
+        stops.forEach((stop) => stop.classList.add('is-reached'));
+        return;
+      }
+      const lineRect = line.getBoundingClientRect();
+      const trigger = window.innerHeight * 0.62;
+      const progress = Math.min(1, Math.max(0.02, (trigger - lineRect.top) / Math.max(1, lineRect.height)));
+      jr.style.setProperty('--drawn', progress.toFixed(4));
+      stops.forEach((stop) => {
+        const rect = stop.getBoundingClientRect();
+        stop.classList.toggle('is-reached', rect.top + rect.height * 0.3 < trigger);
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(updateJourney);
+    };
+
+    updateJourney();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+  }
+
+  // Why? pill: hover / focus / tap reveals the explanation bubble.
+  const whyButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-why-btn]')];
+  const closeWhy = (btn: HTMLButtonElement) => {
+    btn.closest('.jr__move')?.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  const closeAllWhy = (except?: HTMLButtonElement) => {
+    whyButtons.forEach((btn) => {
+      if (btn !== except) closeWhy(btn);
+    });
+  };
+  const openWhy = (btn: HTMLButtonElement) => {
+    closeAllWhy(btn);
+    btn.closest('.jr__move')?.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+  };
+  whyButtons.forEach((btn) => {
+    let lastPointer = '';
+    btn.addEventListener('pointerdown', (event) => {
+      lastPointer = event.pointerType;
+    });
+    btn.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') openWhy(btn);
+    });
+    btn.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') closeWhy(btn);
+    });
+    btn.addEventListener('focus', () => openWhy(btn));
+    btn.addEventListener('blur', () => closeWhy(btn));
+    btn.addEventListener('click', () => {
+      if (lastPointer === 'mouse') return;
+      if (btn.closest('.jr__move')?.classList.contains('is-open')) closeWhy(btn);
+      else openWhy(btn);
+    });
+    btn.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeWhy(btn);
+    });
+  });
+</script>

@@ -10,7 +10,7 @@ interface Props {
   ogImage?: string;
   hasMath?: boolean;
   isHome?: boolean;
-  bgScene?: 'hero' | 'work' | 'about';
+  bgScene?: 'hero' | 'work' | 'about' | 'about-dark';
 }
 
 const {
@@ -122,10 +122,10 @@ const isProd = import.meta.env.PROD;
     )}
   </head>
   <body>
-    <div class="bgs" aria-hidden="true">
+    <div class:list={['bgs', bgScene === 'about-dark' && 'dark-bg']} aria-hidden="true">
       <div class={`bg-layer bg-hero${bgScene === 'hero' ? ' is-active' : ''}`} data-bg="hero"></div>
       <div class={`bg-layer bg-work${bgScene === 'work' ? ' is-active' : ''}`} data-bg="work"></div>
-      <div class={`bg-layer bg-about${bgScene === 'about' ? ' is-active' : ''}`} data-bg="about"></div>
+      <div class={`bg-layer bg-about${bgScene === 'about' || bgScene === 'about-dark' ? ' is-active' : ''}`} data-bg="about"></div>
     </div>
 
     <slot />

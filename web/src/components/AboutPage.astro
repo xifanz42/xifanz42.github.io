@@ -1,9 +1,9 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import { SITE, altLang, withLang, type Lang } from '../lib/site';
+import { altLang, withLang, type Lang } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -15,8 +15,26 @@ const [page] = await getCollection(
   'pages',
   (p) => p.data.key === 'about' && p.data.lang === lang
 );
-const { Content } = await render(page);
 const altPath = withLang(altLang(lang), '/about/');
+
+// Parse the existing Markdown into sections; no new copy is introduced.
+const sections = (page.body || '')
+  .split(/^## /m)
+  .slice(1)
+  .map((block) => {
+    const lines = block.split('\n');
+    const title = (lines.shift() || '').trim();
+    const content = lines.join('\n').trim();
+    return { title, content };
+  });
+const intro = sections[0];
+const journeyHeading = isZh ? '从理解系统到构建软件' : 'A path through systems and software';
+const otherSections = sections.filter((section, index) => index !== 0 && section.title !== journeyHeading);
+const paragraphs = (content: string) =>
+  content
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean);
 ---
 
 <SiteLayout
@@ -31,31 +49,23 @@ const altPath = withLang(altLang(lang), '/about/');
   <main class="wrap page-main about-page">
     <div class="about-wrap">
       <header class="glass light about-card about-head">
-        <span class="chip light">{isZh ? '关于 / 工程思考' : 'ABOUT / ENGINEERING PHILOSOPHY'}</span>
         <h1>{page.data.title}</h1>
         {page.data.description && <p class="lead">{page.data.description}</p>}
       </header>
 
-      <article class="prose paper-prose glass light about-card about-prose">
-        <Content />
-      </article>
+      {intro && (
+        <section class="glass light about-card about-statement">
+          <h2 class="about-statement-title">{intro.title}</h2>
+          {paragraphs(intro.content).map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      )}
 
-      <section class="glass light about-card about-contact">
-        <p class="label">{isZh ? '打个招呼' : 'Say hi'}</p>
-        <a class="about-mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <div class="about-actions">
-          <a class="btn-dark" href={SITE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a
-            class="btn-glass glass pill"
-            href={altPath}
-            data-set-lang={altLang(lang)}
-            hreflang={isZh ? 'en' : 'zh-CN'}
-            lang={isZh ? 'en' : 'zh-CN'}
-          >
-            {isZh ? 'English ↗' : '简体中文 ↗'}
-          </a>
-        </div>
-      </section>
+      {otherSections.map((section) => (
+        <section class="glass light about-card about-section">
+          <h2>{section.title}</h2>
+          {paragraphs(section.content).map((paragraph) => <p>{paragraph}</p>)}
+        </section>
+      ))}
     </div>
 
     <SiteFooter lang={lang} />

@@ -4,7 +4,7 @@ import { SITE, altLang, withLang, type Lang } from '../lib/site';
 interface Props {
   lang?: Lang;
   isHome?: boolean;
-  active?: 'work' | 'writing' | 'about' | 'others' | 'search' | 'none';
+  active?: 'work' | 'writing' | 'about' | 'journey' | 'others' | 'search' | 'none';
   alternatePath?: string;
 }
 
@@ -18,13 +18,15 @@ const homeHref = isHome ? '#top' : withLang(lang, '/');
 
 const navItems = isHome
   ? [
-      { id: 'work', label: isZh ? '项目' : 'Work', href: '#work' },
+      { id: 'work', label: isZh ? '项目' : 'Projects', href: '#work' },
       { id: 'writing', label: isZh ? '写作' : 'Writing', href: '#writing' },
+      { id: 'journey', label: isZh ? '旅程' : 'Journey', href: withLang(lang, '/journey/') },
       { id: 'about', label: isZh ? '关于' : 'About', href: '#about' },
     ]
   : [
-      { id: 'work', label: isZh ? '项目' : 'Work', href: withLang(lang, '/portfolio/') },
+      { id: 'work', label: isZh ? '项目' : 'Projects', href: withLang(lang, '/portfolio/') },
       { id: 'writing', label: isZh ? '写作' : 'Writing', href: withLang(lang, '/articles/') },
+      { id: 'journey', label: isZh ? '旅程' : 'Journey', href: withLang(lang, '/journey/') },
       { id: 'about', label: isZh ? '关于' : 'About', href: withLang(lang, '/about/') },
     ];
 ---
