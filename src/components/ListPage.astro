@@ -3,7 +3,14 @@ import { getCollection, render } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import { altLang, formatDateShort, portfolioHref, slugifyTerm, withLang, type Lang } from '../lib/site';
+import {
+  altLang,
+  formatDateShort,
+  portfolioHref,
+  slugifyTerm,
+  withLang,
+  type Lang,
+} from '../lib/site';
 
 interface Props {
   section: 'articles' | 'portfolio';
@@ -20,12 +27,13 @@ const indexPages = await getCollection(
 const indexPage = indexPages[0];
 const rendered = indexPage ? await render(indexPage) : null;
 
-const entries = (
-  await getCollection(section, (e) => e.data.lang === lang && !e.data.draft)
-).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const entries = (await getCollection(section, (e) => e.data.lang === lang && !e.data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 
 const altPath = withLang(altLang(lang), `/${section}/`);
 ---
+
 <SiteLayout
   title={indexPage?.data.title ?? (section === 'portfolio' ? 'Portfolio' : 'Articles')}
   description={indexPage?.data.description ?? ''}
@@ -82,35 +90,32 @@ const altPath = withLang(altLang(lang), `/${section}/`);
             ? portfolioHref(lang, entry.data.urlSlug)
             : withLang(lang, `/${section}/${entry.data.urlSlug}/`);
         return (
-        <a
-          class="inner-card glass"
-          href={href}
-        >
-          {entry.data.featuredImage && section === 'portfolio' && (
-            <img
-              class="inner-card-cover"
-              src={entry.data.featuredImage}
-              alt={entry.data.title}
-              loading="lazy"
-            />
-          )}
-          <div class="inner-card-meta">
-            <span>{formatDateShort(entry.data.date)}</span>
-            {entry.data.authorship && <span>{entry.data.authorship}</span>}
-            {entry.data.topic && <span>{entry.data.topic}</span>}
-          </div>
-          <h2>{entry.data.title}</h2>
-          {entry.data.summary && <p>{entry.data.summary}</p>}
-          {entry.data.tags.length > 0 && (
-            <div class="tax-pills" style="margin-top: auto;">
-              {entry.data.tags.map((tag) => (
-                <span class="tax-pill" data-tag={slugifyTerm(tag)}>
-                  {tag}
-                </span>
-              ))}
+          <a class="inner-card glass" href={href}>
+            {entry.data.featuredImage && section === 'portfolio' && (
+              <img
+                class="inner-card-cover"
+                src={entry.data.featuredImage}
+                alt={entry.data.title}
+                loading="lazy"
+              />
+            )}
+            <div class="inner-card-meta">
+              <span>{formatDateShort(entry.data.date)}</span>
+              {entry.data.authorship && <span>{entry.data.authorship}</span>}
+              {entry.data.topic && <span>{entry.data.topic}</span>}
             </div>
-          )}
-        </a>
+            <h2>{entry.data.title}</h2>
+            {entry.data.summary && <p>{entry.data.summary}</p>}
+            {entry.data.tags.length > 0 && (
+              <div class="tax-pills" style="margin-top: auto;">
+                {entry.data.tags.map((tag) => (
+                  <span class="tax-pill" data-tag={slugifyTerm(tag)}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </a>
         );
       })}
     </div>

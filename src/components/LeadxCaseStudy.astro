@@ -30,7 +30,12 @@ const copy = isZh
       title: 'LeadX',
       sub: '一款从 0 到 1 打造的 Web3 合规销售情报 SaaS：作为唯一技术负责人独立交付，并跑通真实付费 B2B 客户',
       tags: ['唯一技术负责人', '联合创始人 + 2 名数据实习生', 'PostgreSQL · RLS · Next.js'],
-      statsLabels: ['牌照数据记录', '真实用户操作', '交付给客户的公司数', '数据库迁移 / 表 / RPC / RLS 策略'],
+      statsLabels: [
+        '牌照数据记录',
+        '真实用户操作',
+        '交付给客户的公司数',
+        '数据库迁移 / 表 / RPC / RLS 策略',
+      ],
       chaptersLabel: '章节',
       demoNote: '产品演示 · 所有数据均已脱敏',
       problemTitle: '谁持有牌照，它现在还有效吗？',
@@ -45,8 +50,7 @@ const copy = isZh
       productTitle: '面向合规卖方的情报工具',
       featuresLabel: '功能',
       decisionsTitle: '路上的两个分岔',
-      decisionsLead:
-        '最难的部分不是写代码，而是在资源有限、信息不完整时决定先做什么。',
+      decisionsLead: '最难的部分不是写代码，而是在资源有限、信息不完整时决定先做什么。',
       pick: '我的选择',
       fork: '分岔',
       fork1Title: '同一家公司出现在多个来源里，主键该怎么定？',
@@ -202,7 +206,11 @@ const copy = isZh
         'User behavior flows back into user_interactions to tune recommendations: 732 actions collected before shutdown',
       endingTitle: 'Shut down in April 2026, after eight months',
       endingLeft: { label: 'We answered', title: 'Who is safer?', sub: 'Who exists' },
-      endingRight: { label: 'They asked', title: 'Who can become a customer?', sub: 'Leads they can act on now' },
+      endingRight: {
+        label: 'They asked',
+        title: 'Who can become a customer?',
+        sub: 'Leads they can act on now',
+      },
       endingBig: 'Not a technical failure. A product-market and demand mismatch',
       lessonsTitle: "What I'd do differently",
       lessons: [
@@ -242,8 +250,16 @@ const questions = isZh
       { q: '是否存在制裁匹配？', crm: '未记录', lx: 'FATF · UNSC · OFAC · SFC：无匹配' },
     ]
   : [
-      { q: 'What licenses does this company hold?', crm: 'Not tracked', lx: 'Infrastructure services exemption · FSC-1013' },
-      { q: 'Is the license currently active, pending, or expired?', crm: 'Not tracked', lx: 'Active, until 2027-07-31' },
+      {
+        q: 'What licenses does this company hold?',
+        crm: 'Not tracked',
+        lx: 'Infrastructure services exemption · FSC-1013',
+      },
+      {
+        q: 'Is the license currently active, pending, or expired?',
+        crm: 'Not tracked',
+        lx: 'Active, until 2027-07-31',
+      },
       { q: 'Any sanctions matches?', crm: 'Not tracked', lx: 'FATF · UNSC · OFAC · SFC: clear' },
     ];
 
@@ -315,35 +331,78 @@ const features = isZh
 
 const layers = isZh
   ? [
-      { k: '来源', items: ['国家企业信用信息公示系统等公开来源', '香港证监会公开数据', '香港公司注册处'] },
+      {
+        k: '来源',
+        items: ['国家企业信用信息公示系统等公开来源', '香港证监会公开数据', '香港公司注册处'],
+      },
       { k: '采集', items: ['原始 CSV 导出与爬虫脚本', '原始文件数据湖：data/raw/'] },
       {
         k: '清洗与转换',
         items: ['leadx_cleaner', '字段映射、去重、UUIDv5 主键', '注册资本解析、公司类型推断'],
         fork: '1',
       },
-      { k: '校验', items: ['数据校验器：单阶段 schema 检查', 'PASS → data/ready/', 'FAIL → 错误报告'] },
+      {
+        k: '校验',
+        items: ['数据校验器：单阶段 schema 检查', 'PASS → data/ready/', 'FAIL → 错误报告'],
+      },
       {
         k: '存储',
-        items: ['Supabase PostgreSQL，包含 user_interactions 表', '行级安全策略', 'pgvector，为后续推荐预留'],
+        items: [
+          'Supabase PostgreSQL，包含 user_interactions 表',
+          '行级安全策略',
+          'pgvector，为后续推荐预留',
+        ],
       },
-      { k: '服务', items: ['Supabase RPC 与视图', 'generate_trial_leads', 'get_trial_leads'], fork: '2' },
+      {
+        k: '服务',
+        items: ['Supabase RPC 与视图', 'generate_trial_leads', 'get_trial_leads'],
+        fork: '2',
+      },
       { k: '消费', items: ['Next.js 15 前端', 'SaaS 用户', '管理员'] },
     ]
   : [
-      { k: 'Sources', items: ['National enterprise credit registry and other public sources', 'SFC public data', 'Hong Kong Companies Registry'] },
-      { k: 'Ingestion', items: ['Raw CSV exports and scraper scripts', 'Data lake of raw files: data/raw/'] },
+      {
+        k: 'Sources',
+        items: [
+          'National enterprise credit registry and other public sources',
+          'SFC public data',
+          'Hong Kong Companies Registry',
+        ],
+      },
+      {
+        k: 'Ingestion',
+        items: ['Raw CSV exports and scraper scripts', 'Data lake of raw files: data/raw/'],
+      },
       {
         k: 'Clean & transform',
-        items: ['leadx_cleaner', 'Field mapping, dedupe, UUIDv5 keys', 'Registered capital parsing, company type inference'],
+        items: [
+          'leadx_cleaner',
+          'Field mapping, dedupe, UUIDv5 keys',
+          'Registered capital parsing, company type inference',
+        ],
         fork: '1',
       },
-      { k: 'Validate', items: ['Data Validator: single-stage schema checks', 'PASS → data/ready/', 'FAIL → error report'] },
+      {
+        k: 'Validate',
+        items: [
+          'Data Validator: single-stage schema checks',
+          'PASS → data/ready/',
+          'FAIL → error report',
+        ],
+      },
       {
         k: 'Storage',
-        items: ['Supabase PostgreSQL, including user_interactions', 'Row-level security policies', 'pgvector, reserved for recommendations'],
+        items: [
+          'Supabase PostgreSQL, including user_interactions',
+          'Row-level security policies',
+          'pgvector, reserved for recommendations',
+        ],
       },
-      { k: 'Serve', items: ['Supabase RPCs and views', 'generate_trial_leads', 'get_trial_leads'], fork: '2' },
+      {
+        k: 'Serve',
+        items: ['Supabase RPCs and views', 'generate_trial_leads', 'get_trial_leads'],
+        fork: '2',
+      },
       { k: 'Consume', items: ['Next.js 15 front end', 'SaaS users', 'Admin'] },
     ];
 
@@ -366,19 +425,33 @@ const stats = [
 
   <main class="leadx-main">
     <article class="leadx-page">
-      <div class="readbar" aria-hidden="true"><i></i></div>
+      <div class="readbar" aria-hidden="true">
+        <i></i>
+      </div>
       <header class="wrap cs-head">
-        <a class="story-back" href={withLang(lang, '/portfolio/')}>{copy.back}</a>
-        <div class="rise"><span class="label chip cs-chip">{copy.meta}</span></div>
-        <h1 class="cs-title rise" style="animation-delay: 0.1s">{copy.title}</h1>
-        <p class="cs-sub rise" style="animation-delay: 0.2s; max-width: 820px">{copy.sub}</p>
+        <a class="story-back" href={withLang(lang, '/portfolio/')}>
+          {copy.back}
+        </a>
+        <div class="rise">
+          <span class="label chip cs-chip">{copy.meta}</span>
+        </div>
+        <h1 class="cs-title rise" style="animation-delay: 0.1s">
+          {copy.title}
+        </h1>
+        <p class="cs-sub rise" style="animation-delay: 0.2s; max-width: 820px">
+          {copy.sub}
+        </p>
         <div class="cs-meta rise" style="animation-delay: 0.25s">
-          {copy.tags.map((tag) => <span class="tag">{tag}</span>)}
+          {copy.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
         </div>
         <div class="glass light cs-stats rise" style="animation-delay: 0.3s" data-stats>
           {stats.map((stat) => (
             <div>
-              <b class="cs-num" data-counter={stat.target}>0</b>
+              <b class="cs-num" data-counter={stat.target}>
+                0
+              </b>
               <span>{stat.label}</span>
             </div>
           ))}
@@ -460,13 +533,27 @@ const stats = [
             <p class="label">02</p>
             <h2 class="cs-h2">{copy.productTitle}</h2>
             <div class="cs-video">
-              <video controls playsinline preload="none" poster={assets.cover} width="1600" height="900">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster={assets.cover}
+                width="1600"
+                height="900"
+              >
                 <source src={assets.video} type="video/mp4" />
               </video>
             </div>
-            <p class="cs-note" style="text-align: center">{copy.demoNote}</p>
+            <p class="cs-note" style="text-align: center">
+              {copy.demoNote}
+            </p>
             <div class="cs-tabs">
-              <div class="cs-tablist" role="tablist" aria-label={copy.featuresLabel} data-feature-tabs>
+              <div
+                class="cs-tablist"
+                role="tablist"
+                aria-label={copy.featuresLabel}
+                data-feature-tabs
+              >
                 {features.map((feature, index) => (
                   <button
                     class="cs-tab"
@@ -511,7 +598,7 @@ const stats = [
                 <h3 class="cs-h3">{copy.fork1Title}</h3>
               </div>
               <div class="fork-opts" role="group" aria-label={`${copy.fork} 1`} data-fork-group="1">
-                {copy.fork1Options.map((option, index) => (
+                {copy.fork1Options.map((option) => (
                   <button
                     class="opt"
                     type="button"
@@ -541,25 +628,39 @@ const stats = [
                   <label class="lab-cc">
                     <span class="label">{copy.country}</span>
                     <select data-lab-country>
-                      {['HK', 'SG', 'AE', 'GB', 'US'].map((code) => <option>{code}</option>)}
+                      {['HK', 'SG', 'AE', 'GB', 'US'].map((code) => (
+                        <option>{code}</option>
+                      ))}
                     </select>
                   </label>
                 </div>
                 <div class="lab-chips">
-                  {['Tencent Co. Ltd.', 'TENCENT LIMITED', 'Tencent Music', 'ABC123'].map((chip) => (
-                    <button class="seg lab-chip" type="button" data-lab-chip={chip}>{chip}</button>
-                  ))}
+                  {['Tencent Co. Ltd.', 'TENCENT LIMITED', 'Tencent Music', 'ABC123'].map(
+                    (chip) => (
+                      <button class="seg lab-chip" type="button" data-lab-chip={chip}>
+                        {chip}
+                      </button>
+                    )
+                  )}
                 </div>
                 <div class="lab-out">
                   <div class="lab-row">
                     <span class="mono lab-n">A</span>
-                    <span class="mono lab-name" data-lab-name-a>name:tencent|HK</span>
-                    <span class="mono lab-uuid" data-lab-uuid-a>…</span>
+                    <span class="mono lab-name" data-lab-name-a>
+                      name:tencent|HK
+                    </span>
+                    <span class="mono lab-uuid" data-lab-uuid-a>
+                      …
+                    </span>
                   </div>
                   <div class="lab-row">
                     <span class="mono lab-n">B</span>
-                    <span class="mono lab-name" data-lab-name-b>name:tencent|HK</span>
-                    <span class="mono lab-uuid" data-lab-uuid-b>…</span>
+                    <span class="mono lab-name" data-lab-name-b>
+                      name:tencent|HK
+                    </span>
+                    <span class="mono lab-uuid" data-lab-uuid-b>
+                      …
+                    </span>
                   </div>
                 </div>
                 <div class="lab-verdict ok" aria-live="polite" data-lab-verdict>
@@ -603,8 +704,12 @@ const stats = [
 
               <figure class="lab" data-unlock>
                 <div class="unl-top">
-                  <label for="unl" class="label">{copy.accountAge}</label>
-                  <span class="mono unl-day">{copy.day} <span data-unlock-day>3</span></span>
+                  <label for="unl" class="label">
+                    {copy.accountAge}
+                  </label>
+                  <span class="mono unl-day">
+                    {copy.day} <span data-unlock-day>3</span>
+                  </span>
                 </div>
                 <input
                   id="unl"
@@ -616,7 +721,11 @@ const stats = [
                   aria-valuetext={`${copy.day} 3`}
                   data-unlock-range
                 />
-                <div class="tiles" aria-label={isZh ? '已解锁 15 条线索中的 5 条' : '5 of 15 leads unlocked'} data-unlock-tiles>
+                <div
+                  class="tiles"
+                  aria-label={isZh ? '已解锁 15 条线索中的 5 条' : '5 of 15 leads unlocked'}
+                  data-unlock-tiles
+                >
                   {Array.from({ length: 15 }).map((_, index) => (
                     <span
                       class:list={['tile', index < 5 && 'on']}
@@ -627,21 +736,36 @@ const stats = [
                   ))}
                 </div>
                 <p class="sql unl-sql">
-                  <b>get_trial_leads</b>(): age = now() − created_at → <span data-unlock-sql>batch1</span>
+                  <b>get_trial_leads</b>(): age = now() − created_at →{' '}
+                  <span data-unlock-sql>batch1</span>
                 </p>
                 <figcaption class="cs-note">{copy.unlockNote}</figcaption>
               </figure>
 
               <div class="hind" data-hind>
                 <div class="hind-sw" role="group" aria-label={copy.thenNow}>
-                  <button class="seg" type="button" data-then-btn="then" data-text={copy.fork2Then} aria-pressed="true">
+                  <button
+                    class="seg"
+                    type="button"
+                    data-then-btn="then"
+                    data-text={copy.fork2Then}
+                    aria-pressed="true"
+                  >
                     {copy.then}
                   </button>
-                  <button class="seg" type="button" data-then-btn="now" data-text={copy.fork2Now} aria-pressed="false">
+                  <button
+                    class="seg"
+                    type="button"
+                    data-then-btn="now"
+                    data-text={copy.fork2Now}
+                    aria-pressed="false"
+                  >
                     {copy.lookingBack}
                   </button>
                 </div>
-                <p class="hind-t" data-hind-text>{copy.fork2Then}</p>
+                <p class="hind-t" data-hind-text>
+                  {copy.fork2Then}
+                </p>
               </div>
             </article>
           </section>
@@ -664,15 +788,23 @@ const stats = [
                     >
                       <span class="mono">{String(index + 1).padStart(2, '0')}</span>
                       <span>{layer.k}</span>
-                      {layer.fork && <span class="sys-fork">{copy.fork} {layer.fork}</span>}
+                      {layer.fork && (
+                        <span class="sys-fork">
+                          {copy.fork} {layer.fork}
+                        </span>
+                      )}
                     </button>
                   </li>
                 ))}
               </ol>
               <div class="sys-detail" aria-live="polite">
-                <p class="label" data-sys-title>03 · {layers[2].k}</p>
+                <p class="label" data-sys-title>
+                  03 · {layers[2].k}
+                </p>
                 <ul class="cs-pop" data-sys-list>
-                  {layers[2].items.map((item) => <li>{item}</li>)}
+                  {layers[2].items.map((item) => (
+                    <li>{item}</li>
+                  ))}
                 </ul>
                 <p class="sys-loop">
                   <span class="sys-dot" aria-hidden="true"></span>
@@ -691,7 +823,9 @@ const stats = [
                 <p>{copy.endingLeft.title}</p>
                 <span class="gap-sub">{copy.endingLeft.sub}</span>
               </div>
-              <span class="gap-mid mono" aria-hidden="true">≠</span>
+              <span class="gap-mid mono" aria-hidden="true">
+                ≠
+              </span>
               <div class="gap-card dark">
                 <span class="label">{copy.endingRight.label}</span>
                 <p>{copy.endingRight.title}</p>
@@ -724,8 +858,12 @@ const stats = [
               <button class="btn-dark" type="button" data-open-writeup>
                 {copy.fullWriteUp}
               </button>
-              <a class="btn-glass glass pill" href="mailto:xifan.zou@outlook.com">{copy.email}</a>
-              <a class="btn-glass glass pill" href={`${withLang(lang, '/')}#work`}>{copy.backToWork}</a>
+              <a class="btn-glass glass pill" href="mailto:xifan.zou@outlook.com">
+                {copy.email}
+              </a>
+              <a class="btn-glass glass pill" href={`${withLang(lang, '/')}#work`}>
+                {copy.backToWork}
+              </a>
             </div>
           </div>
         </div>
@@ -763,8 +901,15 @@ const stats = [
         </article>
       </div>
 
-      <dialog class="zoom" id="leadx-zoom" tabindex="-1" aria-label={isZh ? '图片预览' : 'Figure preview'}>
-        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>×</button>
+      <dialog
+        class="zoom"
+        id="leadx-zoom"
+        tabindex="-1"
+        aria-label={isZh ? '图片预览' : 'Figure preview'}
+      >
+        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>
+          ×
+        </button>
         <img alt="" />
         <p class="zoom-cap"></p>
       </dialog>
@@ -805,7 +950,7 @@ const stats = [
           io.disconnect();
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.3 }
     );
     io.observe(statsEl);
   } else {
@@ -834,11 +979,13 @@ const stats = [
     () => {
       if (!tocFrame) tocFrame = requestAnimationFrame(updateToc);
     },
-    { passive: true },
+    { passive: true }
   );
   updateToc();
   document.addEventListener('click', (event) => {
-    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('.cs-toc-list a[href^="#"]');
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+      '.cs-toc-list a[href^="#"]'
+    );
     if (!link) return;
     const target = document.getElementById((link.getAttribute('href') || '').slice(1));
     if (!target) return;
@@ -859,7 +1006,9 @@ const stats = [
   const answerLx = document.querySelector<HTMLElement>('[data-answer-lx]');
   questionButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      questionButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      questionButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       if (answerCrm) answerCrm.textContent = button.dataset.crm || '';
       if (answerLx) answerLx.textContent = button.dataset.lx || '';
       replayPop(answerCrm);
@@ -893,7 +1042,10 @@ const stats = [
   });
   document.querySelector<HTMLElement>('.cs-tablist')?.addEventListener('keydown', (event) => {
     if (!featureTabs.length) return;
-    const current = Math.max(0, featureTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+    const current = Math.max(
+      0,
+      featureTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
+    );
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
       event.preventDefault();
       selectFeature((current + 1) % featureTabs.length, true);
@@ -910,7 +1062,9 @@ const stats = [
     const desc = document.querySelector<HTMLElement>(`[data-fork-desc="${groupId}"]`);
     options.forEach((option) => {
       option.addEventListener('click', () => {
-        options.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === option)));
+        options.forEach((candidate) =>
+          candidate.setAttribute('aria-pressed', String(candidate === option))
+        );
         if (desc) {
           desc.textContent = option.dataset.desc || '';
           replayPop(desc);
@@ -921,7 +1075,17 @@ const stats = [
 
   // Fork 1 lab: normalize source names and hash a deterministic UUIDv5.
   const uuidNamespace = '6ba7b811-9dad-11d1-80b4-00c04fd430c8';
-  const companyStopWords = new Set(['co', 'ltd', 'limited', 'inc', 'corp', 'corporation', 'company', 'llc', 'plc']);
+  const companyStopWords = new Set([
+    'co',
+    'ltd',
+    'limited',
+    'inc',
+    'corp',
+    'corporation',
+    'company',
+    'llc',
+    'plc',
+  ]);
   const normalizeCompany = (raw: string, country: string) => {
     const value = raw.trim();
     if (/^[A-Za-z]{3}\d{3}$/.test(value)) return `ce:${value.toUpperCase()}`;
@@ -938,7 +1102,10 @@ const stats = [
   const uuidV5 = async (name: string) => {
     if (!window.crypto?.subtle) return '…';
     const ns = new Uint8Array(
-      uuidNamespace.replace(/-/g, '').match(/../g)!.map((hex) => parseInt(hex, 16)),
+      uuidNamespace
+        .replace(/-/g, '')
+        .match(/../g)!
+        .map((hex) => parseInt(hex, 16))
     );
     const nameBytes = new TextEncoder().encode(name);
     const input = new Uint8Array(16 + nameBytes.length);
@@ -947,7 +1114,9 @@ const stats = [
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-1', input)).slice(0, 16);
     hash[6] = (hash[6] & 0x0f) | 0x50;
     hash[8] = (hash[8] & 0x3f) | 0x80;
-    const hex = Array.from(hash).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const hex = Array.from(hash)
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
   };
 
@@ -973,8 +1142,22 @@ const stats = [
       const same = keyA === keyB && Boolean((inputA?.value || '').trim());
       verdict?.classList.toggle('ok', same);
       verdict?.classList.toggle('no', !same);
-      if (verdictTitle) verdictTitle.textContent = same ? (zh ? '同一个键' : 'One key') : (zh ? '两个键' : 'Two keys');
-      if (verdictDesc) verdictDesc.textContent = same ? (zh ? '同一实体，无重复' : 'same entity, no duplicate') : (zh ? '被当成两家公司' : 'treated as different companies');
+      if (verdictTitle)
+        verdictTitle.textContent = same
+          ? zh
+            ? '同一个键'
+            : 'One key'
+          : zh
+            ? '两个键'
+            : 'Two keys';
+      if (verdictDesc)
+        verdictDesc.textContent = same
+          ? zh
+            ? '同一实体，无重复'
+            : 'same entity, no duplicate'
+          : zh
+            ? '被当成两家公司'
+            : 'treated as different companies';
       const token = ++labToken;
       try {
         const [hashA, hashB] = await Promise.all([uuidV5(keyA), uuidV5(keyB)]);
@@ -1013,11 +1196,17 @@ const stats = [
     });
     unlockTilesWrap?.setAttribute(
       'aria-label',
-      zh ? `已解锁 15 条线索中的 ${unlockedBatches * 5} 条` : `${unlockedBatches * 5} of 15 leads unlocked`,
+      zh
+        ? `已解锁 15 条线索中的 ${unlockedBatches * 5} 条`
+        : `${unlockedBatches * 5} of 15 leads unlocked`
     );
     if (unlockSql) {
       unlockSql.textContent =
-        unlockedBatches === 3 ? 'batch1, batch2, batch3' : unlockedBatches === 2 ? 'batch1, batch2' : 'batch1';
+        unlockedBatches === 3
+          ? 'batch1, batch2, batch3'
+          : unlockedBatches === 2
+            ? 'batch1, batch2'
+            : 'batch1';
     }
   };
   unlockRange?.addEventListener('input', renderUnlock);
@@ -1029,7 +1218,9 @@ const stats = [
     const text = hind.querySelector<HTMLElement>('[data-hind-text]');
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        buttons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+        buttons.forEach((candidate) =>
+          candidate.setAttribute('aria-pressed', String(candidate === button))
+        );
         if (text) {
           text.textContent = button.dataset.text || '';
           replayPop(text);
@@ -1044,7 +1235,9 @@ const stats = [
   const sysList = document.querySelector<HTMLElement>('[data-sys-list]');
   layerButtons.forEach((button, index) => {
     button.addEventListener('click', () => {
-      layerButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      layerButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       const name = button.dataset.name || '';
       if (sysTitle) sysTitle.textContent = `${String(index + 1).padStart(2, '0')} · ${name}`;
       if (sysList) {
@@ -1057,7 +1250,7 @@ const stats = [
             const li = document.createElement('li');
             li.textContent = item;
             return li;
-          }),
+          })
         );
         replayPop(sysList);
       }
@@ -1069,7 +1262,9 @@ const stats = [
   const writeUpGrid = document.querySelector<HTMLElement>('#leadx-paper-grid');
   const writeUpProse = document.querySelector<HTMLElement>('#leadx-paper-prose');
   const leadxReadbar = document.querySelector<HTMLElement>('.leadx-page .readbar i');
-  const writeUpLinks = [...document.querySelectorAll<HTMLAnchorElement>('#leadx-paper-grid .paper-toc .toc-list a')];
+  const writeUpLinks = [
+    ...document.querySelectorAll<HTMLAnchorElement>('#leadx-paper-grid .paper-toc .toc-list a'),
+  ];
 
   const openWriteUp = () => {
     if (!writeUpHead || !writeUpGrid) return;
@@ -1084,10 +1279,14 @@ const stats = [
   });
 
   if (writeUpProse) {
-    writeUpProse.querySelectorAll<HTMLDetailsElement>('details.tldr-accordion').forEach((details) => {
-      details.open = true;
-      details.querySelector('summary')?.addEventListener('click', (event) => event.preventDefault());
-    });
+    writeUpProse
+      .querySelectorAll<HTMLDetailsElement>('details.tldr-accordion')
+      .forEach((details) => {
+        details.open = true;
+        details
+          .querySelector('summary')
+          ?.addEventListener('click', (event) => event.preventDefault());
+      });
 
     writeUpProse.querySelectorAll('img').forEach((img) => {
       if (img.closest('.fig-zoom') || img.closest('[data-carousel]')) return;
@@ -1170,7 +1369,9 @@ const stats = [
   leadxZoom?.addEventListener('click', (event) => {
     if (event.target === leadxZoom) leadxZoom.close();
   });
-  leadxZoom?.querySelector<HTMLButtonElement>('.close')?.addEventListener('click', () => leadxZoom?.close());
+  leadxZoom
+    ?.querySelector<HTMLButtonElement>('.close')
+    ?.addEventListener('click', () => leadxZoom?.close());
 
   let paperFrame = 0;
   const updatePaperReading = () => {
@@ -1192,7 +1393,8 @@ const stats = [
       }
     }
     writeUpLinks.forEach((link) => {
-      if (active && link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'true');
+      if (active && link.getAttribute('href') === `#${active}`)
+        link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
   };

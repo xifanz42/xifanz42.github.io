@@ -7,10 +7,7 @@ export interface JourneyStop {
   why?: string;
 }
 
-export const journeyContent: Record<
-  'en' | 'zh-cn',
-  { endLabel: string; stops: JourneyStop[] }
-> = {
+export const journeyContent: Record<'en' | 'zh-cn', { endLabel: string; stops: JourneyStop[] }> = {
   en: {
     endLabel: 'To be continued…',
     stops: [

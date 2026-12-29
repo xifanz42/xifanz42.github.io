@@ -23,23 +23,17 @@ interface Props {
 const { entry, section, lang, hasAlt = true } = Astro.props;
 const { Content, headings } = await render(entry);
 const isZh = lang === 'zh-cn';
-const isStory = section === 'articles' && entry.data.urlSlug === 'nl2sql-agent-eval-measurement-validity';
+const isStory =
+  section === 'articles' && entry.data.urlSlug === 'nl2sql-agent-eval-measurement-validity';
 const readMins = estimateReadingTime(entry.body || '');
-const tocItems = entry.data.showToc
-  ? headings.filter((h) => h.depth >= 2 && h.depth <= 3)
-  : [];
+const tocItems = entry.data.showToc ? headings.filter((h) => h.depth >= 2 && h.depth <= 3) : [];
 const altPath = hasAlt
   ? withLang(altLang(lang), `/${section}/${entry.data.urlSlug}/`)
   : withLang(altLang(lang), `/${section}/`);
 const sectionLabel =
-  section === 'portfolio'
-    ? isZh
-      ? '作品集'
-      : 'Portfolio'
-    : isZh
-      ? '文章'
-      : 'Articles';
+  section === 'portfolio' ? (isZh ? '作品集' : 'Portfolio') : isZh ? '文章' : 'Articles';
 ---
+
 <SiteLayout
   title={entry.data.title}
   description={entry.data.description || entry.data.summary}
@@ -61,79 +55,76 @@ const sectionLabel =
         <Content slot="paper" />
       </Nl2SqlArticle>
     ) : (
-    <article>
-      <header class="page-hero glass">
-        <a class="kicker" href={withLang(lang, `/${section}/`)} style="text-decoration:none;">
-          ← {sectionLabel}
-        </a>
-        <h1>{entry.data.title}</h1>
-        {entry.data.summary && <p class="lead">{entry.data.summary}</p>}
-        <div class="meta-row">
-          <span>{formatDateFull(entry.data.date, lang)}</span>
-          <span>·</span>
-          <span>{isZh ? `约 ${readMins} 分钟阅读` : `${readMins} min read`}</span>
-          {entry.data.authorship && (
-            <>
-              <span>·</span>
-              <a
-                href={withLang(lang, `/authorship/${slugifyTerm(entry.data.authorship)}/`)}
-                style="text-decoration:none;"
-              >
-                {entry.data.authorship}
-              </a>
-            </>
-          )}
-          {entry.data.topic && (
-            <>
-              <span>·</span>
-              <a
-                href={withLang(lang, `/topic/${slugifyTerm(entry.data.topic)}/`)}
-                style="text-decoration:none;"
-              >
-                {entry.data.topic}
-              </a>
-            </>
-          )}
-        </div>
-        {(entry.data.categories.length > 0 || entry.data.tags.length > 0) && (
-          <div class="tax-pills">
-            {entry.data.categories.map((cat) => (
-              <a
-                class="tax-pill"
-                href={withLang(lang, `/categories/${slugifyTerm(cat)}/`)}
-              >
-                <span>#</span>
-                {cat}
-              </a>
-            ))}
-            {entry.data.tags.map((tag) => (
-              <a class="tax-pill" href={withLang(lang, `/tags/${slugifyTerm(tag)}/`)}>
-                {tag}
-              </a>
-            ))}
+      <article>
+        <header class="page-hero glass">
+          <a class="kicker" href={withLang(lang, `/${section}/`)} style="text-decoration:none;">
+            ← {sectionLabel}
+          </a>
+          <h1>{entry.data.title}</h1>
+          {entry.data.summary && <p class="lead">{entry.data.summary}</p>}
+          <div class="meta-row">
+            <span>{formatDateFull(entry.data.date, lang)}</span>
+            <span>·</span>
+            <span>{isZh ? `约 ${readMins} 分钟阅读` : `${readMins} min read`}</span>
+            {entry.data.authorship && (
+              <>
+                <span>·</span>
+                <a
+                  href={withLang(lang, `/authorship/${slugifyTerm(entry.data.authorship)}/`)}
+                  style="text-decoration:none;"
+                >
+                  {entry.data.authorship}
+                </a>
+              </>
+            )}
+            {entry.data.topic && (
+              <>
+                <span>·</span>
+                <a
+                  href={withLang(lang, `/topic/${slugifyTerm(entry.data.topic)}/`)}
+                  style="text-decoration:none;"
+                >
+                  {entry.data.topic}
+                </a>
+              </>
+            )}
           </div>
-        )}
-      </header>
-
-      <div class={`article-layout${tocItems.length === 0 ? ' no-toc' : ''}`}>
-        <div class="prose-shell prose">
-          <Content />
-        </div>
-
-        {tocItems.length > 0 && (
-          <aside class="toc-shell glass light" aria-label={isZh ? '目录' : 'Table of contents'}>
-            <p class="toc-title">{isZh ? '目录' : 'On this page'}</p>
-            <ul class="toc-list">
-              {tocItems.map((h) => (
-                <li class={`depth-${h.depth}`}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
+          {(entry.data.categories.length > 0 || entry.data.tags.length > 0) && (
+            <div class="tax-pills">
+              {entry.data.categories.map((cat) => (
+                <a class="tax-pill" href={withLang(lang, `/categories/${slugifyTerm(cat)}/`)}>
+                  <span>#</span>
+                  {cat}
+                </a>
               ))}
-            </ul>
-          </aside>
-        )}
-      </div>
-    </article>
+              {entry.data.tags.map((tag) => (
+                <a class="tax-pill" href={withLang(lang, `/tags/${slugifyTerm(tag)}/`)}>
+                  {tag}
+                </a>
+              ))}
+            </div>
+          )}
+        </header>
+
+        <div class={`article-layout${tocItems.length === 0 ? ' no-toc' : ''}`}>
+          <div class="prose-shell prose">
+            <Content />
+          </div>
+
+          {tocItems.length > 0 && (
+            <aside class="toc-shell glass light" aria-label={isZh ? '目录' : 'Table of contents'}>
+              <p class="toc-title">{isZh ? '目录' : 'On this page'}</p>
+              <ul class="toc-list">
+                {tocItems.map((h) => (
+                  <li class={`depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+        </div>
+      </article>
     )}
 
     <SiteFooter lang={lang} />

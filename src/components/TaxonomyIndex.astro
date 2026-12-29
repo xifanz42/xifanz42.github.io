@@ -65,6 +65,7 @@ const terms = buildTaxonomyMap(all, taxonomy);
 const allTaxKeys = Object.keys(TAXONOMY_META) as TaxonomyKey[];
 const altPath = withLang(altLang(lang), `/${taxonomy}/`);
 ---
+
 <SiteLayout
   title={isZh ? meta.zh : meta.en}
   description={isZh ? meta.descZh : meta.descEn}
@@ -84,7 +85,11 @@ const altPath = withLang(altLang(lang), `/${taxonomy}/`);
           <a
             class="tax-pill"
             href={withLang(lang, `/${k}/`)}
-            style={k === taxonomy ? 'background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.6);' : undefined}
+            style={
+              k === taxonomy
+                ? 'background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.6);'
+                : undefined
+            }
           >
             {isZh ? TAXONOMY_META[k].zh : TAXONOMY_META[k].en}
           </a>

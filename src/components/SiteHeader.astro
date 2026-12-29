@@ -12,8 +12,7 @@ const { lang = 'en', isHome = false, active = 'none', alternatePath } = Astro.pr
 const isZh = lang === 'zh-cn';
 const targetLang = altLang(lang);
 const switchHref =
-  alternatePath ??
-  withLang(targetLang, Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
+  alternatePath ?? withLang(targetLang, Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
 const homeHref = isHome ? '#top' : withLang(lang, '/');
 
 const navItems = isHome
@@ -30,8 +29,11 @@ const navItems = isHome
       { id: 'about', label: isZh ? '关于' : 'About', href: withLang(lang, '/about/') },
     ];
 ---
+
 <header class="topbar">
-  <a class="wordmark" href={homeHref}>{SITE.name}</a>
+  <a class="wordmark" href={homeHref}>
+    {SITE.name}
+  </a>
 
   <nav class="nav-pill" aria-label={isZh ? '主导航' : 'Main navigation'}>
     {navItems.map((item) => (
@@ -56,11 +58,33 @@ const navItems = isHome
       data-label-light={isZh ? '切换到浅色模式' : 'Switch to light mode'}
       data-label-dark={isZh ? '切换到深色模式' : 'Switch to dark mode'}
     >
-      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        class="icon-sun"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
       </svg>
-      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        class="icon-moon"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
       </svg>
     </button>
@@ -70,7 +94,17 @@ const navItems = isHome
       aria-label={isZh ? '搜索' : 'Search'}
       title={isZh ? '搜索' : 'Search'}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" />
       </svg>

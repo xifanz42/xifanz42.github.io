@@ -34,11 +34,7 @@ export default function EvaluationChart({ lang = 'en' }) {
     <div className="chart-card glass">
       <div className="chart-copy">
         <p className="kicker">{isZh ? 'NL2SQL 评测 · EX' : 'NL2SQL EVAL · EX'}</p>
-        <h3>
-          {isZh
-            ? '检索是唯一的数量级增益'
-            : 'Retrieval is the only order-of-magnitude gain'}
-        </h3>
+        <h3>{isZh ? '检索是唯一的数量级增益' : 'Retrieval is the only order-of-magnitude gain'}</h3>
         <p>
           {isZh
             ? '3 个模型 × 3 套系统，共 90 条单轮测试。点击图例可高亮对比单个系统。'
@@ -113,10 +109,7 @@ export default function EvaluationChart({ lang = 'en' }) {
                   const y = yPos(val);
                   const h = pad.top + plotH - y;
                   return (
-                    <g
-                      key={series.key}
-                      className={`bar-group${isDim ? ' is-dim' : ''}`}
-                    >
+                    <g key={series.key} className={`bar-group${isDim ? ' is-dim' : ''}`}>
                       <rect
                         x={x}
                         y={y}

@@ -38,9 +38,7 @@ export const WORK_ROUTES: Record<string, string> = {
 /** Canonical URL for a portfolio entry: custom work route when it exists, else detail page. */
 export function portfolioHref(lang: Lang, slug: string): string {
   const workRoute = WORK_ROUTES[slug];
-  return workRoute
-    ? withLang(lang, workRoute)
-    : withLang(lang, `/portfolio/${slug}/`);
+  return workRoute ? withLang(lang, workRoute) : withLang(lang, `/portfolio/${slug}/`);
 }
 
 export function slugifyTerm(term: string): string {
@@ -99,13 +97,7 @@ export function xmlEscape(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export type TaxonomyKey =
-  | 'tags'
-  | 'categories'
-  | 'authorship'
-  | 'topic'
-  | 'series'
-  | 'authors';
+export type TaxonomyKey = 'tags' | 'categories' | 'authorship' | 'topic' | 'series' | 'authors';
 
 export const TAXONOMY_META: Record<
   TaxonomyKey,
@@ -166,10 +158,7 @@ export interface IndexableEntry {
   authors: string[];
 }
 
-export function extractTerms(
-  entry: IndexableEntry,
-  key: TaxonomyKey
-): string[] {
+export function extractTerms(entry: IndexableEntry, key: TaxonomyKey): string[] {
   switch (key) {
     case 'tags':
       return entry.tags;

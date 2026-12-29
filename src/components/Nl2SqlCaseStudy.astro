@@ -38,8 +38,7 @@ const copy = isZh
       problemTitle: '为什么 chatbot 宁愿猜，也不先问？',
       problemLead:
         '这个项目源自我 2024 年底第一次创业试水：当时我们想用 Dify 搭一套多智能体咨询系统。我把 Dify 摸了一遍，发现了一个核心限制：它并不支持真正的 agentic loop。Chatflow 可以画出丰富的节点和分支，但整条路径必须提前手工画好。',
-      problemQuote:
-        '模型并非凭空编造，它只是做了这套架构允许它做的唯一一件事。',
+      problemQuote: '模型并非凭空编造，它只是做了这套架构允许它做的唯一一件事。',
       askLabel: '问一个模糊的问题',
       questionsLabel: '示例问题',
       badLabel: '普通 chatbot',
@@ -79,16 +78,14 @@ const copy = isZh
       showOptional: '显示可选字段',
       dictCoreLabels: ['字段名', '数据类型', '数据单位', '示例值', '业务解释'],
       dictOptionalLabels: ['数据类别', '数据范围'],
-      dictNote:
-        '可选的类别与范围能把数据边界定义得更清楚，从而进一步提升表现。',
+      dictNote: '可选的类别与范围能把数据边界定义得更清楚，从而进一步提升表现。',
       dictColumns: [
         {
           name: 'stop_duration_sec',
           type: 'INTEGER',
           unit: '秒',
           example: '184',
-          explanation:
-            '车辆在检查点停下的时长（速度从 0 到重新移动），不含装卸时间。',
+          explanation: '车辆在检查点停下的时长（速度从 0 到重新移动），不含装卸时间。',
           category: '',
           range: '0 – 7,200 秒',
         },
@@ -114,15 +111,18 @@ const copy = isZh
       architectureTitle: '围绕数据库的最小 agent 循环',
       architectureLead:
         '这个 agent 同时支持 Web 界面和 CLI。除了核心工作流，它也支持一般的探索式交互。',
-      sysLoop:
-        '追问会先把问题交还给用户；在澄清之前，不会调用 SQL coder。',
+      sysLoop: '追问会先把问题交还给用户；在澄清之前，不会调用 SQL coder。',
       badgeAskFirst: '先问',
       badgeRag: 'RAG',
       layers: [
         { k: '输入', items: ['Web 界面或 CLI', '跨轮次的对话记忆'] },
         { k: '分类', items: ['小助手对用户问题做分类', '判断信息是否足够'] },
         { k: '澄清循环', items: ['问题模糊时先追问', '等待用户回答，而不是猜测'], badge: '先问' },
-        { k: '上下文', items: ['RAG：embedding、chunking、retrieving', '默认注入人工撰写的数据库字典'], badge: 'RAG' },
+        {
+          k: '上下文',
+          items: ['RAG：embedding、chunking、retrieving', '默认注入人工撰写的数据库字典'],
+          badge: 'RAG',
+        },
         { k: 'SQL coder', items: ['只负责生成 SQL', '在问题澄清后被调用'] },
         { k: '数据库', items: ['执行生成的 SQL', '按选定的范围返回结果'] },
         { k: 'Reasoner', items: ['综合出最终回复', '用自然语言解释查询结果'] },
@@ -163,7 +163,11 @@ const copy = isZh
       meta: 'Case study · Ask-first NL2SQL',
       title: 'NL2SQL Agent',
       sub: 'An agent that pauses to ask clarifying questions before generating SQL — instead of guessing at ambiguous requests like most NL2SQL chatbots do.',
-      tags: ['Small classifier + SQL coder + reasoner', 'RAG · Database dictionary', 'Web UI + CLI'],
+      tags: [
+        'Small classifier + SQL coder + reasoner',
+        'RAG · Database dictionary',
+        'Web UI + CLI',
+      ],
       statsLabels: [
         'specialised roles in the agent',
         'core fields in the database dictionary',
@@ -213,7 +217,13 @@ const copy = isZh
         'One database can hold several columns with similar names but slightly different business meanings. That is another source of LLM hallucinations. The design answer is a human-written database dictionary fed into the RAG pipeline by default.',
       columnsLabel: 'Sample columns',
       showOptional: 'Show optional fields',
-      dictCoreLabels: ['Field name', 'Data type', 'Data unit', 'Example value', 'Business explanation'],
+      dictCoreLabels: [
+        'Field name',
+        'Data type',
+        'Data unit',
+        'Example value',
+        'Business explanation',
+      ],
       dictOptionalLabels: ['Data category', 'Data range'],
       dictNote:
         'Optional category and range fields define the data boundary more clearly, which improves performance.',
@@ -242,8 +252,7 @@ const copy = isZh
           type: 'TEXT',
           unit: '—',
           example: 'AT',
-          explanation:
-            'Vehicle kind: AT = automated transfer vehicle, MT = manual vehicle.',
+          explanation: 'Vehicle kind: AT = automated transfer vehicle, MT = manual vehicle.',
           category: 'AT / MT',
           range: '',
         },
@@ -251,21 +260,47 @@ const copy = isZh
       architectureTitle: 'A minimal agent loop around a database',
       architectureLead:
         'The agent supports both a web interface and a CLI. Beyond its core workflow, it also supports general exploratory interaction.',
-      sysLoop:
-        'A follow-up question returns to the user before the SQL coder is ever called.',
+      sysLoop: 'A follow-up question returns to the user before the SQL coder is ever called.',
       badgeAskFirst: 'Ask-first',
       badgeRag: 'RAG',
       layers: [
         { k: 'Input', items: ['Web interface or CLI', 'Conversational memory across turns'] },
-        { k: 'Classify', items: ['Small helper classifies the user question', 'Decides whether more detail is needed'] },
-        { k: 'Clarify loop', items: ['Asks a follow-up when the question is ambiguous', 'Waits for the user instead of guessing'], badge: 'Ask-first' },
-        { k: 'Context', items: ['RAG: embedding, chunking, retrieving', 'Human-written database dictionary injected by default'], badge: 'RAG' },
+        {
+          k: 'Classify',
+          items: [
+            'Small helper classifies the user question',
+            'Decides whether more detail is needed',
+          ],
+        },
+        {
+          k: 'Clarify loop',
+          items: [
+            'Asks a follow-up when the question is ambiguous',
+            'Waits for the user instead of guessing',
+          ],
+          badge: 'Ask-first',
+        },
+        {
+          k: 'Context',
+          items: [
+            'RAG: embedding, chunking, retrieving',
+            'Human-written database dictionary injected by default',
+          ],
+          badge: 'RAG',
+        },
         { k: 'SQL coder', items: ['Generates SQL only', 'Called after the question is clear'] },
-        { k: 'Database', items: ['Executes the generated SQL', 'Returns rows for the selected scope'] },
-        { k: 'Reasoner', items: ['Synthesises the final response', 'Explains the result in plain language'] },
+        {
+          k: 'Database',
+          items: ['Executes the generated SQL', 'Returns rows for the selected scope'],
+        },
+        {
+          k: 'Reasoner',
+          items: ['Synthesises the final response', 'Explains the result in plain language'],
+        },
       ],
       diagramCaption: 'System architecture',
-      demoNote: 'Demo: the first vague question about error logs triggers a follow-up instead of SQL',
+      demoNote:
+        'Demo: the first vague question about error logs triggers a follow-up instead of SQL',
       lookingTitle: 'Looking back: what this design bet on',
       lessons: [
         {
@@ -353,27 +388,45 @@ const questions = isZh
 
   <main class="leadx-main">
     <article class="leadx-page nl2sql-page">
-      <div class="readbar" aria-hidden="true"><i></i></div>
+      <div class="readbar" aria-hidden="true">
+        <i></i>
+      </div>
 
       <header class="wrap cs-head">
-        <a class="story-back" href={withLang(lang, '/portfolio/')}>{copy.back}</a>
-        <div class="rise"><span class="label chip cs-chip">{copy.meta}</span></div>
-        <h1 class="cs-title rise" style="animation-delay: 0.1s">{copy.title}</h1>
-        <p class="cs-sub rise" style="animation-delay: 0.2s; max-width: 820px">{copy.sub}</p>
+        <a class="story-back" href={withLang(lang, '/portfolio/')}>
+          {copy.back}
+        </a>
+        <div class="rise">
+          <span class="label chip cs-chip">{copy.meta}</span>
+        </div>
+        <h1 class="cs-title rise" style="animation-delay: 0.1s">
+          {copy.title}
+        </h1>
+        <p class="cs-sub rise" style="animation-delay: 0.2s; max-width: 820px">
+          {copy.sub}
+        </p>
         <div class="cs-meta rise" style="animation-delay: 0.25s">
-          {copy.tags.map((tag) => <span class="tag">{tag}</span>)}
+          {copy.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
         </div>
         <div class="glass light cs-stats rise" style="animation-delay: 0.3s" data-stats>
           <div>
-            <b class="cs-num" data-counter="3">0</b>
+            <b class="cs-num" data-counter="3">
+              0
+            </b>
             <span>{copy.statsLabels[0]}</span>
           </div>
           <div>
-            <b class="cs-num" data-counter="5">0</b>
+            <b class="cs-num" data-counter="5">
+              0
+            </b>
             <span>{copy.statsLabels[1]}</span>
           </div>
           <div>
-            <b class="cs-num" data-counter="2">0</b>
+            <b class="cs-num" data-counter="2">
+              0
+            </b>
             <span>{copy.statsLabels[2]}</span>
           </div>
           <div>
@@ -567,15 +620,21 @@ const questions = isZh
                     >
                       <span class="mono">{String(index + 1).padStart(2, '0')}</span>
                       <span>{layer.k}</span>
-                      {'badge' in layer && layer.badge && <span class="sys-fork">{layer.badge}</span>}
+                      {'badge' in layer && layer.badge && (
+                        <span class="sys-fork">{layer.badge}</span>
+                      )}
                     </button>
                   </li>
                 ))}
               </ol>
               <div class="sys-detail" aria-live="polite">
-                <p class="label" data-sys-title>03 · {copy.layers[2].k}</p>
+                <p class="label" data-sys-title>
+                  03 · {copy.layers[2].k}
+                </p>
                 <ul class="cs-pop" data-sys-list>
-                  {copy.layers[2].items.map((item) => <li>{item}</li>)}
+                  {copy.layers[2].items.map((item) => (
+                    <li>{item}</li>
+                  ))}
                 </ul>
                 <p class="sys-loop">
                   <span class="sys-dot" aria-hidden="true"></span>
@@ -596,11 +655,21 @@ const questions = isZh
             </figure>
 
             <div class="cs-video" style="margin-top: 24px">
-              <video controls muted playsinline preload="metadata" poster={assets.poster} width="1600" height="900">
+              <video
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                poster={assets.poster}
+                width="1600"
+                height="900"
+              >
                 <source src={assets.video} type="video/mp4" />
               </video>
             </div>
-            <p class="cs-note" style="text-align: center">{copy.demoNote}</p>
+            <p class="cs-note" style="text-align: center">
+              {copy.demoNote}
+            </p>
           </section>
 
           <section id="looking" class="glass light cs-sec">
@@ -617,7 +686,9 @@ const questions = isZh
             </div>
             <p class="cs-note">
               {copy.evalNote}{' '}
-              <a href={withLang(lang, '/articles/nl2sql-agent-eval-measurement-validity/')}>{copy.evalLink}</a>
+              <a href={withLang(lang, '/articles/nl2sql-agent-eval-measurement-validity/')}>
+                {copy.evalLink}
+              </a>
             </p>
           </section>
 
@@ -630,8 +701,12 @@ const questions = isZh
               <button class="btn-dark" type="button" data-open-writeup>
                 {copy.fullWriteUp}
               </button>
-              <a class="btn-glass glass pill" href="mailto:xifan.zou@outlook.com">{copy.email}</a>
-              <a class="btn-glass glass pill" href={`${withLang(lang, '/')}#work`}>{copy.backToWork}</a>
+              <a class="btn-glass glass pill" href="mailto:xifan.zou@outlook.com">
+                {copy.email}
+              </a>
+              <a class="btn-glass glass pill" href={`${withLang(lang, '/')}#work`}>
+                {copy.backToWork}
+              </a>
             </div>
           </div>
         </div>
@@ -669,8 +744,15 @@ const questions = isZh
         </article>
       </div>
 
-      <dialog class="zoom" id="nl2sql-zoom" tabindex="-1" aria-label={isZh ? '图片预览' : 'Figure preview'}>
-        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>×</button>
+      <dialog
+        class="zoom"
+        id="nl2sql-zoom"
+        tabindex="-1"
+        aria-label={isZh ? '图片预览' : 'Figure preview'}
+      >
+        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>
+          ×
+        </button>
         <img alt="" />
         <p class="zoom-cap"></p>
       </dialog>
@@ -711,7 +793,7 @@ const questions = isZh
           io.disconnect();
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.3 }
     );
     io.observe(statsEl);
   } else {
@@ -741,11 +823,13 @@ const questions = isZh
     () => {
       if (!tocFrame) tocFrame = requestAnimationFrame(updateToc);
     },
-    { passive: true },
+    { passive: true }
   );
   updateToc();
   document.addEventListener('click', (event) => {
-    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('.cs-toc-list a[href^="#"]');
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+      '.cs-toc-list a[href^="#"]'
+    );
     if (!link) return;
     const target = document.getElementById((link.getAttribute('href') || '').slice(1));
     if (!target) return;
@@ -766,7 +850,9 @@ const questions = isZh
   const answerGood = document.querySelector<HTMLElement>('[data-answer-good]');
   questionButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      questionButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      questionButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       if (answerBad) answerBad.textContent = button.dataset.bad || '';
       if (answerGood) answerGood.textContent = button.dataset.good || '';
       replayPop(answerBad);
@@ -797,7 +883,10 @@ const questions = isZh
   });
   document.querySelector<HTMLElement>('[data-role-tabs]')?.addEventListener('keydown', (event) => {
     if (!roleTabs.length) return;
-    const current = Math.max(0, roleTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+    const current = Math.max(
+      0,
+      roleTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true')
+    );
     if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
       event.preventDefault();
       selectRole((current + 1) % roleTabs.length, true);
@@ -814,7 +903,9 @@ const questions = isZh
   const dictOptionalBtn = document.querySelector<HTMLButtonElement>('[data-dict-optional]');
   dictColButtons.forEach((button, index) => {
     button.addEventListener('click', () => {
-      dictColButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      dictColButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       dictPanels.forEach((panel, i) => {
         panel.hidden = i !== index;
       });
@@ -835,7 +926,9 @@ const questions = isZh
   const sysList = document.querySelector<HTMLElement>('[data-sys-list]');
   layerButtons.forEach((button, index) => {
     button.addEventListener('click', () => {
-      layerButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      layerButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       const name = button.dataset.name || '';
       if (sysTitle) sysTitle.textContent = `${String(index + 1).padStart(2, '0')} · ${name}`;
       if (sysList) {
@@ -848,7 +941,7 @@ const questions = isZh
             const li = document.createElement('li');
             li.textContent = item;
             return li;
-          }),
+          })
         );
         replayPop(sysList);
       }
@@ -860,7 +953,9 @@ const questions = isZh
   const writeUpGrid = document.querySelector<HTMLElement>('#nl2sql-paper-grid');
   const writeUpProse = document.querySelector<HTMLElement>('#nl2sql-paper-prose');
   const readbar = document.querySelector<HTMLElement>('.nl2sql-page .readbar i');
-  const writeUpLinks = [...document.querySelectorAll<HTMLAnchorElement>('#nl2sql-paper-grid .paper-toc .toc-list a')];
+  const writeUpLinks = [
+    ...document.querySelectorAll<HTMLAnchorElement>('#nl2sql-paper-grid .paper-toc .toc-list a'),
+  ];
 
   const openWriteUp = () => {
     if (!writeUpHead || !writeUpGrid) return;
@@ -932,7 +1027,9 @@ const questions = isZh
   const zoomImg = zoomDialog?.querySelector<HTMLImageElement>('img');
   const zoomCap = zoomDialog?.querySelector<HTMLElement>('.zoom-cap');
   document.addEventListener('click', (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.nl2sql-page .fig-zoom');
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      '.nl2sql-page .fig-zoom'
+    );
     if (!button) return;
     const img = button.querySelector<HTMLImageElement>('img');
     if (!img || !zoomDialog || !zoomImg) return;
@@ -946,7 +1043,9 @@ const questions = isZh
   zoomDialog?.addEventListener('click', (event) => {
     if (event.target === zoomDialog) zoomDialog.close();
   });
-  zoomDialog?.querySelector<HTMLButtonElement>('.close')?.addEventListener('click', () => zoomDialog?.close());
+  zoomDialog
+    ?.querySelector<HTMLButtonElement>('.close')
+    ?.addEventListener('click', () => zoomDialog?.close());
 
   let paperFrame = 0;
   const updatePaperReading = () => {
@@ -968,7 +1067,8 @@ const questions = isZh
       }
     }
     writeUpLinks.forEach((link) => {
-      if (active && link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'true');
+      if (active && link.getAttribute('href') === `#${active}`)
+        link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
   };

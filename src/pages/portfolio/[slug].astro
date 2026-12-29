@@ -5,7 +5,9 @@ import EntryDetail from '../../components/EntryDetail.astro';
 export async function getStaticPaths() {
   const entries = await getCollection('portfolio', (e) => e.data.lang === 'en' && !e.data.draft);
   const zhSlugs = new Set(
-    (await getCollection('portfolio', (e) => e.data.lang === 'zh-cn' && !e.data.draft)).map((e) => e.data.urlSlug)
+    (await getCollection('portfolio', (e) => e.data.lang === 'zh-cn' && !e.data.draft)).map(
+      (e) => e.data.urlSlug
+    )
   );
   return entries.map((entry) => ({
     params: { slug: entry.data.urlSlug },
@@ -15,4 +17,5 @@ export async function getStaticPaths() {
 
 const { entry, hasAlt } = Astro.props;
 ---
+
 <EntryDetail entry={entry} section="portfolio" lang="en" hasAlt={hasAlt} />

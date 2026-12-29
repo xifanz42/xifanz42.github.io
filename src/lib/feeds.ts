@@ -123,9 +123,7 @@ export async function buildSectionRss(
     (item) => section === 'all' || item.section === section
   );
   const feedUrl =
-    section === 'all'
-      ? withLang(lang, '/index.xml')
-      : withLang(lang, `/${section}/index.xml`);
+    section === 'all' ? withLang(lang, '/index.xml') : withLang(lang, `/${section}/index.xml`);
   const sectionLabel =
     section === 'all'
       ? SITE.name

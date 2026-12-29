@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.astro/
+public/
+src/content/
+src/styles/
+package-lock.json
+test-results/
+playwright-report/
+HANDOVER.md

@@ -20,6 +20,7 @@ const featured = articles[0];
 const altHome = isZh ? '/' : '/zh-cn/';
 const altCode = isZh ? 'en' : 'zh-cn';
 ---
+
 <SiteLayout
   title={isZh ? '数据与 AI 工程师' : 'Data & AI engineer'}
   description={
@@ -38,7 +39,9 @@ const altCode = isZh ? 'en' : 'zh-cn';
   <main id="top">
     <section class="wrap hero" data-bg-section="hero" data-nav-section="none">
       <div class="hero-name-wrap rise">
-        <p class="hero-name" aria-label="Xifan">Xifan</p>
+        <p class="hero-name" aria-label="Xifan">
+          Xifan
+        </p>
       </div>
       <div class="hero-inner">
         <span class="chip rise">
@@ -47,12 +50,14 @@ const altCode = isZh ? 'en' : 'zh-cn';
         <h1 class="rise rise-2">
           {isZh ? (
             <>
-              我喜欢让<br />
+              我喜欢让
+              <br />
               <em>不确定性变得可应对</em>
             </>
           ) : (
             <>
-              I like making<br />
+              I like making
+              <br />
               <em>uncertainty manageable</em>
             </>
           )}
@@ -98,14 +103,17 @@ const altCode = isZh ? 'en' : 'zh-cn';
       <ProjectShowcase client:load lang={lang} />
     </section>
 
-    <section class="wrap band band-writing" id="writing" data-bg-section="work" data-nav-section="writing">
+    <section
+      class="wrap band band-writing"
+      id="writing"
+      data-bg-section="work"
+      data-nav-section="writing"
+    >
       <div class="section-head">
         <div>
           <span class="chip">{isZh ? '02 / 写作与思考' : '02 / Writing & ideas'}</span>
           <h2>
-            {isZh
-              ? '记录探索、学习与思考'
-              : "Things I've explored, learned, and thought about"}
+            {isZh ? '记录探索、学习与思考' : "Things I've explored, learned, and thought about"}
           </h2>
         </div>
         <a class="section-head-link" href={withLang(lang, '/articles/')}>
@@ -121,20 +129,23 @@ const altCode = isZh ? 'en' : 'zh-cn';
           <span class="article-date">{formatDateShort(featured.data.date)}</span>
           <div class="article-feature-body">
             <h3>{featured.data.title}</h3>
-            <p>
-              {[featured.data.authorship, featured.data.topic]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
+            <p>{[featured.data.authorship, featured.data.topic].filter(Boolean).join(' · ')}</p>
           </div>
-          <span class="article-arrow" aria-hidden="true">↗</span>
+          <span class="article-arrow" aria-hidden="true">
+            ↗
+          </span>
         </a>
       )}
 
       <EvaluationChart client:load lang={lang} />
     </section>
 
-    <section class="wrap band band-about" id="about" data-bg-section="about" data-nav-section="about">
+    <section
+      class="wrap band band-about"
+      id="about"
+      data-bg-section="about"
+      data-nav-section="about"
+    >
       <div class="about-col">
         <div class="about-card glass light">
           <span class="chip light">{isZh ? '03 / 关于我' : '03 / A little about me'}</span>
@@ -173,7 +184,9 @@ const altCode = isZh ? 'en' : 'zh-cn';
             <span class="footer-spacer" aria-hidden="true"></span>
             <nav class="nav-pill footer-pill" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
               <a href={withLang(lang, '/')}>{isZh ? '首页' : 'Home'}</a>
-              <a href={SITE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href={SITE.github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
               <a href={`mailto:${SITE.email}`}>{isZh ? '联系' : 'Contact'}</a>
             </nav>
             <span class="footer-copy">© 2026 {SITE.name}</span>
@@ -198,7 +211,6 @@ const altCode = isZh ? 'en' : 'zh-cn';
     const wordmark = document.querySelector('.topbar .wordmark');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let nameStart = null;
-    let morphRaf = 0;
 
     const measureName = () => {
       if (!heroName) return;
@@ -229,7 +241,6 @@ const altCode = isZh ? 'en' : 'zh-cn';
     };
 
     const updateNameMorph = () => {
-      morphRaf = 0;
       if (!heroName || !nameStart || reducedMotion) return;
       const y = window.scrollY;
       const docTop = nameStart.top;
@@ -266,10 +277,6 @@ const altCode = isZh ? 'en' : 'zh-cn';
       } else if (eased >= 1) {
         heroName.style.visibility = 'hidden';
       }
-    };
-
-    const scheduleNameMorph = () => {
-      if (!morphRaf) morphRaf = requestAnimationFrame(updateNameMorph);
     };
 
     const setActive = (bgKey, navKey) => {
@@ -318,23 +325,35 @@ const altCode = isZh ? 'en' : 'zh-cn';
       // The intro .rise animation moves the wrapper for ~0.8s; re-measure once
       // it settles so the morph starts from the final resting position.
       const nameWrap = heroName.parentElement;
-      nameWrap?.addEventListener('animationend', () => {
-        measureName();
-        updateNameMorph();
-      }, { once: true });
-      window.addEventListener('load', () => {
-        measureName();
-        updateNameMorph();
-      }, { once: true });
+      nameWrap?.addEventListener(
+        'animationend',
+        () => {
+          measureName();
+          updateNameMorph();
+        },
+        { once: true }
+      );
+      window.addEventListener(
+        'load',
+        () => {
+          measureName();
+          updateNameMorph();
+        },
+        { once: true }
+      );
     }
     syncFromScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (heroName && !reducedMotion) {
-        measureName();
-        updateNameMorph();
-      }
-      onScroll();
-    }, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        if (heroName && !reducedMotion) {
+          measureName();
+          updateNameMorph();
+        }
+        onScroll();
+      },
+      { passive: true }
+    );
   </script>
 </SiteLayout>

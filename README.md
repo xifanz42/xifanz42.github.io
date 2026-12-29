@@ -11,18 +11,23 @@ The previous Hugo site is preserved on the `archive/hugo` branch.
 
 Run from the repository root:
 
-| Command | Action |
-| :-- | :-- |
-| `npm install` | Install dependencies |
-| `npm run dev` | Start local dev server at `localhost:4321` |
-| `npm run build` | Build the static site to `./dist/` |
-| `npm run preview` | Preview the production build locally |
+| Command                | Action                                     |
+| :--------------------- | :----------------------------------------- |
+| `npm install`          | Install dependencies                       |
+| `npm run dev`          | Start local dev server at `localhost:4321` |
+| `npm run build`        | Build the static site to `./dist/`         |
+| `npm run preview`      | Preview the production build locally       |
+| `npm run check`        | Astro / TypeScript diagnostics             |
+| `npm run lint`         | ESLint (JS/TS/Astro/React)                 |
+| `npm run format`       | Format with Prettier                       |
+| `npm run format:check` | Verify formatting without writing          |
+| `npm run test:e2e`     | Build and run Playwright smoke tests       |
 
 ## Project Structure
 
 ```text
 /
-├── .github/workflows/astro.yml   # Build + deploy to gh-pages on push to main
+├── .github/workflows/astro.yml   # CI checks + deploy to GitHub Pages (OIDC)
 ├── public/                       # Static assets (images, video, vendor libs, reports)
 ├── src/
 │   ├── components/               # Page bodies and shared UI
@@ -50,5 +55,10 @@ Run from the repository root:
 
 ## Deployment
 
-Pushes to `main` run `.github/workflows/astro.yml`: `npm ci` → `npm run build` → publish `dist/`
-to the `gh-pages` branch, which GitHub Pages serves at `https://xifanz42.github.io`.
+GitHub Pages must be configured once: Settings → Pages → Build and deployment → **Source:
+GitHub Actions**.
+
+Pushes and pull requests run `.github/workflows/astro.yml`: `npm ci` → `npm run check` →
+`npm run lint` → `npm run format:check` → `npm run test:e2e` (which builds `dist/`). Only pushes to
+`main` upload the Pages artifact and deploy it through `actions/deploy-pages` using OIDC
+(`pages: write`, `id-token: write`) — no branch write token is needed.

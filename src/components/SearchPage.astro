@@ -14,9 +14,12 @@ const isZh = lang === 'zh-cn';
 const altPath = withLang(altLang(lang), '/search/');
 const indexUrl = isZh ? '/zh-cn/index.json' : '/index.json';
 ---
+
 <SiteLayout
   title={isZh ? '搜索' : 'Search'}
-  description={isZh ? '搜索全站文章、项目与标签。' : 'Search articles, projects, and tags across the site.'}
+  description={
+    isZh ? '搜索全站文章、项目与标签。' : 'Search articles, projects, and tags across the site.'
+  }
   lang={lang}
   alternatePath={altPath}
   bgScene="work"

@@ -91,10 +91,8 @@ const PROJECT_DATA = {
     'zh-cn': {
       eyebrow: '数据产品 · 初创团队项目',
       period: '2025.09 – 2026.04 · PostgreSQL、Next.js',
-      cardSummary:
-        '面向 Web3 合规场景的情报与线索 SaaS，与初创团队共同交付产品、数据与全栈工程。',
-      modalSummary:
-        '面向 Web3 合规卖方的公司情报产品，并通过真实付费 B2B 客户验证。',
+      cardSummary: '面向 Web3 合规场景的情报与线索 SaaS，与初创团队共同交付产品、数据与全栈工程。',
+      modalSummary: '面向 Web3 合规卖方的公司情报产品，并通过真实付费 B2B 客户验证。',
       notes: [
         '围绕香港证监会持牌机构整理公司档案，在一处查看牌照状态与制裁匹配信息。',
         '构建母公司、子公司与投资方之间的实体关系图，并按牌照相关性继承权重。',
@@ -156,19 +154,19 @@ function Nl2SqlStage({ data }) {
   return (
     <div className="chat-stage" ref={ref} aria-hidden="true">
       {data.turns.map((turn, idx) => (
-        <p
-          key={turn.text}
-          className={`bubble ${turn.role}${step >= idx + 1 ? ' is-shown' : ''}`}
-        >
+        <p key={turn.text} className={`bubble ${turn.role}${step >= idx + 1 ? ' is-shown' : ''}`}>
           {turn.role === 'agent' && <span className="bubble-tag">{data.asksFirst}</span>}
           {turn.text}
         </p>
       ))}
       <pre className={`sql-box${step >= 5 ? ' is-shown' : ''}`}>
         <code>
-          <span className="sql-kw">SELECT</span> * <span className="sql-kw">FROM</span> error_logs{'\n'}
+          <span className="sql-kw">SELECT</span> * <span className="sql-kw">FROM</span> error_logs
+          {'\n'}
           <span className="sql-kw">WHERE</span> vehicle_id = $1{'\n'}
-          {'  '}<span className="sql-kw">AND</span> logged_at <span className="sql-kw">BETWEEN</span> $2 <span className="sql-kw">AND</span> $3;
+          {'  '}
+          <span className="sql-kw">AND</span> logged_at <span className="sql-kw">BETWEEN</span> $2{' '}
+          <span className="sql-kw">AND</span> $3;
         </code>
       </pre>
     </div>
@@ -220,20 +218,40 @@ function LeadXStage({ data }) {
         <line className="edge" x1="292" y1="134" x2="190" y2="85" />
 
         <rect className="node-pill" x="34" y="18" width="108" height="32" rx="16" />
-        <text className="node-text" x="88" y="38" textAnchor="middle">{data.nodes.parent}</text>
+        <text className="node-text" x="88" y="38" textAnchor="middle">
+          {data.nodes.parent}
+        </text>
 
         <rect className="node-pill" x="238" y="18" width="108" height="32" rx="16" />
-        <text className="node-text" x="292" y="38" textAnchor="middle">{data.nodes.investor}</text>
+        <text className="node-text" x="292" y="38" textAnchor="middle">
+          {data.nodes.investor}
+        </text>
 
         <rect className="node-pill" x="30" y="118" width="116" height="32" rx="16" />
-        <text className="node-text" x="88" y="138" textAnchor="middle">{data.nodes.sub1}</text>
+        <text className="node-text" x="88" y="138" textAnchor="middle">
+          {data.nodes.sub1}
+        </text>
 
         <rect className="node-pill" x="234" y="118" width="116" height="32" rx="16" />
-        <text className="node-text" x="292" y="138" textAnchor="middle">{data.nodes.sub2}</text>
+        <text className="node-text" x="292" y="138" textAnchor="middle">
+          {data.nodes.sub2}
+        </text>
 
-        <rect className="pulse" x="116" y="61" width="148" height="48" rx="24" fill="none" stroke="#ffffff" strokeWidth="1.4" />
+        <rect
+          className="pulse"
+          x="116"
+          y="61"
+          width="148"
+          height="48"
+          rx="24"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="1.4"
+        />
         <rect className="hub-pill" x="122" y="65" width="136" height="40" rx="20" />
-        <text className="hub-text" x="190" y="89" textAnchor="middle">{data.nodes.hub}</text>
+        <text className="hub-text" x="190" y="89" textAnchor="middle">
+          {data.nodes.hub}
+        </text>
       </svg>
 
       <div className="metric-grid">
@@ -290,7 +308,9 @@ export default function ProjectShowcase({ lang = 'en' }) {
               <div className="stage">
                 <div className="stage-top">
                   <span className="stage-label">{item.stageLabel}</span>
-                  <span className="stage-plus" aria-hidden="true">+</span>
+                  <span className="stage-plus" aria-hidden="true">
+                    +
+                  </span>
                 </div>
                 {id === 'nl2sql' ? <Nl2SqlStage data={copy} /> : <LeadXStage data={copy} />}
               </div>

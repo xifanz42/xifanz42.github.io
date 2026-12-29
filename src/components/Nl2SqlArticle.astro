@@ -2,7 +2,7 @@
 import { altLang, withLang, type Lang } from '../lib/site';
 
 interface Props {
-  entry: any;
+  entry: { data: { urlSlug: string; title: string } };
   lang: Lang;
   headings?: { depth: number; slug: string; text: string }[];
 }
@@ -13,46 +13,158 @@ const altArticlePath = withLang(altLang(lang), `/articles/${entry.data.urlSlug}/
 const paperToc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const copy = isZh
   ? {
-      back: '← 写作', date: '2026年10月14日 · 13 分钟阅读', author: 'Xifan',
-      keyFindings: '关键发现', keyCta: '关键发现 · 3 分钟', paperCta: '阅读全文 · 13 分钟', paperNav: '阅读完整论文 ↓',
-      setupTitle: '90 个问题，每个都明确预期行为', setupDeck: '把所有问题都按“应该输出 SQL”评分，会奖励猜测、惩罚追问。因此每个用例都明确标注了预期行为。',
-      casesLabel: '90 个测试用例：73 个作答、3 个澄清、14 个拒答', answer: '作答', clarify: '澄清', refuse: '拒答',
-      vague: '问题较模糊，存在多个可查询方向', systems: '3 个模型 × 3 种系统 · 单轮 · 只读沙箱 · 每项运行一次',
-      retrievalTitle: '检索带来了唯一的数量级提升', retrievalDeck: '固定模型和提示词后，检索提升了全部三个模型的执行匹配率。', metric: '指标', balanced: '平衡准确率', addRetrieval: '添加检索', retrievalOn: '检索已启用', chart: '模型对比图',
+      back: '← 写作',
+      date: '2026年10月14日 · 13 分钟阅读',
+      author: 'Xifan',
+      keyFindings: '关键发现',
+      keyCta: '关键发现 · 3 分钟',
+      paperCta: '阅读全文 · 13 分钟',
+      paperNav: '阅读完整论文 ↓',
+      setupTitle: '90 个问题，每个都明确预期行为',
+      setupDeck:
+        '把所有问题都按“应该输出 SQL”评分，会奖励猜测、惩罚追问。因此每个用例都明确标注了预期行为。',
+      casesLabel: '90 个测试用例：73 个作答、3 个澄清、14 个拒答',
+      answer: '作答',
+      clarify: '澄清',
+      refuse: '拒答',
+      vague: '问题较模糊，存在多个可查询方向',
+      systems: '3 个模型 × 3 种系统 · 单轮 · 只读沙箱 · 每项运行一次',
+      retrievalTitle: '检索带来了唯一的数量级提升',
+      retrievalDeck: '固定模型和提示词后，检索提升了全部三个模型的执行匹配率。',
+      metric: '指标',
+      balanced: '平衡准确率',
+      addRetrieval: '添加检索',
+      retrievalOn: '检索已启用',
+      chart: '模型对比图',
       retrievalTakeaway: '检索让模型不再猜“是否应该作答”，而是可以基于信息进行判断。',
-      contractTitle: '输出契约层主要解决格式整理', contractDeck: '它真正修复的是输出规范；模型自身输出越干净，增益就越小。不增加 token，也不产生费用。',
-      addContract: '添加输出契约', contractOn: '输出契约已启用', broken: '个格式错误输出', contractTakeaway: '契约层解决的是格式问题；检索补上的是模型缺少的知识。',
-      failTitle: '没有检索时，各模型的失败方式不同', failDeck: 'EX = 覆盖率 × 已作答样本上的 EX。拆开看，才能分辨模型是在猜、过于保守，还是贸然作答。', system: '测试系统', correct: '正确', wrong: '错误作答', noAnswer: '未作答',
-      guessWrong: '猜了，但大多猜错', conservative: '作答较为保守', blindly: '什么都答，缺少判断',
-      behaviorTitle: '澄清取决于模型，拒答受益于检索', behaviorDeck: '弃答是最依赖模型的环节。检索把拒答补到 14 个中的 12 个，但能否提出好的澄清问题仍取决于模型。',
-      refuseCases: '拒答 · 14 个用例', clarifyCases: '澄清 · 3 个用例', modelDependent: '取决于模型', refuseDesc: '加入检索后，三个系统都能识别大部分不存在的指标请求。', clarifyDesc: 'Qwen 在 3/3 个用例中会追问；DS-Flash 即使加入检索也没有追问。',
-      model: '模型', behaviorTakeaway: '弃答包含两种能力：了解数据，以及识别用户意图是否含糊。',
-      costTitle: '检索只增加少量费用，几乎不增加等待时间', costDeck: '检索使输入 token 增至约 3.4 倍，但延迟变化很小。供应商定价和缓存决定了大部分成本差异。',
-      costCaption: '每 1,000 个用例的成本（人民币）', calls: '每日调用量', estimate: '估算：每日 10,000 个用例 · 按标注日期的供应商价格表计算',
-      conclusionIndex: '06 · 结论', conclusionTitle: '在单轮场景中，这个 Agent 的价值几乎都来自文本数据工程。', conclusion: '检索本质上是对文本进行数据处理：将 schema、指标定义和业务规则提炼后按需提供给模型。这本身就是另一条数据管道。', scope: '范围：仅评估单轮 SQL 生成；不包含多轮交互、探索路由、执行和结果分析。',
-      fullPaper: '完整论文', expand: '13 分钟 · 展开 ↓',
-      paperChip: '完整论文', contents: '目录', thanksLabel: '感谢阅读', thanksTitle: '有任何问题，或不同的看法？欢迎交流', email: '发邮件', altVersion: 'English ↗', backHome: '返回首页',
+      contractTitle: '输出契约层主要解决格式整理',
+      contractDeck:
+        '它真正修复的是输出规范；模型自身输出越干净，增益就越小。不增加 token，也不产生费用。',
+      addContract: '添加输出契约',
+      contractOn: '输出契约已启用',
+      broken: '个格式错误输出',
+      contractTakeaway: '契约层解决的是格式问题；检索补上的是模型缺少的知识。',
+      failTitle: '没有检索时，各模型的失败方式不同',
+      failDeck:
+        'EX = 覆盖率 × 已作答样本上的 EX。拆开看，才能分辨模型是在猜、过于保守，还是贸然作答。',
+      system: '测试系统',
+      correct: '正确',
+      wrong: '错误作答',
+      noAnswer: '未作答',
+      guessWrong: '猜了，但大多猜错',
+      conservative: '作答较为保守',
+      blindly: '什么都答，缺少判断',
+      behaviorTitle: '澄清取决于模型，拒答受益于检索',
+      behaviorDeck:
+        '弃答是最依赖模型的环节。检索把拒答补到 14 个中的 12 个，但能否提出好的澄清问题仍取决于模型。',
+      refuseCases: '拒答 · 14 个用例',
+      clarifyCases: '澄清 · 3 个用例',
+      modelDependent: '取决于模型',
+      refuseDesc: '加入检索后，三个系统都能识别大部分不存在的指标请求。',
+      clarifyDesc: 'Qwen 在 3/3 个用例中会追问；DS-Flash 即使加入检索也没有追问。',
+      model: '模型',
+      behaviorTakeaway: '弃答包含两种能力：了解数据，以及识别用户意图是否含糊。',
+      costTitle: '检索只增加少量费用，几乎不增加等待时间',
+      costDeck:
+        '检索使输入 token 增至约 3.4 倍，但延迟变化很小。供应商定价和缓存决定了大部分成本差异。',
+      costCaption: '每 1,000 个用例的成本（人民币）',
+      calls: '每日调用量',
+      estimate: '估算：每日 10,000 个用例 · 按标注日期的供应商价格表计算',
+      conclusionIndex: '06 · 结论',
+      conclusionTitle: '在单轮场景中，这个 Agent 的价值几乎都来自文本数据工程。',
+      conclusion:
+        '检索本质上是对文本进行数据处理：将 schema、指标定义和业务规则提炼后按需提供给模型。这本身就是另一条数据管道。',
+      scope: '范围：仅评估单轮 SQL 生成；不包含多轮交互、探索路由、执行和结果分析。',
+      fullPaper: '完整论文',
+      expand: '13 分钟 · 展开 ↓',
+      paperChip: '完整论文',
+      contents: '目录',
+      thanksLabel: '感谢阅读',
+      thanksTitle: '有任何问题，或不同的看法？欢迎交流',
+      email: '发邮件',
+      altVersion: 'English ↗',
+      backHome: '返回首页',
     }
   : {
-      back: '← Writing', date: '14 October 2026 · 13 min read', author: 'Xifan',
-      keyFindings: 'Key findings', keyCta: 'Key findings · 3 min', paperCta: 'Full paper · 13 min', paperNav: 'The full paper ↓',
-      setupTitle: '90 questions, and each says what it expects', setupDeck: 'Scoring every case as “should output SQL” rewards guessing and punishes asking. So every case states its expected behavior.',
-      casesLabel: '90 cases: 73 answer, 3 clarify, 14 refuse', answer: 'answer', clarify: 'clarify', refuse: 'refuse',
-      vague: 'The question is vague, with several queryable directions', systems: '3 models × 3 systems · single turn · read-only sandbox · each run once',
-      retrievalTitle: 'Retrieval is the only order-of-magnitude gain', retrievalDeck: 'With the model and prompt held constant, retrieval lifts execution match across all three models.', metric: 'Metric', balanced: 'Balanced accuracy', addRetrieval: 'Add retrieval', retrievalOn: 'Retrieval on', chart: 'Model comparison chart',
-      retrievalTakeaway: 'Retrieval turns “should I answer?” from a guess into something the model can judge.',
-      contractTitle: 'The output contract layer only buys post-processing', contractDeck: 'What it really fixes is output hygiene, so its gain shrinks as the model’s own output gets cleaner. It adds no tokens and costs nothing.',
-      addContract: 'Add output contract', contractOn: 'Output contract on', broken: 'broken outputs', contractTakeaway: 'The contract layer solves a formatting problem; retrieval supplies the missing knowledge.',
-      failTitle: 'Without retrieval, each model fails its own way', failDeck: 'EX = Coverage × EX@answered. Splitting the two shows whether a model is guessing, holding back, or charging ahead.', system: 'System under test', correct: 'correct', wrong: 'answered wrong', noAnswer: 'no answer',
-      guessWrong: 'Guesses, but guesses wrong', conservative: 'Answers conservatively', blindly: 'Answers everything, blindly',
-      behaviorTitle: 'Clarify comes from the model. Refuse comes from retrieval', behaviorDeck: 'Abstention is the most model-sensitive behavior. Retrieval fills in refusals to 12 of 14, but asking good clarifying questions is down to the model.',
-      refuseCases: 'Refuse · 14 cases', clarifyCases: 'Clarify · 3 cases', modelDependent: 'Model-dependent', refuseDesc: 'With retrieval, all three systems recognize most requests for nonexistent metrics.', clarifyDesc: 'Qwen asks in 3/3 cases; DS-Flash asks in 0/3, even with retrieval.',
-      model: 'Model', behaviorTakeaway: 'Abstention is two abilities: knowing the data and knowing when intent is ambiguous.',
-      costTitle: 'Retrieval costs a little money and almost no time', costDeck: 'It raises input tokens about 3.4×, while latency barely moves. Provider pricing and caching set most cost differences.',
-      costCaption: 'Cost in CNY per 1,000 cases', calls: 'Calls a day', estimate: 'Estimate: 10,000 cases per day · cost per 1,000 cases, based on the dated provider price list',
-      conclusionIndex: '06 · So what', conclusionTitle: 'In single-turn use, this agent’s value comes almost entirely from text data engineering.', conclusion: 'Retrieval is data processing over text: the schema, metric definitions, and business rules are distilled and fed to the model on demand. It is another data pipeline.', scope: 'Scope: single-turn SQL generation only. Multi-turn interaction, exploration routing, execution, and result analysis are outside this evaluation.',
-      fullPaper: 'The full paper', expand: '13 min · Expand ↓',
-      paperChip: 'THE FULL PAPER', contents: 'Contents', thanksLabel: 'Thanks for reading', thanksTitle: "Questions or a different take? I'd love to hear it", email: 'Email me', altVersion: '中文版 ↗', backHome: 'Back home',
+      back: '← Writing',
+      date: '14 October 2026 · 13 min read',
+      author: 'Xifan',
+      keyFindings: 'Key findings',
+      keyCta: 'Key findings · 3 min',
+      paperCta: 'Full paper · 13 min',
+      paperNav: 'The full paper ↓',
+      setupTitle: '90 questions, and each says what it expects',
+      setupDeck:
+        'Scoring every case as “should output SQL” rewards guessing and punishes asking. So every case states its expected behavior.',
+      casesLabel: '90 cases: 73 answer, 3 clarify, 14 refuse',
+      answer: 'answer',
+      clarify: 'clarify',
+      refuse: 'refuse',
+      vague: 'The question is vague, with several queryable directions',
+      systems: '3 models × 3 systems · single turn · read-only sandbox · each run once',
+      retrievalTitle: 'Retrieval is the only order-of-magnitude gain',
+      retrievalDeck:
+        'With the model and prompt held constant, retrieval lifts execution match across all three models.',
+      metric: 'Metric',
+      balanced: 'Balanced accuracy',
+      addRetrieval: 'Add retrieval',
+      retrievalOn: 'Retrieval on',
+      chart: 'Model comparison chart',
+      retrievalTakeaway:
+        'Retrieval turns “should I answer?” from a guess into something the model can judge.',
+      contractTitle: 'The output contract layer only buys post-processing',
+      contractDeck:
+        'What it really fixes is output hygiene, so its gain shrinks as the model’s own output gets cleaner. It adds no tokens and costs nothing.',
+      addContract: 'Add output contract',
+      contractOn: 'Output contract on',
+      broken: 'broken outputs',
+      contractTakeaway:
+        'The contract layer solves a formatting problem; retrieval supplies the missing knowledge.',
+      failTitle: 'Without retrieval, each model fails its own way',
+      failDeck:
+        'EX = Coverage × EX@answered. Splitting the two shows whether a model is guessing, holding back, or charging ahead.',
+      system: 'System under test',
+      correct: 'correct',
+      wrong: 'answered wrong',
+      noAnswer: 'no answer',
+      guessWrong: 'Guesses, but guesses wrong',
+      conservative: 'Answers conservatively',
+      blindly: 'Answers everything, blindly',
+      behaviorTitle: 'Clarify comes from the model. Refuse comes from retrieval',
+      behaviorDeck:
+        'Abstention is the most model-sensitive behavior. Retrieval fills in refusals to 12 of 14, but asking good clarifying questions is down to the model.',
+      refuseCases: 'Refuse · 14 cases',
+      clarifyCases: 'Clarify · 3 cases',
+      modelDependent: 'Model-dependent',
+      refuseDesc:
+        'With retrieval, all three systems recognize most requests for nonexistent metrics.',
+      clarifyDesc: 'Qwen asks in 3/3 cases; DS-Flash asks in 0/3, even with retrieval.',
+      model: 'Model',
+      behaviorTakeaway:
+        'Abstention is two abilities: knowing the data and knowing when intent is ambiguous.',
+      costTitle: 'Retrieval costs a little money and almost no time',
+      costDeck:
+        'It raises input tokens about 3.4×, while latency barely moves. Provider pricing and caching set most cost differences.',
+      costCaption: 'Cost in CNY per 1,000 cases',
+      calls: 'Calls a day',
+      estimate:
+        'Estimate: 10,000 cases per day · cost per 1,000 cases, based on the dated provider price list',
+      conclusionIndex: '06 · So what',
+      conclusionTitle:
+        'In single-turn use, this agent’s value comes almost entirely from text data engineering.',
+      conclusion:
+        'Retrieval is data processing over text: the schema, metric definitions, and business rules are distilled and fed to the model on demand. It is another data pipeline.',
+      scope:
+        'Scope: single-turn SQL generation only. Multi-turn interaction, exploration routing, execution, and result analysis are outside this evaluation.',
+      fullPaper: 'The full paper',
+      expand: '13 min · Expand ↓',
+      paperChip: 'THE FULL PAPER',
+      contents: 'Contents',
+      thanksLabel: 'Thanks for reading',
+      thanksTitle: "Questions or a different take? I'd love to hear it",
+      email: 'Email me',
+      altVersion: '中文版 ↗',
+      backHome: 'Back home',
     };
 const sections = [
   ['f-setup', '00', isZh ? '评测设计' : 'The setup'],
@@ -63,15 +175,36 @@ const sections = [
   ['f-cost', '05', isZh ? '成本' : 'What it costs'],
   ['f-so', '06', isZh ? '结论' : 'So what'],
 ];
-const tags = isZh ? ['工程', 'NL2SQL', '评测', 'LLM Agent', 'RAG'] : ['Engineering', 'NL2SQL', 'Evaluation', 'LLM Agent', 'RAG'];
+const tags = isZh
+  ? ['工程', 'NL2SQL', '评测', 'LLM Agent', 'RAG']
+  : ['Engineering', 'NL2SQL', 'Evaluation', 'LLM Agent', 'RAG'];
 
 const modelNames = ['Qwen3-Coder', 'DeepSeek-V3', 'DS-Flash'];
 const systemNames = ['direct', 'direct+rag', 'harness'];
 const systemColors = ['#b3c0c4', '#2f7fb8', '#12262c'];
 const kinds = [
-  { k: 'answer', n: 73, c: '#12262c', d: isZh ? '问题表述清晰，数据足以作答' : 'The question is clear and the data is sufficient' },
-  { k: 'clarify', n: 3, c: '#2f7fb8', d: isZh ? '问题较模糊，存在多个可查询方向' : 'The question is vague, with several queryable directions' },
-  { k: 'refuse', n: 14, c: '#d9876a', d: isZh ? '指标不存在（13 个），或答案随当天日期漂移（1 个）' : "The metric doesn't exist (13), or the answer drifts with today's date (1)" },
+  {
+    k: 'answer',
+    n: 73,
+    c: '#12262c',
+    d: isZh ? '问题表述清晰，数据足以作答' : 'The question is clear and the data is sufficient',
+  },
+  {
+    k: 'clarify',
+    n: 3,
+    c: '#2f7fb8',
+    d: isZh
+      ? '问题较模糊，存在多个可查询方向'
+      : 'The question is vague, with several queryable directions',
+  },
+  {
+    k: 'refuse',
+    n: 14,
+    c: '#d9876a',
+    d: isZh
+      ? '指标不存在（13 个），或答案随当天日期漂移（1 个）'
+      : "The metric doesn't exist (13), or the answer drifts with today's date (1)",
+  },
 ];
 const setupDots = kinds.flatMap((kind) => Array.from({ length: kind.n }, () => kind));
 const retrievalRows = [
@@ -85,14 +218,41 @@ const contractRows = [
   { model: 'DS-Flash', before: 8, after: 8, dEX: 0 },
 ];
 const failureRows = [
-  { model: 'Qwen3-Coder', answered: [24, 66, 67], correct: [5, 32, 40], who: isZh ? '猜了，但大多猜错' : 'guesses, but guesses wrong' },
-  { model: 'DeepSeek-V3', answered: [12, 62, 61], correct: [7, 39, 41], who: isZh ? '作答较为保守' : 'answers conservatively' },
-  { model: 'DS-Flash', answered: [73, 73, 72], correct: [24, 40, 40], who: isZh ? '什么都答，缺少判断' : 'answers everything, blindly' },
+  {
+    model: 'Qwen3-Coder',
+    answered: [24, 66, 67],
+    correct: [5, 32, 40],
+    who: isZh ? '猜了，但大多猜错' : 'guesses, but guesses wrong',
+  },
+  {
+    model: 'DeepSeek-V3',
+    answered: [12, 62, 61],
+    correct: [7, 39, 41],
+    who: isZh ? '作答较为保守' : 'answers conservatively',
+  },
+  {
+    model: 'DS-Flash',
+    answered: [73, 73, 72],
+    correct: [24, 40, 40],
+    who: isZh ? '什么都答，缺少判断' : 'answers everything, blindly',
+  },
 ];
 const behaviorPoints = [
-  [[17.6, 67.1], [11.8, 9.6], [11.8, 8.2]],
-  [[5.9, 83.6], [5.9, 15.1], [17.6, 16.4]],
-  [[100, 0], [41.2, 0], [29.4, 1.4]],
+  [
+    [17.6, 67.1],
+    [11.8, 9.6],
+    [11.8, 8.2],
+  ],
+  [
+    [5.9, 83.6],
+    [5.9, 15.1],
+    [17.6, 16.4],
+  ],
+  [
+    [100, 0],
+    [41.2, 0],
+    [29.4, 1.4],
+  ],
 ];
 const behaviorNotes = isZh
   ? [
@@ -120,19 +280,31 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
 ---
 
 <article class="story-article">
-  <div class="readbar" aria-hidden="true"><i></i></div>
+  <div class="readbar" aria-hidden="true">
+    <i></i>
+  </div>
   <header class="story-hero" id="story-cover">
-    <a class="story-back" href={withLang(lang, '/articles/')}>{copy.back}</a>
+    <a class="story-back" href={withLang(lang, '/articles/')}>
+      {copy.back}
+    </a>
     <div class="story-date rise">{copy.date}</div>
-    <h1 class="rise" style="animation-delay: 0.1s">{entry.data.title}</h1>
+    <h1 class="rise" style="animation-delay: 0.1s">
+      {entry.data.title}
+    </h1>
     <div class="story-tags rise" aria-label="Article topics" style="animation-delay: 0.2s">
       <img class="story-avatar" src="/img/avatar.jpg" alt="" />
       <span class="story-author">{copy.author}</span>
-      {tags.map((tag) => <span>{tag}</span>)}
+      {tags.map((tag) => (
+        <span>{tag}</span>
+      ))}
     </div>
     <div class="story-hero-actions rise" style="animation-delay: 0.3s">
-      <a class="story-cta story-cta-primary" href="#f-setup">{copy.keyCta}</a>
-      <button class="story-cta story-cta-secondary" type="button" data-open-paper>{copy.paperCta}</button>
+      <a class="story-cta story-cta-primary" href="#f-setup">
+        {copy.keyCta}
+      </a>
+      <button class="story-cta story-cta-secondary" type="button" data-open-paper>
+        {copy.paperCta}
+      </button>
     </div>
   </header>
 
@@ -142,10 +314,13 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
       <nav>
         {sections.map(([id, number, title], index) => (
           <a class:list={[index === 0 && 'is-active']} href={`#${id}`}>
-            <span>{number} · </span>{title}
+            <span>{number} · </span>
+            {title}
           </a>
         ))}
-        <a class="story-nav-paper" href="#paper">{copy.paperNav}</a>
+        <a class="story-nav-paper" href="#paper">
+          {copy.paperNav}
+        </a>
       </nav>
     </aside>
 
@@ -156,21 +331,37 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <p class="story-deck cs-lead">{copy.setupDeck}</p>
         <div class="fgrid">
           <div class="dots90" data-setup-dots aria-label={copy.casesLabel}>
-            {setupDots.map((kind) => <i data-kind={kind.k} style={`background:${kind.c};opacity:${kind.k === 'clarify' ? 1 : 0.16}`}></i>)}
+            {setupDots.map((kind) => (
+              <i
+                data-kind={kind.k}
+                style={`background:${kind.c};opacity:${kind.k === 'clarify' ? 1 : 0.16}`}
+              ></i>
+            ))}
           </div>
           <div class="fside">
             <div class="fkinds" role="group" aria-label={isZh ? '预期行为' : 'Expected behavior'}>
               {kinds.map((kind) => (
-                <button class="fkind" type="button" data-kind-btn={kind.k} aria-pressed={kind.k === 'clarify' ? 'true' : 'false'}>
+                <button
+                  class="fkind"
+                  type="button"
+                  data-kind-btn={kind.k}
+                  aria-pressed={kind.k === 'clarify' ? 'true' : 'false'}
+                >
                   <span class="fk-dot" style={`background:${kind.c}`}></span>
                   <b class="mono">{kind.n}</b>
                   <span>{copy[kind.k as 'answer' | 'clarify' | 'refuse']}</span>
                 </button>
               ))}
             </div>
-            <p class="fnote cs-pop" data-kind-note>{kinds[1].d}</p>
+            <p class="fnote cs-pop" data-kind-note>
+              {kinds[1].d}
+            </p>
             <div class="chain" aria-label={isZh ? '三个系统' : 'The three systems'}>
-              <span>direct</span><i>+ retrieval</i><span>direct+rag</span><i>+ output contract</i><span>harness</span>
+              <span>direct</span>
+              <i>+ retrieval</i>
+              <span>direct+rag</span>
+              <i>+ output contract</i>
+              <span>harness</span>
             </div>
             <p class="story-footnote">{copy.systems}</p>
           </div>
@@ -182,24 +373,43 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <h2>{copy.retrievalTitle}</h2>
         <div class="fctl">
           <div class="fseg" role="group" aria-label={copy.metric}>
-            <button class="seg" type="button" data-metric-btn="ex" aria-pressed="true">EX</button>
-            <button class="seg" type="button" data-metric-btn="balanced" aria-pressed="false">{copy.balanced}</button>
+            <button class="seg" type="button" data-metric-btn="ex" aria-pressed="true">
+              EX
+            </button>
+            <button class="seg" type="button" data-metric-btn="balanced" aria-pressed="false">
+              {copy.balanced}
+            </button>
           </div>
-          <button class="fbtn" type="button" data-retrieval-toggle aria-pressed="false">{copy.addRetrieval}</button>
+          <button class="fbtn" type="button" data-retrieval-toggle aria-pressed="false">
+            {copy.addRetrieval}
+          </button>
         </div>
         <div class="dumb" data-retrieval-chart>
           {retrievalRows.map((row) => (
-            <div class="dumb-row" data-retrieval-row data-ex-direct={row.ex[0]} data-ex-rag={row.ex[1]} data-balanced-direct={row.balanced[0]} data-balanced-rag={row.balanced[1]}>
+            <div
+              class="dumb-row"
+              data-retrieval-row
+              data-ex-direct={row.ex[0]}
+              data-ex-rag={row.ex[1]}
+              data-balanced-direct={row.balanced[0]}
+              data-balanced-rag={row.balanced[1]}
+            >
               <span class="dumb-n mono">{row.model}</span>
               <div class="dumb-track">
                 <span class="dumb-bar" style={`left:${row.ex[0]}%;width:0%`}></span>
                 <span class="dumb-ghost" style={`left:${row.ex[0]}%`}></span>
-                <span class="dumb-dot" style={`left:${row.ex[0]}%`}><b class="mono">{row.ex[0].toFixed(1)}%</b></span>
+                <span class="dumb-dot" style={`left:${row.ex[0]}%`}>
+                  <b class="mono">{row.ex[0].toFixed(1)}%</b>
+                </span>
               </div>
               <span class="dumb-g mono">+{(row.ex[1] - row.ex[0]).toFixed(1)}</span>
             </div>
           ))}
-          <div class="dumb-axis mono" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          <div class="dumb-axis mono" aria-hidden="true">
+            <span>0%</span>
+            <span>50%</span>
+            <span>100%</span>
+          </div>
         </div>
       </section>
 
@@ -208,25 +418,47 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <h2>{copy.contractTitle}</h2>
         <p class="story-deck cs-lead">{copy.contractDeck}</p>
         <div class="fctl">
-          <span class="label">{isZh ? '格式错误输出，direct+rag' : 'Broken outputs, direct+rag'}</span>
-          <button class="fbtn" type="button" data-contract-toggle aria-pressed="false">{copy.addContract}</button>
+          <span class="label">
+            {isZh ? '格式错误输出，direct+rag' : 'Broken outputs, direct+rag'}
+          </span>
+          <button class="fbtn" type="button" data-contract-toggle aria-pressed="false">
+            {copy.addContract}
+          </button>
         </div>
         <div class="hyg" data-contract-grid>
           {contractRows.map((row) => (
-            <div class="hyg-row" data-contract-row data-before={row.before} data-after={row.after} data-dex={row.dEX}>
+            <div
+              class="hyg-row"
+              data-contract-row
+              data-before={row.before}
+              data-after={row.after}
+              data-dex={row.dEX}
+            >
               <span class="dumb-n mono">{row.model}</span>
-              <div class="hyg-sq" aria-label={isZh ? `${row.before} 个格式错误输出` : `${row.before} broken outputs`}>
+              <div
+                class="hyg-sq"
+                aria-label={isZh ? `${row.before} 个格式错误输出` : `${row.before} broken outputs`}
+              >
                 {Array.from({ length: 10 }).map((_, index) => (
-                  <i class={index < row.before ? 'broken' : 'none'} style={`transition-delay:${index * 50}ms`}></i>
+                  <i
+                    class={index < row.before ? 'broken' : 'none'}
+                    style={`transition-delay:${index * 50}ms`}
+                  ></i>
                 ))}
               </div>
               <span class="hyg-d mono">
-                ΔEX {row.dEX > 0 ? '+' : ''}{row.dEX.toFixed(1)}{Math.abs(row.dEX) >= 5 ? '' : (isZh ? ' · 噪声' : ' · noise')}
+                ΔEX {row.dEX > 0 ? '+' : ''}
+                {row.dEX.toFixed(1)}
+                {Math.abs(row.dEX) >= 5 ? '' : isZh ? ' · 噪声' : ' · noise'}
               </span>
             </div>
           ))}
         </div>
-        <p class="story-footnote">{isZh ? '同一设置重跑时 EX 最多会波动 4.1 分，因此小于约 5 分的差异不宜解读' : "Rerunning the same setup moved EX by up to 4.1 points, so differences under about 5 points shouldn't be read"}</p>
+        <p class="story-footnote">
+          {isZh
+            ? '同一设置重跑时 EX 最多会波动 4.1 分，因此小于约 5 分的差异不宜解读'
+            : "Rerunning the same setup moved EX by up to 4.1 points, so differences under about 5 points shouldn't be read"}
+        </p>
       </section>
 
       <section class="story-panel glass light" id="f-fail">
@@ -236,28 +468,56 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <div class="fctl">
           <div class="fseg" role="group" aria-label={copy.system}>
             {systemNames.map((system, index) => (
-              <button class="seg" type="button" data-system-btn={system} aria-pressed={index === 0 ? 'true' : 'false'}>{system}</button>
+              <button
+                class="seg"
+                type="button"
+                data-system-btn={system}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {system}
+              </button>
             ))}
           </div>
           <span class="flegend mono">
-            <span><i class="lg ok"></i>{copy.correct}</span>
-            <span><i class="lg bad"></i>{copy.wrong}</span>
-            <span><i class="lg no"></i>{copy.noAnswer}</span>
+            <span>
+              <i class="lg ok"></i>
+              {copy.correct}
+            </span>
+            <span>
+              <i class="lg bad"></i>
+              {copy.wrong}
+            </span>
+            <span>
+              <i class="lg no"></i>
+              {copy.noAnswer}
+            </span>
           </span>
         </div>
         <div class="strips" data-failure-strips>
           {failureRows.map((row) => (
-            <div class="strip" data-failure-row data-answered={row.answered.join(',')} data-correct={row.correct.join(',')}>
+            <div
+              class="strip"
+              data-failure-row
+              data-answered={row.answered.join(',')}
+              data-correct={row.correct.join(',')}
+            >
               <div class="strip-h">
                 <span class="mono dumb-n">{row.model}</span>
                 <span class="strip-who">{row.who}</span>
                 <span class="mono strip-k">
-                  {row.answered[0]}/73 {isZh ? '已作答' : 'answered'} · {(Math.round((row.correct[0] / row.answered[0]) * 1000) / 10).toFixed(1)}% {isZh ? '作答正确率' : 'right when answering'}
+                  {row.answered[0]}/73 {isZh ? '已作答' : 'answered'} ·{' '}
+                  {(Math.round((row.correct[0] / row.answered[0]) * 1000) / 10).toFixed(1)}%{' '}
+                  {isZh ? '作答正确率' : 'right when answering'}
                 </span>
               </div>
-              <div class="strip-dots" aria-label={`${row.model}: ${row.correct[0]} ${copy.correct}, ${row.answered[0] - row.correct[0]} ${copy.wrong}, ${73 - row.answered[0]} ${copy.noAnswer}`}>
+              <div
+                class="strip-dots"
+                aria-label={`${row.model}: ${row.correct[0]} ${copy.correct}, ${row.answered[0] - row.correct[0]} ${copy.wrong}, ${73 - row.answered[0]} ${copy.noAnswer}`}
+              >
                 {Array.from({ length: 73 }).map((_, index) => (
-                  <i class={index < row.correct[0] ? 'ok' : index < row.answered[0] ? 'bad' : 'no'}></i>
+                  <i
+                    class={index < row.correct[0] ? 'ok' : index < row.answered[0] ? 'bad' : 'no'}
+                  ></i>
                 ))}
               </div>
             </div>
@@ -270,26 +530,81 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <h2>{copy.behaviorTitle}</h2>
         <p class="story-deck cs-lead">{copy.behaviorDeck}</p>
         <div class="fgrid">
-          <svg viewBox="0 0 420 330" class="scat" role="img" aria-label={isZh ? '三个模型各系统的猜测率与过度澄清率' : 'Presumption rate against over-clarify rate for each model and system'}>
+          <svg
+            viewBox="0 0 420 330"
+            class="scat"
+            role="img"
+            aria-label={
+              isZh
+                ? '三个模型各系统的猜测率与过度澄清率'
+                : 'Presumption rate against over-clarify rate for each model and system'
+            }
+          >
             {[0, 50, 100].map((tick) => (
               <g>
-                <line x1={sx(tick)} x2={sx(tick)} y1={sy(0)} y2={sy(100)} stroke="rgba(20,48,58,.08)" />
-                <line x1={sx(0)} x2={sx(100)} y1={sy(tick)} y2={sy(tick)} stroke="rgba(20,48,58,.08)" />
-                <text x={sx(tick)} y="306" text-anchor="middle" class="ax">{tick}</text>
-                <text x="38" y={sy(tick) + 4} text-anchor="end" class="ax">{tick}</text>
+                <line
+                  x1={sx(tick)}
+                  x2={sx(tick)}
+                  y1={sy(0)}
+                  y2={sy(100)}
+                  stroke="rgba(20,48,58,.08)"
+                />
+                <line
+                  x1={sx(0)}
+                  x2={sx(100)}
+                  y1={sy(tick)}
+                  y2={sy(tick)}
+                  stroke="rgba(20,48,58,.08)"
+                />
+                <text x={sx(tick)} y="306" text-anchor="middle" class="ax">
+                  {tick}
+                </text>
+                <text x="38" y={sy(tick) + 4} text-anchor="end" class="ax">
+                  {tick}
+                </text>
               </g>
             ))}
-            <line x1={sx(0)} y1={sy(100)} x2={sx(100)} y2={sy(0)} stroke="#9aa6a9" stroke-dasharray="5 5" />
-            <text x={sx(58)} y={sy(46)} class="ax">{isZh ? '零能力线' : 'zero-ability line'}</text>
+            <line
+              x1={sx(0)}
+              y1={sy(100)}
+              x2={sx(100)}
+              y2={sy(0)}
+              stroke="#9aa6a9"
+              stroke-dasharray="5 5"
+            />
+            <text x={sx(58)} y={sy(46)} class="ax">
+              {isZh ? '零能力线' : 'zero-ability line'}
+            </text>
             <circle cx={sx(0)} cy={sy(0)} r="6" fill="none" stroke="#0f5753" stroke-width="2" />
-            <text x={sx(0) + 12} y={sy(0) - 10} class="ax" fill="#0f5753">{isZh ? '理想' : 'ideal'}</text>
-            <text x="226" y="326" text-anchor="middle" class="ax">{isZh ? '猜测率 (%)' : 'presumption rate (%)'}</text>
-            <text x="14" y="150" text-anchor="middle" class="ax" transform="rotate(-90 14 150)">{isZh ? '过度澄清率 (%)' : 'over-clarify rate (%)'}</text>
+            <text x={sx(0) + 12} y={sy(0) - 10} class="ax" fill="#0f5753">
+              {isZh ? '理想' : 'ideal'}
+            </text>
+            <text x="226" y="326" text-anchor="middle" class="ax">
+              {isZh ? '猜测率 (%)' : 'presumption rate (%)'}
+            </text>
+            <text x="14" y="150" text-anchor="middle" class="ax" transform="rotate(-90 14 150)">
+              {isZh ? '过度澄清率 (%)' : 'over-clarify rate (%)'}
+            </text>
             {behaviorPoints.map((points, index) => (
-              <g data-behavior-group={index} style={`opacity:${index === 2 ? 1 : 0.14};transition:opacity .35s`}>
-                <polyline points={points.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')} fill="none" stroke="#12262c" stroke-opacity=".35" />
+              <g
+                data-behavior-group={index}
+                style={`opacity:${index === 2 ? 1 : 0.14};transition:opacity .35s`}
+              >
+                <polyline
+                  points={points.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')}
+                  fill="none"
+                  stroke="#12262c"
+                  stroke-opacity=".35"
+                />
                 {points.map(([x, y], pointIndex) => (
-                  <circle cx={sx(x)} cy={sy(y)} r={pointIndex === 2 ? 6 : 7} fill={pointIndex === 2 ? '#fff' : systemColors[pointIndex]} stroke={systemColors[pointIndex]} stroke-width={pointIndex === 2 ? 3 : 0} />
+                  <circle
+                    cx={sx(x)}
+                    cy={sy(y)}
+                    r={pointIndex === 2 ? 6 : 7}
+                    fill={pointIndex === 2 ? '#fff' : systemColors[pointIndex]}
+                    stroke={systemColors[pointIndex]}
+                    stroke-width={pointIndex === 2 ? 3 : 0}
+                  />
                 ))}
               </g>
             ))}
@@ -297,20 +612,41 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
           <div class="fside">
             <div class="fseg" role="group" aria-label={copy.model}>
               {modelNames.map((model, index) => (
-                <button class="seg" type="button" data-behavior-model-btn={index} aria-pressed={index === 2 ? 'true' : 'false'}>{model}</button>
+                <button
+                  class="seg"
+                  type="button"
+                  data-behavior-model-btn={index}
+                  aria-pressed={index === 2 ? 'true' : 'false'}
+                >
+                  {model}
+                </button>
               ))}
             </div>
             <div class="ba">
               {systemNames.map((system, index) => (
                 <div class="ba-row">
-                  <span class="fk-dot" data-ba-dot={index} style={index === 2 ? 'background:#fff;box-shadow:inset 0 0 0 3px #12262c' : `background:${systemColors[index]}`}></span>
+                  <span
+                    class="fk-dot"
+                    data-ba-dot={index}
+                    style={
+                      index === 2
+                        ? 'background:#fff;box-shadow:inset 0 0 0 3px #12262c'
+                        : `background:${systemColors[index]}`
+                    }
+                  ></span>
                   <span class="mono">{system}</span>
-                  <b class="mono" data-ba-value={index}>{balancedAccuracy[2][index].toFixed(1)}%</b>
+                  <b class="mono" data-ba-value={index}>
+                    {balancedAccuracy[2][index].toFixed(1)}%
+                  </b>
                 </div>
               ))}
-              <p class="story-footnote" style="margin-top:4px">{isZh ? '平衡准确率' : 'balanced accuracy'}</p>
+              <p class="story-footnote" style="margin-top:4px">
+                {isZh ? '平衡准确率' : 'balanced accuracy'}
+              </p>
             </div>
-            <p class="fnote cs-pop" data-behavior-note>{behaviorNotes[2]}</p>
+            <p class="fnote cs-pop" data-behavior-note>
+              {behaviorNotes[2]}
+            </p>
           </div>
         </div>
       </section>
@@ -320,36 +656,64 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <h2>{copy.costTitle}</h2>
         <p class="story-deck cs-lead">{copy.costDeck}</p>
         <div class="fgrid">
-          <div class="costs" aria-label={isZh ? '每千用例成本（人民币）' : 'Cost in CNY per 1k cases'}>
+          <div
+            class="costs"
+            aria-label={isZh ? '每千用例成本（人民币）' : 'Cost in CNY per 1k cases'}
+          >
             {modelNames.map((model, modelIndex) => (
               <div class="cost-g">
                 <span class="mono dumb-n">{model}</span>
                 {costData[modelIndex].map((cost, systemIndex) => (
                   <div class="cost-row">
                     <span class="mono cost-s">{systemNames[systemIndex]}</span>
-                    <span class="cost-bar"><i style={`width:${((cost / 3.5) * 100).toFixed(1)}%;background:${systemColors[systemIndex]}`}></i></span>
+                    <span class="cost-bar">
+                      <i
+                        style={`width:${((cost / 3.5) * 100).toFixed(1)}%;background:${systemColors[systemIndex]}`}
+                      ></i>
+                    </span>
                     <b class="mono">¥{cost.toFixed(2)}</b>
                   </div>
                 ))}
               </div>
             ))}
-            <p class="story-footnote">{isZh ? '每 1,000 个用例成本（人民币）' : 'CNY per 1k cases'}</p>
+            <p class="story-footnote">
+              {isZh ? '每 1,000 个用例成本（人民币）' : 'CNY per 1k cases'}
+            </p>
           </div>
           <div class="fside">
             <div class="unl-top">
-              <label class="label" for="calls">{copy.calls}</label>
-              <span class="mono unl-day" data-calls-value>10,000</span>
+              <label class="label" for="calls">
+                {copy.calls}
+              </label>
+              <span class="mono unl-day" data-calls-value>
+                10,000
+              </span>
             </div>
-            <input id="calls" class="unl-range" data-calls-slider type="range" min="1000" max="100000" step="1000" value="10000" />
+            <input
+              id="calls"
+              class="unl-range"
+              data-calls-slider
+              type="range"
+              min="1000"
+              max="100000"
+              step="1000"
+              value="10000"
+            />
             <div class="ba">
               {modelNames.map((model, modelIndex) => (
                 <div class="ba-row">
                   <span class="mono">{model} · harness</span>
-                  <b class="mono" data-daily-cost={modelIndex}>¥{(costData[modelIndex][2] * 10).toFixed(1)}/day</b>
+                  <b class="mono" data-daily-cost={modelIndex}>
+                    ¥{(costData[modelIndex][2] * 10).toFixed(1)}/day
+                  </b>
                 </div>
               ))}
             </div>
-            <p class="fnote">{isZh ? '检索使输入 token 增至约 3.4 倍，但延迟变化很小。价格和缓存来自供应商，而非系统本身' : 'Retrieval raises input tokens about 3.4× but barely moves latency. Price and caching come from the provider, not the system'}</p>
+            <p class="fnote">
+              {isZh
+                ? '检索使输入 token 增至约 3.4 倍，但延迟变化很小。价格和缓存来自供应商，而非系统本身'
+                : 'Retrieval raises input tokens about 3.4× but barely moves latency. Price and caching come from the provider, not the system'}
+            </p>
           </div>
         </div>
       </section>
@@ -360,7 +724,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <p class="cs-lead">{copy.conclusion}</p>
         <p class="story-footnote">{copy.scope}</p>
         <div class="a-next-actions" style="margin-top:32px">
-          <button class="btn-dark" type="button" data-open-paper>{isZh ? '阅读完整论文 ↓' : 'Read the full paper ↓'}</button>
+          <button class="btn-dark" type="button" data-open-paper>
+            {isZh ? '阅读完整论文 ↓' : 'Read the full paper ↓'}
+          </button>
         </div>
       </section>
     </div>
@@ -405,15 +771,34 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         <p class="serif a-next-title">{copy.thanksTitle}</p>
       </div>
       <div class="a-next-actions">
-        <a class="btn-dark" href="mailto:xifan.zou@outlook.com">{copy.email}</a>
-        <a class="btn-glass glass pill" href={altArticlePath} target="_blank" rel="noreferrer" lang={isZh ? 'en' : 'zh-CN'}>{copy.altVersion}</a>
-        <a class="btn-glass glass pill" href={withLang(lang, '/')}>{copy.backHome}</a>
+        <a class="btn-dark" href="mailto:xifan.zou@outlook.com">
+          {copy.email}
+        </a>
+        <a
+          class="btn-glass glass pill"
+          href={altArticlePath}
+          target="_blank"
+          rel="noreferrer"
+          lang={isZh ? 'en' : 'zh-CN'}
+        >
+          {copy.altVersion}
+        </a>
+        <a class="btn-glass glass pill" href={withLang(lang, '/')}>
+          {copy.backHome}
+        </a>
       </div>
     </div>
   </section>
 
-  <dialog class="zoom" id="fig-zoom" tabindex="-1" aria-label={isZh ? '图片预览' : 'Figure preview'}>
-    <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>×</button>
+  <dialog
+    class="zoom"
+    id="fig-zoom"
+    tabindex="-1"
+    aria-label={isZh ? '图片预览' : 'Figure preview'}
+  >
+    <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>
+      ×
+    </button>
     <img alt="" />
     <p class="zoom-cap"></p>
   </dialog>
@@ -430,8 +815,7 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   const paperProse = document.querySelector<HTMLElement>('#story-paper');
   const readbar = document.querySelector<HTMLElement>('.readbar i');
   const paperLinks = [...document.querySelectorAll<HTMLAnchorElement>('.paper-toc .toc-list a')];
-  const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const openPaper = () => {
     if (!paperHead || !paperGrid) return;
@@ -459,7 +843,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   if (paperProse) {
     paperProse.querySelectorAll<HTMLDetailsElement>('details.tldr-accordion').forEach((details) => {
       details.open = true;
-      details.querySelector('summary')?.addEventListener('click', (event) => event.preventDefault());
+      details
+        .querySelector('summary')
+        ?.addEventListener('click', (event) => event.preventDefault());
     });
     paperProse.querySelectorAll('img').forEach((img) => {
       if (img.closest('.fig-zoom')) return;
@@ -539,7 +925,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   zoomDialog?.addEventListener('click', (event) => {
     if (event.target === zoomDialog) zoomDialog.close();
   });
-  zoomDialog?.querySelector<HTMLButtonElement>('.close')?.addEventListener('click', () => zoomDialog?.close());
+  zoomDialog
+    ?.querySelector<HTMLButtonElement>('.close')
+    ?.addEventListener('click', () => zoomDialog?.close());
 
   // Reading progress bar (relative to the full paper) + paper TOC scroll-spy.
   let readingFrame = 0;
@@ -561,7 +949,8 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
       }
     }
     paperLinks.forEach((link) => {
-      if (active && link.getAttribute('href') === `#${active}`) link.setAttribute('aria-current', 'true');
+      if (active && link.getAttribute('href') === `#${active}`)
+        link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
   };
@@ -590,7 +979,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   kindButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const kind = button.dataset.kindBtn || '';
-      kindButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      kindButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       setupDots.forEach((dot) => {
         dot.style.opacity = dot.dataset.kind === kind ? '1' : '0.16';
       });
@@ -614,8 +1005,12 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
     retrievalToggle.setAttribute('aria-pressed', String(retrievalOn));
     retrievalToggle.classList.toggle('on', retrievalOn);
     retrievalToggle.textContent = retrievalOn
-      ? (zh ? '检索已启用' : 'Retrieval on')
-      : (zh ? '添加检索' : 'Add retrieval');
+      ? zh
+        ? '检索已启用'
+        : 'Retrieval on'
+      : zh
+        ? '添加检索'
+        : 'Add retrieval';
     retrievalChart.querySelectorAll<HTMLElement>('[data-retrieval-row]').forEach((row) => {
       const base = Number(row.dataset[`${selectedMetric}Direct`]);
       const improved = Number(row.dataset[`${selectedMetric}Rag`]);
@@ -641,7 +1036,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   metricButtons.forEach((button) => {
     button.addEventListener('click', () => {
       selectedMetric = button.dataset.metricBtn || 'ex';
-      metricButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      metricButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       updateRetrieval();
     });
   });
@@ -665,7 +1062,10 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
         square.className = wasBroken ? (on && index >= after ? 'mended' : 'broken') : 'none';
       });
       const label = row.querySelector<HTMLElement>('.hyg-sq');
-      label?.setAttribute('aria-label', `${currentCount} ${zh ? '个格式错误输出' : 'broken outputs'}`);
+      label?.setAttribute(
+        'aria-label',
+        `${currentCount} ${zh ? '个格式错误输出' : 'broken outputs'}`
+      );
       const delta = row.querySelector<HTMLElement>('.hyg-d');
       if (delta) {
         const dEX = Number(row.dataset.dex);
@@ -679,8 +1079,12 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
     contractToggle.setAttribute('aria-pressed', String(on));
     contractToggle.classList.toggle('on', on);
     contractToggle.textContent = on
-      ? (zh ? '契约层已启用' : 'Contract layer on')
-      : (zh ? '添加输出契约' : 'Add output contract');
+      ? zh
+        ? '契约层已启用'
+        : 'Contract layer on'
+      : zh
+        ? '添加输出契约'
+        : 'Add output contract';
     renderContract(on);
   });
 
@@ -707,21 +1111,25 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
       const model = row.querySelector<HTMLElement>('.dumb-n')?.textContent || '';
       stripDots?.setAttribute(
         'aria-label',
-        `${model}: ${correct} ${zh ? '正确' : 'correct'}, ${answered - correct} ${zh ? '错误' : 'wrong'}, ${73 - answered} ${zh ? '未作答' : 'unanswered'}`,
+        `${model}: ${correct} ${zh ? '正确' : 'correct'}, ${answered - correct} ${zh ? '错误' : 'wrong'}, ${73 - answered} ${zh ? '未作答' : 'unanswered'}`
       );
     });
   };
   systemButtons.forEach((button, index) => {
     button.addEventListener('click', () => {
       selectedSystem = index;
-      systemButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      systemButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       renderFailure();
     });
   });
   renderFailure();
 
   // Behavior: scatter plot + balanced accuracy by model.
-  const behaviorButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-behavior-model-btn]')];
+  const behaviorButtons = [
+    ...document.querySelectorAll<HTMLButtonElement>('[data-behavior-model-btn]'),
+  ];
   const behaviorGroups = [...document.querySelectorAll<HTMLElement>('[data-behavior-group]')];
   const behaviorNote = document.querySelector<HTMLElement>('[data-behavior-note]');
   const baValues = [...document.querySelectorAll<HTMLElement>('[data-ba-value]')];
@@ -744,7 +1152,9 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
   behaviorButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const modelIndex = Number(button.dataset.behaviorModelBtn);
-      behaviorButtons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+      behaviorButtons.forEach((candidate) =>
+        candidate.setAttribute('aria-pressed', String(candidate === button))
+      );
       behaviorGroups.forEach((group, index) => {
         group.style.opacity = index === modelIndex ? '1' : '0.14';
       });
@@ -790,7 +1200,7 @@ const sy = (v: number) => 14 + (1 - v / 100) * 272;
           });
         }
       },
-      { rootMargin: '-20% 0px -65% 0px' },
+      { rootMargin: '-20% 0px -65% 0px' }
     );
     storySections.forEach((section) => observer.observe(section));
   }

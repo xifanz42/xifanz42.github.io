@@ -25,6 +25,7 @@ const meta = TAXONOMY_META[taxonomy];
 const sorted = [...items].sort((a, b) => b.date.getTime() - a.date.getTime());
 const altPath = withLang(altLang(lang), `/${taxonomy}/`);
 ---
+
 <SiteLayout
   title={`${term} · ${isZh ? meta.zh : meta.en}`}
   description={isZh ? `${meta.zh}「${term}」下的全部内容` : `All entries under ${meta.en}: ${term}`}

@@ -11,10 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const isZh = lang === 'zh-cn';
-const [page] = await getCollection(
-  'pages',
-  (p) => p.data.key === 'about' && p.data.lang === lang
-);
+const [page] = await getCollection('pages', (p) => p.data.key === 'about' && p.data.lang === lang);
 const altPath = withLang(altLang(lang), '/about/');
 
 // Parse the existing Markdown into sections; no new copy is introduced.
@@ -29,7 +26,9 @@ const sections = (page.body || '')
   });
 const intro = sections[0];
 const journeyHeading = isZh ? '从理解系统到构建软件' : 'A path through systems and software';
-const otherSections = sections.filter((section, index) => index !== 0 && section.title !== journeyHeading);
+const otherSections = sections.filter(
+  (section, index) => index !== 0 && section.title !== journeyHeading
+);
 const paragraphs = (content: string) =>
   content
     .split(/\n\s*\n/)
@@ -56,14 +55,18 @@ const paragraphs = (content: string) =>
       {intro && (
         <section class="glass light about-card about-statement">
           <h2 class="about-statement-title">{intro.title}</h2>
-          {paragraphs(intro.content).map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs(intro.content).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </section>
       )}
 
       {otherSections.map((section) => (
         <section class="glass light about-card about-section">
           <h2>{section.title}</h2>
-          {paragraphs(section.content).map((paragraph) => <p>{paragraph}</p>)}
+          {paragraphs(section.content).map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
         </section>
       ))}
     </div>

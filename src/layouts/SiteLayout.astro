@@ -27,12 +27,15 @@ const {
 const isZh = lang === 'zh-cn';
 const pageTitle = isHome ? `${SITE.name} · ${title}` : `${title} · ${SITE.name}`;
 const canonicalUrl = `${SITE.url}${Astro.url.pathname}`;
-const targetAlt = alternatePath ?? withLang(altLang(lang), Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
+const targetAlt =
+  alternatePath ??
+  withLang(altLang(lang), Astro.url.pathname.replace(/^\/zh-cn(?=\/|$)/, '') || '/');
 const enPath = isZh ? targetAlt : Astro.url.pathname;
 const zhPath = isZh ? Astro.url.pathname : targetAlt;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
 const isProd = import.meta.env.PROD;
 ---
+
 <!doctype html>
 <html lang={isZh ? 'zh-CN' : 'en'} data-theme="dark">
   <head>
@@ -57,7 +60,12 @@ const isProd = import.meta.env.PROD;
     <link rel="alternate" hreflang="en" href={`${SITE.url}${enPath}`} />
     <link rel="alternate" hreflang="zh-CN" href={`${SITE.url}${zhPath}`} />
     <link rel="alternate" hreflang="x-default" href={`${SITE.url}${enPath}`} />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href={isZh ? '/zh-cn/index.xml' : '/index.xml'} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} RSS`}
+      href={isZh ? '/zh-cn/index.xml' : '/index.xml'}
+    />
 
     <meta property="og:type" content={isHome ? 'website' : 'article'} />
     <meta property="og:title" content={pageTitle} />
@@ -86,47 +94,61 @@ const isProd = import.meta.env.PROD;
       </>
     )}
 
-    {isHome && (
-      <script is:inline define:vars={{ storageKey: SITE.langStorageKey, isZh, altUrl: targetAlt }}>
-        (() => {
-          try {
-            if (window.location.search.includes('noredirect')) return;
-            const stored = localStorage.getItem(storageKey);
-            if (stored === 'en' && isZh) {
+    {isHome && <script
+      is:inline
+      define:vars={{ storageKey: SITE.langStorageKey, isZh, altUrl: targetAlt }}
+    >
+      (() => {
+        try {
+          if (window.location.search.includes('noredirect')) return;
+          const stored = localStorage.getItem(storageKey);
+          if (stored === 'en' && isZh) {
+            window.location.replace(altUrl);
+            return;
+          }
+          if (stored === 'zh-cn' && !isZh) {
+            window.location.replace(altUrl);
+            return;
+          }
+          if (!stored) {
+            const langs = (navigator.languages || [navigator.language || '']).map((l) =>
+              String(l).toLowerCase()
+            );
+            const prefersZh = langs.some((l) => l.startsWith('zh'));
+            if (prefersZh && !isZh) {
               window.location.replace(altUrl);
-              return;
             }
-            if (stored === 'zh-cn' && !isZh) {
-              window.location.replace(altUrl);
-              return;
-            }
-            if (!stored) {
-              const langs = (navigator.languages || [navigator.language || '']).map((l) => String(l).toLowerCase());
-              const prefersZh = langs.some((l) => l.startsWith('zh'));
-              if (prefersZh && !isZh) {
-                window.location.replace(altUrl);
-              }
-            }
-          } catch (_) {}
-        })();
-      </script>
-    )}
+          }
+        } catch (_) {}
+      })();
+    </script>}
 
     {isProd && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
         <script is:inline define:vars={{ ga4Id: SITE.ga4Id }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          function gtag() {
+            // eslint-disable-next-line prefer-rest-params
+            dataLayer.push(arguments);
+          }
           gtag('js', new Date());
           gtag('config', ga4Id);
         </script>
         <script is:inline define:vars={{ clarityId: SITE.clarityId }}>
-          (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", clarityId);
+          (function (c, l, a, r, i, t, y) {
+            c[a] =
+              c[a] ||
+              function () {
+                // eslint-disable-next-line prefer-rest-params
+                (c[a].q = c[a].q || []).push(arguments);
+              };
+            t = l.createElement(r);
+            t.async = 1;
+            t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0];
+            y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', clarityId);
         </script>
       </>
     )}
@@ -135,7 +157,10 @@ const isProd = import.meta.env.PROD;
     <div class:list={['bgs', bgScene === 'about-dark' && 'dark-bg']} aria-hidden="true">
       <div class={`bg-layer bg-hero${bgScene === 'hero' ? ' is-active' : ''}`} data-bg="hero"></div>
       <div class={`bg-layer bg-work${bgScene === 'work' ? ' is-active' : ''}`} data-bg="work"></div>
-      <div class={`bg-layer bg-about${bgScene === 'about' || bgScene === 'about-dark' ? ' is-active' : ''}`} data-bg="about"></div>
+      <div
+        class={`bg-layer bg-about${bgScene === 'about' || bgScene === 'about-dark' ? ' is-active' : ''}`}
+        data-bg="about"
+      ></div>
     </div>
 
     <slot />
@@ -147,17 +172,36 @@ const isProd = import.meta.env.PROD;
       aria-label={isZh ? '回到顶部' : 'Back to top'}
       title={isZh ? '回到顶部' : 'Back to top'}
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="M12 19V5" />
         <path d="m5 12 7-7 7 7" />
       </svg>
     </button>
 
-    <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div
+      class="lightbox"
+      id="img-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
       <img alt="" />
     </div>
 
-    <script is:inline define:vars={{ storageKey: SITE.langStorageKey, themeKey: SITE.themeStorageKey, isHome }}>
+    <script
+      is:inline
+      define:vars={{ storageKey: SITE.langStorageKey, themeKey: SITE.themeStorageKey, isHome }}
+    >
       // Back to top button: shows only once the user reaches the page bottom.
       const backToTop = document.querySelector('[data-back-to-top]');
       if (backToTop) {
@@ -212,12 +256,16 @@ const isProd = import.meta.env.PROD;
           topbar.classList.toggle('away', y > lastY && y > 240);
           lastY = y;
         };
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateTopbar);
-          }
-        }, { passive: true });
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateTopbar);
+            }
+          },
+          { passive: true }
+        );
         topbar.addEventListener('focusin', () => topbar.classList.remove('away'));
       }
 
@@ -263,29 +311,27 @@ const isProd = import.meta.env.PROD;
       });
     </script>
 
-    {hasMath && (
-      <script is:inline>
-        (() => {
-          const renderAllMath = () => {
-            if (typeof window.katex?.render !== 'function') return false;
-            document.querySelectorAll('[data-math]').forEach((el) => {
-              const expr = el.getAttribute('data-math') || '';
-              if (!expr || el.dataset.mathRendered === '1') return;
-              window.katex.render(expr, el, {
-                displayMode: el.classList.contains('math-display'),
-                throwOnError: false,
-                strict: false,
-              });
-              el.dataset.mathRendered = '1';
+    {hasMath && <script is:inline>
+      (() => {
+        const renderAllMath = () => {
+          if (typeof window.katex?.render !== 'function') return false;
+          document.querySelectorAll('[data-math]').forEach((el) => {
+            const expr = el.getAttribute('data-math') || '';
+            if (!expr || el.dataset.mathRendered === '1') return;
+            window.katex.render(expr, el, {
+              displayMode: el.classList.contains('math-display'),
+              throwOnError: false,
+              strict: false,
             });
-            return true;
-          };
-          if (!renderAllMath()) {
-            window.addEventListener('load', renderAllMath, { once: true });
-            document.addEventListener('DOMContentLoaded', renderAllMath, { once: true });
-          }
-        })();
-      </script>
-    )}
+            el.dataset.mathRendered = '1';
+          });
+          return true;
+        };
+        if (!renderAllMath()) {
+          window.addEventListener('load', renderAllMath, { once: true });
+          document.addEventListener('DOMContentLoaded', renderAllMath, { once: true });
+        }
+      })();
+    </script>}
   </body>
 </html>

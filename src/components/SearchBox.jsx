@@ -87,7 +87,9 @@ export default function SearchBox({ lang = 'en', indexUrl = '/index.json' }) {
         ))}
         {status === 'ready' && filtered.length === 0 && (
           <p className="search-meta">
-            {isZh ? '没有找到匹配的内容，试试其他关键词。' : 'No matches found. Try another keyword.'}
+            {isZh
+              ? '没有找到匹配的内容，试试其他关键词。'
+              : 'No matches found. Try another keyword.'}
           </p>
         )}
       </div>

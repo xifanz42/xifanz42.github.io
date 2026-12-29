@@ -2,9 +2,15 @@
 import { getCollection, render } from 'astro:content';
 import Nl2SqlCaseStudy from '../../components/Nl2SqlCaseStudy.astro';
 
-const entry = (await getCollection('portfolio', (e) => e.data.lang === 'en' && e.data.urlSlug === 'nl2sql-dify-case-study'))[0];
+const entry = (
+  await getCollection(
+    'portfolio',
+    (e) => e.data.lang === 'en' && e.data.urlSlug === 'nl2sql-dify-case-study'
+  )
+)[0];
 const { Content, headings } = await render(entry);
 ---
+
 <Nl2SqlCaseStudy lang="en" headings={headings}>
   <Content slot="paper" />
 </Nl2SqlCaseStudy>

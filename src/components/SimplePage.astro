@@ -12,13 +12,11 @@ interface Props {
 
 const { pageKey, lang } = Astro.props;
 const isZh = lang === 'zh-cn';
-const [page] = await getCollection(
-  'pages',
-  (p) => p.data.key === pageKey && p.data.lang === lang
-);
+const [page] = await getCollection('pages', (p) => p.data.key === pageKey && p.data.lang === lang);
 const { Content } = await render(page);
 const altPath = withLang(altLang(lang), `/${pageKey}/`);
 ---
+
 <SiteLayout
   title={page.data.title}
   description={page.data.description}
@@ -46,7 +44,9 @@ const altPath = withLang(altLang(lang), `/${pageKey}/`);
         </span>
         <h1 style="color: var(--ink-d);">{page.data.title}</h1>
         {page.data.description && (
-          <p class="lead" style="color: var(--ink-d2);">{page.data.description}</p>
+          <p class="lead" style="color: var(--ink-d2);">
+            {page.data.description}
+          </p>
         )}
       </header>
 
