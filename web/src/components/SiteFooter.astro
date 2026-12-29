@@ -10,17 +10,13 @@ const isZh = lang === 'zh-cn';
 const altHref = isZh ? '/' : '/zh-cn/';
 const altCode = isZh ? 'en' : 'zh-cn';
 ---
-<footer class="wrap inner-footer glass">
-  <div class="inner-footer-links">
-    <a href={withLang(lang, '/portfolio/')}>{isZh ? '项目' : 'Projects'}</a>
+<footer class="site-footer">
+  <span class="footer-spacer" aria-hidden="true"></span>
+  <nav class="nav-pill footer-pill" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
+    <a href={withLang(lang, '/')}>{isZh ? '首页' : 'Home'}</a>
+    <a href={withLang(lang, '/about/')}>{isZh ? '关于' : 'About'}</a>
     <a href={withLang(lang, '/journey/')}>{isZh ? '旅程' : 'Journey'}</a>
-    <a href={withLang(lang, '/articles/')}>{isZh ? '文章' : 'Articles'}</a>
-    <a href={withLang(lang, '/tags/')}>{isZh ? '标签' : 'Tags'}</a>
-    <a href={withLang(lang, '/others/')}>{isZh ? '终端之外' : 'Outside the terminal'}</a>
-    <a href={withLang(lang, '/search/')}>{isZh ? '搜索' : 'Search'}</a>
-    <a href={isZh ? '/zh-cn/index.xml' : '/index.xml'}>RSS</a>
-    <a href={altHref} data-set-lang={altCode}>{isZh ? 'English' : '简体中文'}</a>
     <a href={SITE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-  </div>
-  <span>© 2026 {SITE.name}</span>
+  </nav>
+  <span class="footer-copy">© 2026 {SITE.name}</span>
 </footer>

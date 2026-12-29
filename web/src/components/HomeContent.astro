@@ -170,13 +170,14 @@ const altCode = isZh ? 'en' : 'zh-cn';
             </a>
           </div>
           <footer class="foot">
-            <span>© 2026 {SITE.name}</span>
-            <div class="foot-links">
-              <a href={withLang(lang, '/tags/')}>{isZh ? '标签' : 'Tags'}</a>
-              <a href={withLang(lang, '/search/')}>{isZh ? '搜索' : 'Search'}</a>
-              <a href={isZh ? '/zh-cn/index.xml' : '/index.xml'}>RSS</a>
-              <a href="#top">{isZh ? '回到顶部 ↑' : 'Back to top ↑'}</a>
-            </div>
+            <span class="footer-spacer" aria-hidden="true"></span>
+            <nav class="nav-pill footer-pill" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
+              <a href={withLang(lang, '/')}>{isZh ? '首页' : 'Home'}</a>
+              <a href={withLang(lang, '/about/')}>{isZh ? '关于' : 'About'}</a>
+              <a href={withLang(lang, '/journey/')}>{isZh ? '旅程' : 'Journey'}</a>
+              <a href={SITE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            </nav>
+            <span class="footer-copy">© 2026 {SITE.name}</span>
           </footer>
         </div>
       </div>
