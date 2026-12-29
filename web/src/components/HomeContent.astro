@@ -173,9 +173,8 @@ const altCode = isZh ? 'en' : 'zh-cn';
             <span class="footer-spacer" aria-hidden="true"></span>
             <nav class="nav-pill footer-pill" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
               <a href={withLang(lang, '/')}>{isZh ? '首页' : 'Home'}</a>
-              <a href={withLang(lang, '/about/')}>{isZh ? '关于' : 'About'}</a>
-              <a href={withLang(lang, '/journey/')}>{isZh ? '旅程' : 'Journey'}</a>
               <a href={SITE.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href={`mailto:${SITE.email}`}>{isZh ? '联系' : 'Contact'}</a>
             </nav>
             <span class="footer-copy">© 2026 {SITE.name}</span>
           </footer>
