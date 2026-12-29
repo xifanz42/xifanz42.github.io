@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import { altLang, formatDateShort, portfolioHref, slugifyTerm, withLang, type Lang } from '../lib/site';
+
+interface Props {
+  section: 'articles' | 'portfolio';
+  lang: Lang;
+}
+
+const { section, lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const indexKey = section === 'portfolio' ? 'portfolio-index' : 'articles-index';
+const indexPages = await getCollection(
+  'pages',
+  (p) => p.data.key === indexKey && p.data.lang === lang
+);
+const indexPage = indexPages[0];
+const rendered = indexPage ? await render(indexPage) : null;
+
+const entries = (
+  await getCollection(section, (e) => e.data.lang === lang && !e.data.draft)
+).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const altPath = withLang(altLang(lang), `/${section}/`);
+---
+<SiteLayout
+  title={indexPage?.data.title ?? (section === 'portfolio' ? 'Portfolio' : 'Articles')}
+  description={indexPage?.data.description ?? ''}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="work"
+>
+  <SiteHeader
+    lang={lang}
+    active={section === 'portfolio' ? 'work' : 'writing'}
+    alternatePath={altPath}
+  />
+
+  <main class="wrap page-main">
+    <section class="page-hero glass">
+      <span class="chip">
+        {section === 'portfolio'
+          ? isZh
+            ? '项目 / SELECTED PROJECTS'
+            : 'PROJECTS / SELECTED PROJECTS'
+          : isZh
+            ? '写作 / WRITING & IDEAS'
+            : 'WRITING / ESSAYS & NOTES'}
+      </span>
+      <h1>{indexPage?.data.title}</h1>
+      {rendered && (
+        <div class="prose" style="margin-top: 12px; font-size: 16px;">
+          <rendered.Content />
+        </div>
+      )}
+      <div class="tax-pills" style="margin-top: 20px;">
+        <a class="tax-pill" href={withLang(lang, '/tags/')}>
+          {isZh ? '标签' : 'Tags'}
+        </a>
+        <a class="tax-pill" href={withLang(lang, '/categories/')}>
+          {isZh ? '分类' : 'Categories'}
+        </a>
+        <a class="tax-pill" href={withLang(lang, '/authorship/')}>
+          {isZh ? '创作方式' : 'Authorship'}
+        </a>
+        <a class="tax-pill" href={withLang(lang, '/topic/')}>
+          {isZh ? '主题' : 'Topics'}
+        </a>
+        <a class="tax-pill" href={withLang(lang, `/${section}/index.xml`)}>
+          RSS ↗
+        </a>
+      </div>
+    </section>
+
+    <div class={`card-grid${section === 'articles' ? ' single' : ''}`}>
+      {entries.map((entry) => {
+        const href =
+          section === 'portfolio'
+            ? portfolioHref(lang, entry.data.urlSlug)
+            : withLang(lang, `/${section}/${entry.data.urlSlug}/`);
+        return (
+        <a
+          class="inner-card glass"
+          href={href}
+        >
+          {entry.data.featuredImage && section === 'portfolio' && (
+            <img
+              class="inner-card-cover"
+              src={entry.data.featuredImage}
+              alt={entry.data.title}
+              loading="lazy"
+            />
+          )}
+          <div class="inner-card-meta">
+            <span>{formatDateShort(entry.data.date)}</span>
+            {entry.data.authorship && <span>{entry.data.authorship}</span>}
+            {entry.data.topic && <span>{entry.data.topic}</span>}
+          </div>
+          <h2>{entry.data.title}</h2>
+          {entry.data.summary && <p>{entry.data.summary}</p>}
+          {entry.data.tags.length > 0 && (
+            <div class="tax-pills" style="margin-top: auto;">
+              {entry.data.tags.map((tag) => (
+                <span class="tax-pill" data-tag={slugifyTerm(tag)}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </a>
+        );
+      })}
+    </div>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>

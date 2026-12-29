@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+import {
+  TAXONOMY_META,
+  altLang,
+  buildTaxonomyMap,
+  portfolioHref,
+  withLang,
+  type IndexableEntry,
+  type Lang,
+  type TaxonomyKey,
+} from '../lib/site';
+
+interface Props {
+  taxonomy: TaxonomyKey;
+  lang: Lang;
+}
+
+const { taxonomy, lang } = Astro.props;
+const isZh = lang === 'zh-cn';
+const meta = TAXONOMY_META[taxonomy];
+
+const portfolio = await getCollection('portfolio', (e) => e.data.lang === lang && !e.data.draft);
+const articles = await getCollection('articles', (e) => e.data.lang === lang && !e.data.draft);
+
+const all: IndexableEntry[] = [
+  ...portfolio.map((e) => ({
+    section: 'portfolio' as const,
+    slug: e.data.urlSlug,
+    lang: e.data.lang,
+    title: e.data.title,
+    date: e.data.date,
+    summary: e.data.summary,
+    url: portfolioHref(lang, e.data.urlSlug),
+    featuredImage: e.data.featuredImage,
+    tags: e.data.tags,
+    categories: e.data.categories,
+    authorship: e.data.authorship,
+    topic: e.data.topic,
+    series: e.data.series,
+    authors: e.data.authors,
+  })),
+  ...articles.map((e) => ({
+    section: 'articles' as const,
+    slug: e.data.urlSlug,
+    lang: e.data.lang,
+    title: e.data.title,
+    date: e.data.date,
+    summary: e.data.summary,
+    url: withLang(lang, `/articles/${e.data.urlSlug}/`),
+    featuredImage: e.data.featuredImage,
+    tags: e.data.tags,
+    categories: e.data.categories,
+    authorship: e.data.authorship,
+    topic: e.data.topic,
+    series: e.data.series,
+    authors: e.data.authors,
+  })),
+];
+
+const terms = buildTaxonomyMap(all, taxonomy);
+const allTaxKeys = Object.keys(TAXONOMY_META) as TaxonomyKey[];
+const altPath = withLang(altLang(lang), `/${taxonomy}/`);
+---
+<SiteLayout
+  title={isZh ? meta.zh : meta.en}
+  description={isZh ? meta.descZh : meta.descEn}
+  lang={lang}
+  alternatePath={altPath}
+  bgScene="work"
+>
+  <SiteHeader lang={lang} alternatePath={altPath} />
+
+  <main class="wrap page-main">
+    <section class="page-hero glass">
+      <span class="chip">{isZh ? `归档 / ${meta.zh}` : `ARCHIVE / ${meta.en.toUpperCase()}`}</span>
+      <h1>{isZh ? meta.zh : meta.en}</h1>
+      <p class="lead">{isZh ? meta.descZh : meta.descEn}</p>
+      <div class="tax-pills">
+        {allTaxKeys.map((k) => (
+          <a
+            class="tax-pill"
+            href={withLang(lang, `/${k}/`)}
+            style={k === taxonomy ? 'background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.6);' : undefined}
+          >
+            {isZh ? TAXONOMY_META[k].zh : TAXONOMY_META[k].en}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="glass" style="padding: 28px;">
+      {terms.length === 0 ? (
+        <p style="margin:0; color: var(--ink-3);">
+          {isZh ? '该维度下暂时没有已发布条目。' : 'No published items in this taxonomy yet.'}
+        </p>
+      ) : (
+        <div class="tax-pills" style="margin-top:0; gap: 12px;">
+          {terms.map((item) => (
+            <a
+              class="tax-pill"
+              style="padding: 10px 18px; font-size: 13.5px;"
+              href={withLang(lang, `/${taxonomy}/${item.slug}/`)}
+            >
+              {item.term}
+              <span>({item.items.length})</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <SiteFooter lang={lang} />
+  </main>
+</SiteLayout>
