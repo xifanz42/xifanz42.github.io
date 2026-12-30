@@ -49,6 +49,9 @@ jobs:
       - name: Format check
         run: npm run format:check
 
+      - name: Unit tests
+        run: npm run test:unit
+
       - name: Build and run Playwright smoke tests
         run: npm run test:e2e
         env:

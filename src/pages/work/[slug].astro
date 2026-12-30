@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import LeadxCaseStudy from '../../components/LeadxCaseStudy.astro';
+import Nl2SqlCaseStudy from '../../components/Nl2SqlCaseStudy.astro';
+import { WORK_ENTRIES } from '../../data/work';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('portfolio', (e) => e.data.lang === 'en' && !e.data.draft);
+  return WORK_ENTRIES.flatMap((work) => {
+    const entry = entries.find((e) => e.data.urlSlug === work.contentSlug);
+    if (!entry) return [];
+    return [{ params: { slug: work.route }, props: { entry, kind: work.kind } }];
+  });
+}
+
+const { entry, kind } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+{kind === 'leadx' ? (
+  <LeadxCaseStudy lang="en" headings={headings}>
+    <Content slot="paper" />
+  </LeadxCaseStudy>
+) : (
+  <Nl2SqlCaseStudy lang="en" headings={headings}>
+    <Content slot="paper" />
+  </Nl2SqlCaseStudy>
+)}

@@ -7,12 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/validate-content.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/check-dist.mjs",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "node scripts/validate-content.mjs && astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run tests/unit",
     "test:e2e": "playwright test",
     "astro": "astro"
   },
@@ -33,6 +37,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.79.0"
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
   }
 }

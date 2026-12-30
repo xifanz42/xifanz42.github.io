@@ -1,3 +1,5 @@
+import { WORK_ENTRIES } from '../data/work';
+
 export type Lang = 'en' | 'zh-cn';
 
 export const SITE = {
@@ -30,10 +32,9 @@ export function altLang(lang: Lang): Lang {
 }
 
 /** Canonical case-study routes keyed by portfolio content urlSlug. */
-export const WORK_ROUTES: Record<string, string> = {
-  'leadx-case-study': '/work/leadx/',
-  'nl2sql-dify-case-study': '/work/nl2sql/',
-};
+export const WORK_ROUTES: Record<string, string> = Object.fromEntries(
+  WORK_ENTRIES.map((entry) => [entry.contentSlug, `/work/${entry.route}/`])
+);
 
 /** Canonical URL for a portfolio entry: custom work route when it exists, else detail page. */
 export function portfolioHref(lang: Lang, slug: string): string {
