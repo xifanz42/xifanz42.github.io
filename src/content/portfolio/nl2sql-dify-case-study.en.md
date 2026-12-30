@@ -11,7 +11,7 @@ tags: ["Indie Dev", "showcase"]
 categories: ["Project"]
 series: []
 authors: ["Xifan"]
-featuredImage: "/media/portfolio/nl2sql-dify-case-study/featured.png"
+featuredImage: "/img/nl2sql/cover.jpg"
 hasMath: false
 showToc: true
 ---
@@ -27,8 +27,8 @@ A self-built agent that pauses to ask clarifying questions before generating SQL
 
 <div class="gallery-carousel" data-carousel data-interval="4000">
   <div class="carousel-track">
-    <figure class="carousel-slide is-active"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-1.png" alt="nl2sql-dify-case-study screenshot 1" loading="lazy" /></figure>
-    <figure class="carousel-slide"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-2.png" alt="nl2sql-dify-case-study screenshot 2" loading="lazy" /></figure>
+    <figure class="carousel-slide is-active"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-1.webp" alt="nl2sql-dify-case-study screenshot 1" loading="lazy" /></figure>
+    <figure class="carousel-slide"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-2.webp" alt="nl2sql-dify-case-study screenshot 2" loading="lazy" /></figure>
   </div>
   <div class="carousel-controls">
     <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous slide">←</button>
@@ -130,7 +130,7 @@ By design, the agent now has a better ability to ask follow-up questions for que
 
 Here's a more detailed system architecture:
 
-<figure class="prose-figure"><img src="/img/nl2sql/system_arch_en.png" alt="" loading="lazy" /></figure>
+<figure class="prose-figure"><img src="/img/nl2sql/system_arch_en.webp" alt="" loading="lazy" /></figure>
 
 The agent supports both a web interface and a CLI. Beyond its core workflow, it also supports general exploratory interaction.
 
@@ -140,7 +140,7 @@ Finally, here's a demo walkthrough.
 
 In this video, I deliberately asked a vague question about `error logs` at first. Instead of calling the coder to generate SQL and query the database, the agent asked a follow-up: `whether I was looking for general error logs or logs for a specific vehicle`. I replied that I was looking for a specific vehicle. The agent then asked further questions to narrow down the scope.
 
-<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/nl2sql/cover.png">
+<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/nl2sql/cover.jpg">
   <source src="/video/nl2sql-demo.mp4" type="video/mp4">
   你的浏览器不支持 video 标签。
 </video>

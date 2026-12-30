@@ -1,0 +1,225 @@
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .story-columns {
+    grid-template-columns: 1fr;
+  }
+  .story-columns .story-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .story-columns {
+    gap: 18px;
+  }
+  .story-panel {
+    padding: 28px;
+  }
+  .setup-visual {
+    grid-template-columns: 1fr;
+  }
+  .failure-grid > div {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .failure-grid span,
+  .failure-grid .failure-bar {
+    grid-column: 1 / -1;
+  }
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+  .toc-shell {
+    position: static;
+    max-height: none;
+    order: -1;
+  }
+  .chart-card {
+    grid-template-columns: 1fr;
+  }
+  .article-feature {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .article-arrow {
+    display: none;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .story-columns {
+    grid-template-columns: 1fr;
+  }
+  .story-nav {
+    position: static;
+    max-height: none;
+  }
+  .story-nav nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story-nav .story-nav-paper {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 9px;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .sheet-grid {
+    grid-template-columns: 1fr;
+  }
+  .sheet-next {
+    margin-left: 0;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .story-hero {
+    padding-top: 104px;
+  }
+  .story-tags .tags,
+  .story-tags span:not(.story-author) {
+    margin-left: 0;
+  }
+  .story-columns {
+    gap: 14px;
+  }
+  .story-nav {
+    padding: 14px;
+  }
+  .story-nav nav {
+    grid-template-columns: 1fr 1fr;
+  }
+  .story-nav a {
+    font-size: 12px;
+  }
+  .story-panel {
+    padding: 24px 20px;
+  }
+  .case-map {
+    gap: 5px;
+    padding: 16px;
+  }
+  .retrieval-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .retrieval-track { grid-column: 1 / -1; grid-row: 2; }
+  .chart-scale { margin: 8px 0 0; }
+  .retrieval-control-row { align-items: stretch; flex-direction: column; }
+  .metric-switch button { flex: 1; }
+  .contract-grid > div {
+    grid-template-columns: 1fr auto;
+  }
+  .contract-grid .contract-head {
+    display: none;
+  }
+  .failure-grid > div {
+    grid-template-columns: 1fr;
+  }
+  .failure-grid span,
+  .failure-grid .failure-bar,
+  .failure-grid small {
+    grid-column: 1;
+  }
+  .behavior-grid,
+  .cost-grid {
+    grid-template-columns: 1fr;
+  }
+  .cost-matrix { min-width: 470px; }
+  .full-paper > summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .wrap {
+    width: calc(100% - 28px);
+  }
+  .topbar {
+    top: 12px;
+    padding: 0 12px;
+    grid-template-columns: 1fr auto;
+  }
+  .wordmark {
+    display: none;
+  }
+  .nav-pill {
+    justify-self: start;
+    padding: 4px;
+  }
+  .nav-pill a {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .topbar-actions .hide-mobile {
+    display: none;
+  }
+  .pill-btn {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .pill-btn.icon-only {
+    width: 40px;
+  }
+  .hero {
+    padding: 98px 0 44px;
+    gap: 18px;
+  }
+  .hero-name {
+    font-size: clamp(54px, 16vw, 88px);
+  }
+  .chip {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+  .kicker {
+    font-size: 11.5px;
+  }
+  .band {
+    padding: 72px 0 12px;
+  }
+  .stage {
+    min-height: 350px;
+    padding: 14px 14px 18px;
+  }
+  .article-feature {
+    padding: 20px;
+  }
+  .chart-card {
+    padding: 20px;
+  }
+  .prose-shell {
+    padding: 20px 18px;
+  }
+  .page-main {
+    padding: 94px 0 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .bubble,
+  .sql-box {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .haze-canvas {
+    display: none;
+  }
+}
+

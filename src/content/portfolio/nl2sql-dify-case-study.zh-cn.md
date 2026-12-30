@@ -11,7 +11,7 @@ tags: ["项目复盘", "独立开发"]
 categories: ["项目案例"]
 series: []
 authors: ["Xifan"]
-featuredImage: "/media/portfolio/nl2sql-dify-case-study/featured.png"
+featuredImage: "/img/nl2sql/cover.jpg"
 hasMath: false
 showToc: true
 ---
@@ -26,8 +26,8 @@ showToc: true
 
 <div class="gallery-carousel" data-carousel data-interval="4000">
   <div class="carousel-track">
-    <figure class="carousel-slide is-active"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-1.png" alt="nl2sql-dify-case-study screenshot 1" loading="lazy" /></figure>
-    <figure class="carousel-slide"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-2.png" alt="nl2sql-dify-case-study screenshot 2" loading="lazy" /></figure>
+    <figure class="carousel-slide is-active"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-1.webp" alt="nl2sql-dify-case-study screenshot 1" loading="lazy" /></figure>
+    <figure class="carousel-slide"><img src="/media/portfolio/nl2sql-dify-case-study/gallery/demo-2.webp" alt="nl2sql-dify-case-study screenshot 2" loading="lazy" /></figure>
   </div>
   <div class="carousel-controls">
     <button type="button" class="carousel-btn" data-carousel-prev aria-label="上一张">←</button>
@@ -130,8 +130,8 @@ Chatflow 可以让你设计出很丰富的节点和分支序列，但这条序�
 
 更详细的系统架构如下：
 
-<!-- [改动 2026-09-11] 中文版换用中文架构图 system_arch_zh-cn.png（英文版对应 system_arch_en.png） -->
-<figure class="prose-figure"><img src="/img/nl2sql/system_arch_zh-cn.png" alt="" loading="lazy" /></figure>
+<!-- [改动 2026-09-11] 中文版换用中文架构图 system_arch_zh-cn.webp（英文版对应 system_arch_en.webp） -->
+<figure class="prose-figure"><img src="/img/nl2sql/system_arch_zh-cn.webp" alt="" loading="lazy" /></figure>
 
 这个 agent 同时支持 Web 界面和 CLI。除了核心工作流之外，它也支持一般的探索式交互。
 
@@ -141,7 +141,7 @@ Chatflow 可以让你设计出很丰富的节点和分支序列，但这条序�
 
 在这段视频里，我故意先问了一个关于 `error logs` 的模糊问题。agent 并没有直接调用 coder 去生成 SQL 并查询数据库，而是先反问了一句：`你找的是通用的错误日志，还是某台特定车辆的日志`。我回答说要找特定车辆的。随后 agent 继续追问，把范围一步步收窄。
 
-<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/nl2sql/cover.png">
+<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/nl2sql/cover.jpg">
   <source src="/video/nl2sql-demo.mp4" type="video/mp4">
   你的浏览器不支持 video 标签。
 </video>

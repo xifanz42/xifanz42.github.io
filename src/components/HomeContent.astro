@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import FogCanvas from '../components/FogCanvas.jsx';
+import FogCanvas from './FogCanvas.astro';
 import ProjectShowcase from '../components/ProjectShowcase.jsx';
-import EvaluationChart from '../components/EvaluationChart.jsx';
+import EvaluationChart from './EvaluationChart.astro';
 import { SITE, formatDateShort, withLang, type Lang } from '../lib/site';
 
 interface Props {
@@ -33,7 +33,7 @@ const altCode = isZh ? 'en' : 'zh-cn';
   isHome={true}
   bgScene="hero"
 >
-  <FogCanvas client:load />
+  <FogCanvas />
   <SiteHeader lang={lang} isHome={true} active="none" alternatePath={altHome} />
 
   <main id="top">
@@ -137,7 +137,7 @@ const altCode = isZh ? 'en' : 'zh-cn';
         </a>
       )}
 
-      <EvaluationChart client:load lang={lang} />
+      <EvaluationChart lang={lang} />
     </section>
 
     <section

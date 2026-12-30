@@ -11,7 +11,7 @@ tags: ["project retrospective", "backend", "b2b-saas", "indie development"]
 categories: ["Project Case Studies"]
 series: []
 authors: ["Xifan"]
-featuredImage: "/media/portfolio/leadx-case-study/featured.png"
+featuredImage: "/img/leadx/demo-cover.jpg"
 hasMath: false
 showToc: true
 ---
@@ -31,16 +31,16 @@ showToc: true
 
 > All data shown has been anonymized.
 
-<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/leadx/demo-cover.png">
+<video class="prose-video" controls muted playsinline preload="metadata" poster="/img/leadx/demo-cover.jpg">
   <source src="/video/leadx-demo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
 <div class="gallery-carousel" data-carousel data-interval="4000">
   <div class="carousel-track">
-    <figure class="carousel-slide is-active"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-1.png" alt="leadx-case-study screenshot 1" loading="lazy" /></figure>
-    <figure class="carousel-slide"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-2.png" alt="leadx-case-study screenshot 2" loading="lazy" /></figure>
-    <figure class="carousel-slide"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-3.png" alt="leadx-case-study screenshot 3" loading="lazy" /></figure>
+    <figure class="carousel-slide is-active"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-1.webp" alt="leadx-case-study screenshot 1" loading="lazy" /></figure>
+    <figure class="carousel-slide"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-2.webp" alt="leadx-case-study screenshot 2" loading="lazy" /></figure>
+    <figure class="carousel-slide"><img src="/media/portfolio/leadx-case-study/gallery/leadx-demo-shoot-3.webp" alt="leadx-case-study screenshot 3" loading="lazy" /></figure>
   </div>
   <div class="carousel-controls">
     <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous slide">←</button>
@@ -92,7 +92,7 @@ Their daily work is not simply about *finding companies*. It is about determinin
 
 ### 4. System Architecture
 
-<figure class="prose-figure"><img src="/img/leadx/system-arch.png" alt="" loading="lazy" /></figure>
+<figure class="prose-figure"><img src="/img/leadx/system-arch.webp" alt="" loading="lazy" /></figure>
 
 ### 5. Results
 

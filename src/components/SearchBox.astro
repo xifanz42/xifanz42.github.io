@@ -1,0 +1,162 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang?: Lang;
+  indexUrl?: string;
+}
+
+const { lang = 'en', indexUrl = '/index.json' } = Astro.props;
+const isZh = lang === 'zh-cn';
+---
+
+<div
+  class="search-panel glass"
+  data-search-box
+  data-index-url={indexUrl}
+  data-lang={lang}
+  data-placeholder={
+    isZh ? '搜索文章、项目、标签或关键词...' : 'Search articles, projects, tags, or keywords...'
+  }
+  data-label={isZh ? '站内搜索' : 'Search site'}
+  data-loading={isZh ? '正在加载索引...' : 'Loading search index...'}
+  data-error={isZh ? '索引加载失败。' : 'Failed to load search index.'}
+  data-empty={
+    isZh ? '没有找到匹配的内容，试试其他关键词。' : 'No matches found. Try another keyword.'
+  }
+>
+  <div class="search-input-wrap">
+    <input
+      type="search"
+      class="search-input"
+      placeholder={
+        isZh ? '搜索文章、项目、标签或关键词...' : 'Search articles, projects, tags, or keywords...'
+      }
+      aria-label={isZh ? '站内搜索' : 'Search site'}
+      autofocus
+    />
+  </div>
+  <p class="search-meta" data-search-meta>
+    {isZh ? '正在加载索引...' : 'Loading search index...'}
+  </p>
+  <div class="search-results" data-search-results></div>
+</div>
+
+<script>
+  interface SearchRecord {
+    title?: string;
+    section?: string;
+    date?: string;
+    permalink?: string;
+    summary?: string;
+    tags?: string[];
+    categories?: string[];
+    content?: string;
+  }
+
+  const isZh = document.documentElement.lang.toLowerCase().startsWith('zh');
+
+  document.querySelectorAll<HTMLElement>('[data-search-box]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('.search-input');
+    const meta = root.querySelector<HTMLElement>('[data-search-meta]');
+    const results = root.querySelector<HTMLElement>('[data-search-results]');
+    if (!input || !meta || !results) return;
+
+    const indexUrl = root.dataset.indexUrl || '/index.json';
+    const labels = {
+      loading: root.dataset.loading || 'Loading search index...',
+      error: root.dataset.error || 'Failed to load search index.',
+      empty: root.dataset.empty || 'No matches found. Try another keyword.',
+      zh: root.dataset.lang === 'zh-cn' || isZh,
+    };
+
+    let items: SearchRecord[] = [];
+    let status: 'loading' | 'ready' | 'error' = 'loading';
+    let query = '';
+
+    const renderResults = () => {
+      if (status === 'loading') {
+        meta.textContent = labels.loading;
+        results.replaceChildren();
+        return;
+      }
+      if (status === 'error') {
+        meta.textContent = labels.error;
+        results.replaceChildren();
+        return;
+      }
+
+      const q = query.trim().toLowerCase();
+      const terms = q.split(/\s+/).filter(Boolean);
+      const filtered = !terms.length
+        ? items
+        : items.filter((item) => {
+            const hay = [
+              item.title,
+              item.summary,
+              item.section,
+              ...(item.tags || []),
+              ...(item.categories || []),
+              item.content || '',
+            ]
+              .join(' ')
+              .toLowerCase();
+            return terms.every((term) => hay.includes(term));
+          });
+
+      meta.textContent = labels.zh
+        ? `找到 ${filtered.length} 条结果（共 ${items.length} 条）`
+        : `${filtered.length} result${filtered.length === 1 ? '' : 's'} of ${items.length}`;
+
+      const fragment = document.createDocumentFragment();
+      for (const item of filtered) {
+        const link = document.createElement('a');
+        link.className = 'search-result';
+        link.href = item.permalink || '/';
+
+        const kicker = document.createElement('span');
+        kicker.className = 'kicker';
+        kicker.textContent = `${item.section || ''}${item.date ? ` · ${item.date}` : ''}`;
+        link.append(kicker);
+
+        const title = document.createElement('h3');
+        title.textContent = item.title || '';
+        link.append(title);
+
+        if (item.summary) {
+          const summary = document.createElement('p');
+          summary.textContent = item.summary;
+          link.append(summary);
+        }
+        fragment.append(link);
+      }
+
+      if (!filtered.length) {
+        const empty = document.createElement('p');
+        empty.className = 'search-meta';
+        empty.textContent = labels.empty;
+        fragment.append(empty);
+      }
+      results.replaceChildren(fragment);
+    };
+
+    input.addEventListener('input', () => {
+      query = input.value;
+      renderResults();
+    });
+
+    fetch(indexUrl)
+      .then((response) => response.json())
+      .then((data) => {
+        items = Array.isArray(data) ? data : [];
+        status = 'ready';
+        renderResults();
+      })
+      .catch(() => {
+        status = 'error';
+        renderResults();
+      });
+
+    renderResults();
+  });
+</script>

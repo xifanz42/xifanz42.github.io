@@ -1,0 +1,167 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh-cn';
+
+const models = [
+  { name: 'Qwen3-Coder', values: [6.9, 43.8, 54.8] },
+  { name: 'DeepSeek-V3', values: [9.6, 53.4, 56.2] },
+  { name: 'DS-Flash', values: [32.9, 54.8, 54.8] },
+];
+
+const series = [
+  { key: 'direct', color: '#8fa3ab' },
+  { key: 'direct+rag', color: '#9ed0ff' },
+  { key: 'harness', color: '#f4f7f6' },
+];
+
+const W = 520;
+const H = 240;
+const pad = { top: 24, right: 18, bottom: 38, left: 42 };
+const plotW = W - pad.left - pad.right;
+const plotH = H - pad.top - pad.bottom;
+const maxVal = 65;
+const ticks = [0, 20, 40, 60];
+const groupW = plotW / models.length;
+const barW = 28;
+const barGap = 8;
+const clusterW = barW * 3 + barGap * 2;
+const yPos = (val: number) => pad.top + plotH - (val / maxVal) * plotH;
+---
+
+<div class="chart-card glass" data-eval-chart>
+  <div class="chart-copy">
+    <p class="kicker">{isZh ? 'NL2SQL 评测 · EX' : 'NL2SQL EVAL · EX'}</p>
+    <h3>{isZh ? '检索是唯一的数量级增益' : 'Retrieval is the only order-of-magnitude gain'}</h3>
+    <p>
+      {isZh
+        ? '3 个模型 × 3 套系统，共 90 条单轮测试。点击图例可高亮对比单个系统。'
+        : 'Three models × three systems across 90 single-turn cases. Toggle a series to isolate it.'}
+    </p>
+  </div>
+
+  <div class="chart-panel">
+    <div
+      class="chart-controls"
+      role="group"
+      aria-label={isZh ? '切换高亮系统' : 'Highlight system series'}
+    >
+      {series.map((item) => (
+        <button
+          type="button"
+          class="series-toggle"
+          aria-pressed="false"
+          data-series-toggle={item.key}
+        >
+          <i style={`background: ${item.color}`} />
+          {item.key}
+        </button>
+      ))}
+    </div>
+
+    <svg
+      class="chart-svg"
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={
+        isZh
+          ? '按模型对比 SQL 执行匹配率 EX'
+          : 'SQL execution match EX across three models and three systems'
+      }
+    >
+      {ticks.map((tick) => (
+        <g>
+          <line
+            x1={pad.left}
+            x2={W - pad.right}
+            y1={yPos(tick)}
+            y2={yPos(tick)}
+            stroke="rgba(255,255,255,0.14)"
+            stroke-dasharray={tick === 0 ? undefined : '3 4'}
+          />
+          <text
+            x={pad.left - 8}
+            y={yPos(tick) + 4}
+            text-anchor="end"
+            fill="rgba(226,238,242,0.68)"
+            font-size="10"
+            font-family="Geist Mono, monospace"
+          >
+            {tick}%
+          </text>
+        </g>
+      ))}
+
+      {models.map((model, mi) => {
+        const gx = pad.left + mi * groupW + (groupW - clusterW) / 2;
+        return (
+          <g>
+            {model.values.map((val, si) => {
+              const item = series[si];
+              const x = gx + si * (barW + barGap);
+              const y = yPos(val);
+              const h = pad.top + plotH - y;
+              return (
+                <g class="bar-group" data-series-key={item.key}>
+                  <rect x={x} y={y} width={barW} height={Math.max(2, h)} rx="5" fill={item.color} />
+                  <text
+                    x={x + barW / 2}
+                    y={y - 6}
+                    text-anchor="middle"
+                    fill="rgba(245,250,252,0.9)"
+                    font-size="10"
+                    font-family="Geist Mono, monospace"
+                  >
+                    {val}
+                  </text>
+                </g>
+              );
+            })}
+            <text
+              x={pad.left + mi * groupW + groupW / 2}
+              y={H - 12}
+              text-anchor="middle"
+              fill="rgba(235,244,247,0.88)"
+              font-size="11"
+              font-family="Geist Mono, monospace"
+            >
+              {model.name}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-eval-chart]').forEach((chart) => {
+    const buttons = [...chart.querySelectorAll<HTMLButtonElement>('[data-series-toggle]')];
+    const barGroups = [...chart.querySelectorAll<SVGGElement>('.bar-group')];
+    let active: string | null = null;
+
+    const apply = () => {
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.seriesToggle === active));
+      });
+      barGroups.forEach((group) => {
+        const key = group.dataset.seriesKey;
+        group.classList.toggle('is-dim', active !== null && key !== active);
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.seriesToggle;
+        if (!key) return;
+        active = active === key ? null : key;
+        apply();
+      });
+    });
+  });
+</script>

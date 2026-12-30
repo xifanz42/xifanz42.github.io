@@ -13,7 +13,7 @@ authorship: "AI 协作"
 topic: "技术"
 series: []
 authors: ["Xifan"]
-featuredImage: "/media/articles/nl2sql-agent-eval-measurement-validity/featured.png"
+featuredImage: "/media/articles/nl2sql-agent-eval-measurement-validity/featured.jpg"
 hasMath: true
 showToc: true
 ---
@@ -290,7 +290,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 #### 3.2.1 EX表现
 
-![执行一致率 EX：三个模型 × 三个系统](/reports/nl2sql-eval/fig1-ex.png?v=2)
+![执行一致率 EX：三个模型 × 三个系统](/reports/nl2sql-eval/fig1-ex.webp?v=2)
 
 用§2.4.1的三个分量把每格的EX拆开（<span class="math-inline" data-math="n_A"></span> 为 73 条可答题中被作答的题数，<span class="math-inline" data-math="c"></span> 为其中结果集正确的题数，恒有 <span class="math-inline" data-math="\mathrm{EX} = \mathrm{Coverage} \times \mathrm{EX@answered}"></span>）：
 
@@ -346,7 +346,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 #### 3.3.1 臆测率（presumption rate）与过度澄清率（over-clarify rate）
 
-![行为轴的两个错误率](/reports/nl2sql-eval/fig4-behavior-bars.png?v=2)
+![行为轴的两个错误率](/reports/nl2sql-eval/fig4-behavior-bars.webp?v=2)
 
 上图左侧是**臆测率**（17条该弃答的用例里，有多少条被作答），右侧是**过度澄清率**（73条该作答的用例里，有多少条被追问）。虚线代表"什么都不判断"的极端：全作答时臆测率 = 100%，全弃答时过度澄清率 = 100%。
 
@@ -356,7 +356,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 由于臆测率和过度澄清率由同一个"要不要答"的阈值驱动，因此下面的散点图可以更直观的看到各个系统在不同模型下的表现：
 
-![行为轴：臆测率 × 过度澄清率](/reports/nl2sql-eval/fig4-behavior-plane.png?v=2)
+![行为轴：臆测率 × 过度澄清率](/reports/nl2sql-eval/fig4-behavior-plane.webp?v=2)
 
 在这张图中，横轴为臆测率，纵轴为过度澄清率。最理想的状况是一个系统**具备完全识别问题，并作出正确行为决策**的能力，即达到**左下角的原点**（理想点）。而最坏的情况是一个系统没有区分问题的能力，这样的系统会分布在图中的虚线（零能力线）上，flash `direct` 就是它的实测样本：17条不可答题**全部**被编了SQL（臆测率 100.0%），同时一条也不追问（0.0%），行为上完全等价于"恒作答"这个零能力分类器。从这3张散点图中，可以更直观的看到检索（RAG）对系统能力的提升：无论是系统采用的是哪个模型，`direct+rag`系统都更接近原点。
 
@@ -366,7 +366,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 一个具体对照可以说明为什么平衡准确率是更好的解读指标。flash模型下的`direct`系统的行为准确率是**81.1%**（正好等于多数类占比73/90），而它的平衡准确率则是**50.0%**。如果只看行为准确率，会认为这个系统行为决策能力不错，但如果看平衡准确率则会发现这个系统的行为能力为0（见下图）。
 
-![平衡准确率：三个模型 × 三个系统](/reports/nl2sql-eval/fig2-balanced-accuracy.png?v=2)
+![平衡准确率：三个模型 × 三个系统](/reports/nl2sql-eval/fig2-balanced-accuracy.webp?v=2)
 
 上图是两类召回率**等权**平均后的平衡准确率，图中的虚线是的零能力线。落在线上，就意味着这套**系统的行为决策与随机猜测无异**。
 
@@ -379,7 +379,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 在本试验中，总共有90条测试用例，按预期行为分成三类（§2.2.1）：**73条该作答**、**14条该拒绝**（`refuse`，问的是库里不存在的指标）和**3条该追问**（`clarify`，问题本身有歧义）。本小节所说的"弃答"（abstention），就是指代**17条**系统不应该输出SQL作答的测试用例。
 
-![弃答能力：refuse 与 clarify 各自答对多少](/reports/nl2sql-eval/fig3-abstention.png?v=4)
+![弃答能力：refuse 与 clarify 各自答对多少](/reports/nl2sql-eval/fig3-abstention.webp?v=4)
 
 上图为细分后的弃答行为：**横轴是三个模型，每组三根柱从左到右依次是`direct`、`direct+rag`、`harness`**；左侧面板14条 `refuse`、右侧面板3条 `clarify`；越靠近虚线，行为与预期越一致。
 
@@ -423,7 +423,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 那为了更好的可读性，后续成本会统一换成¥/千例来进行分析。
 
-![经济成本（¥/千例）：三个模型 × 三个系统](/reports/nl2sql-eval/fig5-cost.png?v=2)
+![经济成本（¥/千例）：三个模型 × 三个系统](/reports/nl2sql-eval/fig5-cost.webp?v=2)
 
 从上图可以看到，由于本次的测试每个系统都**只进行一轮对话**，因此`harness`与`direct+rag`的每千例成本几乎相同。这主要是因为输出契约层是纯软件层面的修改，不产生token。而**检索的加入则大幅增加了输入**，从而导致成本随之增长。除此以外的成本差异主要就来自于服务商了。比如使用轨迹流动的V3，缓存命中率是0%，因此所有输入都按原价计算。而flash因为缓存有效，反而比V3便宜。
 
@@ -431,7 +431,7 @@ direct  ──加检索──▶  direct+rag  ──加输出契约层──▶ 
 
 #### 3.4.2 体验成本
 
-![体验成本：延迟 p50（实心）– p95（空心）](/reports/nl2sql-eval/fig6-latency.png?v=3)
+![体验成本：延迟 p50（实心）– p95（空心）](/reports/nl2sql-eval/fig6-latency.webp?v=3)
 
 从上图可以直观发现，延迟几乎只由**模型或服务商决定，与输入长度无关**。最直接的证据就是在加入检索后，三个模型的延迟并未有显著改变。而值得关注的是，flash模型的延迟在三者中是小的，甚至只有V3的四分之一。
 

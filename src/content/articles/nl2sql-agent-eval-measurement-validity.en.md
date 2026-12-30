@@ -13,7 +13,7 @@ authorship: "AI-collaborated"
 topic: "Tech"
 series: []
 authors: ["Xifan"]
-featuredImage: "/media/articles/nl2sql-agent-eval-measurement-validity/featured.png"
+featuredImage: "/media/articles/nl2sql-agent-eval-measurement-validity/featured.jpg"
 hasMath: true
 showToc: true
 ---
@@ -290,7 +290,7 @@ From the differences of each metric between `direct+rag` and `harness`:
 
 #### 3.2.1 EX
 
-![Execution match EX: three models × three systems](/reports/nl2sql-eval/en/fig1-ex.png?v=2)
+![Execution match EX: three models × three systems](/reports/nl2sql-eval/en/fig1-ex.webp?v=2)
 
 Using the three components from §2.4.1, each EX cell can be decomposed (<span class="math-inline" data-math="n_A"></span> is the number of answered cases among the 73 answerable, <span class="math-inline" data-math="c"></span> the number of those with a correct result set; it always holds that <span class="math-inline" data-math="\mathrm{EX} = \mathrm{Coverage} \times \mathrm{EX@answered}"></span>):
 
@@ -346,7 +346,7 @@ In the dimensions below we only look at whether the system chose **answer** or *
 
 #### 3.3.1 Presumption Rate and Over-Clarify Rate
 
-![The two error rates on the behavior axis](/reports/nl2sql-eval/en/fig4-behavior-bars.png?v=2)
+![The two error rates on the behavior axis](/reports/nl2sql-eval/en/fig4-behavior-bars.webp?v=2)
 
 The left side of the figure is the **presumption rate** (of the 17 cases that should be declined, how many were answered), and the right side is the **over-clarify rate** (of the 73 cases that should be answered, how many were questioned). The dashed line represents the "judge nothing" extreme: answer everything gives a presumption rate of 100%, decline everything gives an over-clarify rate of 100%.
 
@@ -356,7 +356,7 @@ From the system's point of view, adding retrieval clearly helps. Which side it i
 
 Because the presumption rate and the over-clarify rate are driven by the same "should I answer" threshold, the scatter plot below shows each system under each model more directly:
 
-![Behavior axis: presumption rate × over-clarify rate](/reports/nl2sql-eval/en/fig4-behavior-plane.png?v=2)
+![Behavior axis: presumption rate × over-clarify rate](/reports/nl2sql-eval/en/fig4-behavior-plane.webp?v=2)
 
 In this plot the x-axis is the presumption rate and the y-axis the over-clarify rate. The ideal outcome is a system with **complete question recognition and correct behavior decisions**, i.e. the **origin at the bottom left** (the ideal point). The worst case is a system with no ability to tell questions apart, which lands on the dashed line in the figure (the zero-ability line). flash `direct` is the measured sample of exactly that: all 17 unanswerable cases were turned into SQL (presumption rate 100.0%), while not one was questioned (0.0%), so behaviorally it is fully equivalent to "always answer", a zero-ability classifier. From these 3 scatter plots, retrieval's (RAG's) improvement to system ability is more visible: whichever model a system uses, the `direct+rag` system is closer to the origin.
 
@@ -366,7 +366,7 @@ Now let us look at the three systems' output from the angle of policy accuracy. 
 
 A concrete comparison shows why balanced accuracy is the better metric to read. Under the flash model, the `direct` system's policy accuracy is **81.1%** (exactly the majority-class share, 73/90), while its balanced accuracy is **50.0%**. Reading only policy accuracy, one would think the system's behavior decisions were decent; reading balanced accuracy, one sees that the system's behavior ability is 0 (see the figure).
 
-![Balanced accuracy: three models × three systems](/reports/nl2sql-eval/en/fig2-balanced-accuracy.png?v=2)
+![Balanced accuracy: three models × three systems](/reports/nl2sql-eval/en/fig2-balanced-accuracy.webp?v=2)
 
 The figure is the balanced accuracy after averaging the two class recalls with **equal weight**; the dashed line is the zero-ability line. Landing on the line means **the system's behavior decisions are no better than random guessing**.
 
@@ -380,7 +380,7 @@ Combining balanced accuracy with the presumption rate and over-clarify rate abov
 
 In this experiment there are 90 test cases in total, split by expected behavior into three kinds (§2.2.1): **73 that should be answered**, **14 that should be refused** (`refuse`, asking about metrics that do not exist in the database) and **3 that should be clarified** (`clarify`, the question itself being ambiguous). What this subsection calls "abstention" refers to the **17** test cases where the system should not output SQL.
 
-![Abstention ability: how many of refuse and clarify are answered correctly](/reports/nl2sql-eval/en/fig3-abstention.png?v=4)
+![Abstention ability: how many of refuse and clarify are answered correctly](/reports/nl2sql-eval/en/fig3-abstention.webp?v=4)
 
 The figure shows abstention behavior in detail: **the x-axis is the three models, and in each group the three bars from left to right are `direct`, `direct+rag`, `harness`**; the left panel is the 14 `refuse` cases and the right panel the 3 `clarify` cases; the closer to the dashed line, the more the behavior matches the expectation.
 
@@ -428,7 +428,7 @@ Start with the detailed table, where:
 
 For readability, costs below are reported uniformly in CNY per 1k cases.
 
-![Economic cost (CNY / 1k cases): three models × three systems](/reports/nl2sql-eval/en/fig5-cost.png?v=2)
+![Economic cost (CNY / 1k cases): three models × three systems](/reports/nl2sql-eval/en/fig5-cost.webp?v=2)
 
 The figure shows that, because each system runs **only a single turn** in this test, `harness` and `direct+rag` cost almost the same per 1k cases. The main reason is that the output contract layer is a purely software-side change and produces no tokens. **Adding retrieval greatly increases the input**, which is what drives cost up. Beyond that, the remaining cost differences come mainly from the provider. For example, V3 on SiliconFlow has a 0% cache hit rate, so all its input is billed at full price. And flash, because caching works, is actually cheaper than V3.
 
@@ -436,7 +436,7 @@ In summary, the most expensive of the three is the `harness` system on V3, at CN
 
 #### 3.4.2 Experience Cost
 
-![Experience cost: latency p50 (solid) and p95 (hollow)](/reports/nl2sql-eval/en/fig6-latency.png?v=3)
+![Experience cost: latency p50 (solid) and p95 (hollow)](/reports/nl2sql-eval/en/fig6-latency.webp?v=3)
 
 The figure shows directly that latency is set almost entirely by the **model or provider, and is unrelated to input length**. The clearest evidence is that after adding retrieval, none of the three models' latency changed noticeably. What is worth noting is that flash's latency is the smallest of the three, only a quarter of V3's.
 

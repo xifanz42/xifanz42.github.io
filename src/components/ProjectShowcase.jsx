@@ -5,7 +5,7 @@ const PROJECT_DATA = {
     id: 'nl2sql',
     stageLabel: 'nl2sql_agent',
     title: 'NL2SQL Agent',
-    image: '/img/nl2sql/cover.png',
+    image: '/img/nl2sql/cover.jpg',
     github: 'https://github.com/xifanz42/nl2sql_agent',
     next: 'leadx',
     en: {
@@ -57,7 +57,7 @@ const PROJECT_DATA = {
     id: 'leadx',
     stageLabel: 'leadx',
     title: 'LeadX',
-    image: '/img/leadx/demo-cover.png',
+    image: '/img/leadx/demo-cover.jpg',
     github: null,
     next: 'nl2sql',
     en: {

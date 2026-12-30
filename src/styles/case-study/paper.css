@@ -1,0 +1,226 @@
+/* ---- LeadX inline full write-up (light prose components) ---- */
+.leadx-page .paper-head .chip {
+  display: inline-flex;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(14, 32, 38, 0.6);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+.leadx-page .a-next .btn-dark {
+  cursor: pointer;
+}
+
+.leadx-page .paper-prose figure {
+  max-width: 100%;
+  margin: 2em auto 2.4em;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.leadx-page .paper-prose figure.carousel-slide {
+  margin: 0;
+}
+
+.leadx-page .paper-prose figure.carousel-slide img {
+  border-radius: 12px;
+}
+
+.leadx-page .paper-prose .fig-zoom {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.leadx-page .paper-prose .keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 1.4em;
+}
+
+.leadx-page .paper-prose .keyword-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(20, 48, 58, 0.16);
+  border-radius: 999px;
+  background: #f3f7f6;
+  color: var(--ink-d2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.leadx-page .paper-prose .lead-callout {
+  margin: 0 auto 1.4em;
+  padding: 18px 22px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 14px;
+  background: #f3f7f6;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.5;
+}
+
+.leadx-page .paper-prose .role-badge {
+  display: inline-block;
+  margin-bottom: 0.8em;
+  padding: 4px 12px;
+  border: 1px solid rgba(21, 127, 122, 0.35);
+  border-radius: 999px;
+  background: rgba(21, 127, 122, 0.08);
+  color: #0f5753;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.leadx-page .paper-prose .prose-video {
+  width: 100%;
+  margin: 1.2em auto;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 16px;
+  background: #0b1c22;
+}
+
+.leadx-page .paper-prose .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 1.4em auto;
+  max-width: 100%;
+}
+
+.leadx-page .paper-prose .feature-card {
+  padding: 18px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 14px;
+  background: #f3f7f6;
+}
+
+.leadx-page .paper-prose .feature-card h4 {
+  margin: 0 0 8px;
+  color: var(--ink-d);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.leadx-page .paper-prose .feature-card p {
+  margin: 0;
+  color: var(--ink-d2);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.leadx-page .paper-prose .stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 1.4em auto;
+  max-width: 100%;
+}
+
+.leadx-page .paper-prose .stat-card {
+  padding: 18px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.leadx-page .paper-prose .stat-card strong {
+  display: block;
+  color: var(--ink-d);
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.leadx-page .paper-prose .stat-card .stat-label {
+  display: block;
+  margin: 4px 0 6px;
+  color: #0f5753;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.leadx-page .paper-prose .stat-card small {
+  display: block;
+  color: #5b737b;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.leadx-page .paper-prose .gallery-carousel {
+  margin: 1.5em auto;
+  padding: 14px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 16px;
+  background: #f3f7f6;
+}
+
+.leadx-page .paper-prose .carousel-track {
+  margin: 0;
+}
+
+.leadx-page .paper-prose .carousel-slide img {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+}
+
+.leadx-page .paper-prose .carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.leadx-page .paper-prose .carousel-btn {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(20, 48, 58, 0.2);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-d);
+  cursor: pointer;
+}
+
+.leadx-page .paper-prose .carousel-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.leadx-page .paper-prose .carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 48, 58, 0.18);
+  cursor: pointer;
+}
+
+.leadx-page .paper-prose .carousel-dot.is-active {
+  background: #12262c;
+  transform: scale(1.2);
+}
+

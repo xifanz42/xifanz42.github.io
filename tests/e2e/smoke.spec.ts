@@ -113,6 +113,39 @@ test('search filters content and links to canonical work pages', async ({ page }
   await expect(firstResult).toHaveAttribute('href', '/work/leadx/');
 });
 
+test('evaluation chart series toggle dims the other series', async ({ page }) => {
+  await blockExternalRequests(page);
+  await page.goto('/');
+
+  const toggle = page.locator('.series-toggle').first();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.bar-group.is-dim')).toHaveCount(6);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.bar-group.is-dim')).toHaveCount(0);
+});
+
+for (const route of ['/work/leadx/', '/work/nl2sql/']) {
+  test(`${route} reveals the inline paper and enhances figures`, async ({ page }) => {
+    await blockExternalRequests(page);
+    await page.goto(route);
+
+    const grid = page.locator('.paper-grid');
+    await expect(grid).toBeHidden();
+    await page.locator('[data-open-writeup]').first().click();
+    await expect(grid).toBeVisible();
+
+    const figure = page.locator('.paper-prose .fig-zoom').first();
+    await expect(figure).toBeAttached();
+    await figure.click();
+    await expect(page.locator('dialog.zoom')).toHaveAttribute('open', '');
+    await page.locator('dialog.zoom .close').click();
+    await expect(page.locator('dialog.zoom')).not.toHaveAttribute('open', '');
+  });
+}
+
 test.describe('mobile viewport', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

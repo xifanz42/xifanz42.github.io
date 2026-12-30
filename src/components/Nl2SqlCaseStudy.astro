@@ -2,8 +2,9 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import PaperReader from './PaperReader.astro';
 import { altLang, withLang, type Lang } from '../lib/site';
-import '../styles/leadx.css';
+import '../styles/case-study.css';
 import { nl2sqlCaseStudyCopy } from '../data/copy/nl2sqlCaseStudy';
 
 interface Props {
@@ -17,9 +18,9 @@ const altPath = withLang(altLang(lang), '/work/nl2sql/');
 const paperToc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 const assets = {
-  poster: '/img/nl2sql/cover.png',
+  poster: '/img/nl2sql/cover.jpg',
   video: '/video/nl2sql-demo.mp4',
-  arch: isZh ? '/img/nl2sql/system_arch_zh-cn.png' : '/img/nl2sql/system_arch_en.png',
+  arch: isZh ? '/img/nl2sql/system_arch_zh-cn.webp' : '/img/nl2sql/system_arch_en.webp',
 };
 
 const copy = nl2sqlCaseStudyCopy[lang];
@@ -405,50 +406,15 @@ const questions = isZh
         </div>
       </div>
 
-      <div class="paper-head wrap" id="nl2sql-paper" hidden>
-        <p class="label chip">{copy.paperChip}</p>
-      </div>
-
-      <div class="paper-grid wrap" id="nl2sql-paper-grid" hidden>
-        <nav class="toc glass light paper-toc" aria-label={copy.contents}>
-          <p class="label">{copy.contents}</p>
-          <ol class="toc-list">
-            {paperToc.map((h) => (
-              <li class:list={[h.depth === 3 && 'toc-sub']}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <details class="toc-m glass light paper-toc">
-          <summary>{copy.contents}</summary>
-          <ol class="toc-list">
-            {paperToc.map((h) => (
-              <li class:list={[h.depth === 3 && 'toc-sub']}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ol>
-        </details>
-
-        <article class="prose paper-prose glass light" id="nl2sql-paper-prose">
-          <slot name="paper" />
-        </article>
-      </div>
-
-      <dialog
-        class="zoom"
-        id="nl2sql-zoom"
-        tabindex="-1"
-        aria-label={isZh ? '图片预览' : 'Figure preview'}
+      <PaperReader
+        prefix="nl2sql"
+        tocLabel={copy.contents}
+        paperChip={copy.paperChip}
+        toc={paperToc}
+        isZh={isZh}
       >
-        <button class="close" type="button" aria-label={isZh ? '关闭' : 'Close'}>
-          ×
-        </button>
-        <img alt="" />
-        <p class="zoom-cap"></p>
-      </dialog>
+        <slot name="paper" slot="paper" />
+      </PaperReader>
     </article>
 
     <SiteFooter lang={lang} />
@@ -456,7 +422,6 @@ const questions = isZh
 </SiteLayout>
 
 <script>
-  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Animated stats counters.
@@ -640,135 +605,4 @@ const questions = isZh
       }
     });
   });
-
-  // Full write-up: reveal inline (same reading system as the article page).
-  const writeUpHead = document.querySelector<HTMLElement>('#nl2sql-paper');
-  const writeUpGrid = document.querySelector<HTMLElement>('#nl2sql-paper-grid');
-  const writeUpProse = document.querySelector<HTMLElement>('#nl2sql-paper-prose');
-  const readbar = document.querySelector<HTMLElement>('.nl2sql-page .readbar i');
-  const writeUpLinks = [
-    ...document.querySelectorAll<HTMLAnchorElement>('#nl2sql-paper-grid .paper-toc .toc-list a'),
-  ];
-
-  const openWriteUp = () => {
-    if (!writeUpHead || !writeUpGrid) return;
-    writeUpHead.hidden = false;
-    writeUpGrid.hidden = false;
-    requestAnimationFrame(() => {
-      writeUpHead.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-    });
-  };
-  document.querySelectorAll<HTMLButtonElement>('[data-open-writeup]').forEach((button) => {
-    button.addEventListener('click', openWriteUp);
-  });
-
-  if (writeUpProse) {
-    writeUpProse.querySelectorAll('img').forEach((img) => {
-      if (img.closest('.fig-zoom') || img.closest('[data-carousel]')) return;
-      const alt = img.getAttribute('alt') || '';
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'fig-zoom';
-      button.setAttribute('aria-label', `${zh ? '放大' : 'Enlarge'}: ${alt || 'figure'}`);
-      const existingFigure = img.closest('figure');
-      let figure: HTMLElement;
-      if (existingFigure) {
-        figure = existingFigure;
-        figure.insertBefore(button, figure.firstChild);
-      } else {
-        figure = document.createElement('figure');
-        const parent = img.parentElement;
-        if (parent && parent.tagName === 'P' && !(parent.textContent || '').trim()) {
-          parent.replaceWith(figure);
-        } else {
-          img.replaceWith(figure);
-        }
-        figure.appendChild(button);
-      }
-      button.appendChild(img);
-      img.setAttribute('loading', 'lazy');
-      img.setAttribute('decoding', 'async');
-      img.removeAttribute('fetchpriority');
-      if (alt && !figure.querySelector('figcaption')) {
-        const caption = document.createElement('figcaption');
-        caption.textContent = alt;
-        figure.appendChild(caption);
-      }
-    });
-
-    writeUpProse.querySelectorAll('table').forEach((table) => {
-      if (table.closest('.tbl')) return;
-      const wrapper = document.createElement('div');
-      wrapper.className = 'tbl';
-      wrapper.setAttribute('tabindex', '0');
-      table.replaceWith(wrapper);
-      wrapper.appendChild(table);
-    });
-
-    writeUpProse.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
-      const href = link.getAttribute('href') || '';
-      if (href.startsWith('#')) return;
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noreferrer');
-      try {
-        link.href = new URL(href, window.location.origin).href;
-      } catch (_) {}
-    });
-  }
-
-  const zoomDialog = document.querySelector<HTMLDialogElement>('#nl2sql-zoom');
-  const zoomImg = zoomDialog?.querySelector<HTMLImageElement>('img');
-  const zoomCap = zoomDialog?.querySelector<HTMLElement>('.zoom-cap');
-  document.addEventListener('click', (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
-      '.nl2sql-page .fig-zoom'
-    );
-    if (!button) return;
-    const img = button.querySelector<HTMLImageElement>('img');
-    if (!img || !zoomDialog || !zoomImg) return;
-    event.preventDefault();
-    zoomImg.src = img.currentSrc || img.src;
-    zoomImg.alt = img.alt || '';
-    if (zoomCap) zoomCap.textContent = img.alt || '';
-    zoomDialog.showModal();
-    zoomDialog.focus();
-  });
-  zoomDialog?.addEventListener('click', (event) => {
-    if (event.target === zoomDialog) zoomDialog.close();
-  });
-  zoomDialog
-    ?.querySelector<HTMLButtonElement>('.close')
-    ?.addEventListener('click', () => zoomDialog?.close());
-
-  let paperFrame = 0;
-  const updatePaperReading = () => {
-    paperFrame = 0;
-    let progress = 0;
-    const visible = writeUpProse && writeUpGrid && !writeUpGrid.hidden;
-    if (visible && writeUpProse) {
-      const rect = writeUpProse.getBoundingClientRect();
-      const total = rect.height - window.innerHeight * 0.6;
-      progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, total)));
-    }
-    if (readbar) readbar.style.transform = `scaleX(${progress})`;
-
-    let active = '';
-    if (visible && writeUpProse) {
-      for (const heading of writeUpProse.querySelectorAll<HTMLElement>('h2[id], h3[id]')) {
-        if (heading.getBoundingClientRect().top < window.innerHeight * 0.3) active = heading.id;
-        else break;
-      }
-    }
-    writeUpLinks.forEach((link) => {
-      if (active && link.getAttribute('href') === `#${active}`)
-        link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  const schedulePaperReading = () => {
-    if (!paperFrame) paperFrame = requestAnimationFrame(updatePaperReading);
-  };
-  window.addEventListener('scroll', schedulePaperReading, { passive: true });
-  window.addEventListener('resize', schedulePaperReading);
-  updatePaperReading();
 </script>

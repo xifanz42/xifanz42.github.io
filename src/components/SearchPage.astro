@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
-import SearchBox from './SearchBox.jsx';
+import SearchBox from './SearchBox.astro';
 import { altLang, withLang, type Lang } from '../lib/site';
 
 interface Props {
@@ -37,7 +37,7 @@ const indexUrl = isZh ? '/zh-cn/index.json' : '/index.json';
       </p>
     </section>
 
-    <SearchBox client:load lang={lang} indexUrl={indexUrl} />
+    <SearchBox lang={lang} indexUrl={indexUrl} />
 
     <SiteFooter lang={lang} />
   </main>

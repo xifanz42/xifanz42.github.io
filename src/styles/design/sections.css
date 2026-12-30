@@ -1,0 +1,833 @@
+/* ---- Chinese typography: Noto Serif SC display + tamed CJK scale ---- */
+html[lang='zh-CN'] {
+  --serif: 'Crimson Pro', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --sans: 'Inter', 'Noto Sans SC', 'MiSans', 'PingFang SC', sans-serif;
+  --mono: 'Geist Mono', 'Noto Sans SC', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[lang='zh-CN'] .story-hero h1 {
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.16;
+  letter-spacing: 0;
+}
+
+html[lang='zh-CN'] .story-panel h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+html[lang='zh-CN'] .story-deck,
+html[lang='zh-CN'] .story-panel .cs-lead {
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+html[lang='zh-CN'] .story-panel .cs-big {
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.35;
+}
+
+html[lang='zh-CN'] .story-footnote {
+  font-size: 12px;
+}
+
+html[lang='zh-CN'] .story-nav > p {
+  font-size: 11.5px;
+}
+
+html[lang='zh-CN'] .story-nav a {
+  font-size: 13px;
+}
+
+html[lang='zh-CN'] .paper-prose.glass.light {
+  font-size: 16.5px;
+  line-height: 1.9;
+}
+
+html[lang='zh-CN'] .paper-prose h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.25;
+}
+
+html[lang='zh-CN'] .paper-prose h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+html[lang='zh-CN'] .paper-prose h4 {
+  font-size: 17px;
+}
+
+html[lang='zh-CN'] .paper-prose blockquote {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+html[lang='zh-CN'] .paper-prose details.tldr-accordion .accordion-body,
+html[lang='zh-CN'] .paper-prose details.tldr-accordion ul {
+  font-size: 15.5px;
+}
+
+html[lang='zh-CN'] .paper-grid .toc-list a,
+html[lang='zh-CN'] .cs-toc-list a {
+  font-size: 13px;
+}
+
+html[lang='zh-CN'] .paper-grid .toc-list .toc-sub a {
+  font-size: 12px;
+}
+
+html[lang='zh-CN'] .cs-sub {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
+}
+
+html[lang='zh-CN'] .cs-h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+}
+
+html[lang='zh-CN'] .cs-h3 {
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.3;
+}
+
+html[lang='zh-CN'] .cs-lead {
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+html[lang='zh-CN'] .cs-quote {
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+html[lang='zh-CN'] .cs-big {
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.35;
+}
+
+html[lang='zh-CN'] .cs-stats span {
+  font-size: 13px;
+}
+
+html[lang='zh-CN'] .lesson-t {
+  font-size: 24px;
+}
+
+html[lang='zh-CN'] .gap-card p {
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.25;
+}
+
+html[lang='zh-CN'] .a-next-title {
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.25;
+}
+
+html[lang='zh-CN'] .fnote,
+html[lang='zh-CN'] .hind-t {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+/* ---- About page: unified light glass cards ---- */
+.about-page .about-wrap {
+  max-width: 860px;
+}
+
+.about-page .about-card {
+  margin-bottom: 24px;
+  padding: clamp(28px, 4.5vw, 56px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  background: rgba(252, 253, 252, 0.86) !important;
+  color: var(--ink-d);
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 30px 70px -40px rgba(20, 60, 80, 0.45);
+}
+
+.about-page .about-head .chip.light {
+  margin-bottom: 16px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+
+.about-page .about-head h1 {
+  margin: 12px 0 12px;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.about-page .about-head .lead {
+  max-width: 680px;
+  margin: 0;
+  color: var(--ink-d2);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.about-page .about-prose > * {
+  max-width: 720px;
+}
+
+.about-page .about-prose h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.about-page .about-prose h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.about-page .about-prose li strong {
+  color: var(--ink-d);
+  font-weight: 500;
+}
+
+.about-page .about-contact .label {
+  margin: 0 0 20px;
+  color: var(--ink-d2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-page .about-mail {
+  display: inline-block;
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--ink-d), var(--ink-d));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 46px);
+  font-weight: 300;
+  line-height: 1.15;
+  text-decoration: none;
+  word-break: break-all;
+  transition: background-size 0.5s;
+}
+
+.about-page .about-mail:hover {
+  background-size: 100% 1px;
+}
+
+.about-page .about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.about-page .about-actions .btn-dark,
+.about-page .about-actions .btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.25s, background 0.25s;
+}
+
+.about-page .about-actions .btn-dark {
+  border: 0;
+  background: var(--ink-d);
+  color: #fff;
+}
+
+.about-page .about-actions .btn-dark:hover {
+  background: #0c222a;
+  transform: translateY(-1px);
+}
+
+.about-page .about-actions .btn-glass {
+  border: 1px solid rgba(20, 48, 58, 0.25);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink-d);
+}
+
+.about-page .about-actions .btn-glass:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+html[lang='zh-CN'] .about-page .about-head h1 {
+  font-size: clamp(34px, 3.8vw, 48px);
+  line-height: 1.15;
+}
+
+html[lang='zh-CN'] .about-page .about-head .lead {
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+  .about-page .about-card {
+    padding: 24px 20px;
+  }
+  .about-page .about-mail {
+    font-size: clamp(22px, 6.5vw, 32px);
+  }
+}
+
+/* ---- About page: statement, sections, scroll-drawn journey ---- */
+.about-page .about-statement-title {
+  margin: 0 0 20px;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 300;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.about-page .about-statement p,
+.about-page .about-section p {
+  max-width: 700px;
+  margin: 0 0 1.1em;
+  color: var(--ink-d2);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.about-page .about-statement p:last-child,
+.about-page .about-section p:last-child {
+  margin-bottom: 0;
+}
+
+.about-page .about-section h2,
+.about-page .about-journey h2 {
+  margin: 0 0 18px;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+html[lang='zh-CN'] .about-page .about-statement-title {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.35;
+}
+
+html[lang='zh-CN'] .about-page .about-statement p,
+html[lang='zh-CN'] .about-page .about-section p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.about-page .about-journey .jr {
+  --drawn: 1;
+  position: relative;
+  padding: 12px 0 8px;
+}
+
+.about-page .jr__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 44px;
+  transform: translateX(-50%);
+  clip-path: inset(0 0 calc((1 - var(--drawn, 1)) * 100%) 0);
+  pointer-events: none;
+  color: var(--ink-d);
+}
+
+.about-page .jr__line svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.about-page .jr__line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2px;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.about-page .jr__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-page .jr__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 clamp(16px, 3vw, 40px);
+  padding: 34px 0;
+}
+
+.about-page .jr__dot {
+  grid-area: 1 / 2;
+  justify-self: center;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid var(--ink-d);
+  border-radius: 50%;
+  background: #fbfdfc;
+  transition: background-color 0.3s ease, transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.42s ease;
+}
+
+.about-page .jr__stop.is-reached .jr__dot {
+  background: var(--ink-d);
+  box-shadow: 0 0 0 6px rgba(47, 127, 184, 0.14);
+  transform: scale(1.16);
+}
+
+.about-page .jr__art {
+  grid-area: 1 / 1;
+  justify-self: end;
+  width: 100%;
+  max-width: 280px;
+  color: #2b5f7a;
+  opacity: 0.45;
+  transform: scale(0.96) translateY(8px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-page .jr__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-page .jr__text {
+  grid-area: 1 / 3;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  opacity: 0.4;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-page .jr__item--r .jr__art {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.about-page .jr__item--r .jr__text {
+  grid-column: 1;
+  justify-items: end;
+  text-align: right;
+}
+
+.about-page .jr__stop.is-reached .jr__art,
+.about-page .jr__stop.is-reached .jr__text {
+  opacity: 1;
+  transform: none;
+}
+
+.about-page .jr__org {
+  color: #0f5753;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-page .jr__area {
+  margin: 2px 0;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 31px);
+  font-weight: 400;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.about-page .jr__what {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--ink-d2);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+html[lang='zh-CN'] .about-page .jr__area {
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.35;
+}
+
+html[lang='zh-CN'] .about-page .jr__what {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  .about-page .jr__line {
+    left: 16px;
+    transform: none;
+  }
+  .about-page .jr__stop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 26px 0 26px 56px;
+  }
+  .about-page .jr__dot {
+    position: absolute;
+    top: 32px;
+    left: 5px;
+    grid-area: auto;
+  }
+  .about-page .jr__art,
+  .about-page .jr__item--r .jr__art {
+    grid-column: 1;
+    grid-area: auto;
+    justify-self: start;
+    max-width: 220px;
+  }
+  .about-page .jr__text,
+  .about-page .jr__item--r .jr__text {
+    grid-column: 1;
+    grid-area: auto;
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+/* ---- Journey page: sketch-style illustrations ---- */
+.journey-page .jr-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.journey-page .jr__art {
+  color: #245c86;
+}
+
+.journey-page .jr__art svg {
+  filter: url(#jr-ink);
+  mix-blend-mode: multiply;
+}
+
+/* ---- Journey page: dark about background + end curl ---- */
+.bgs.dark-bg .bg-about {
+  background-image:
+    linear-gradient(180deg, rgba(8, 22, 29, 0.58) 0%, rgba(8, 22, 29, 0.72) 100%),
+    url('/art/about-me.webp');
+}
+
+.about-page.journey-page .cs-head {
+  padding-bottom: 40px;
+}
+
+.about-page.journey-page .journey-wrap {
+  max-width: 904px;
+  padding-bottom: 64px;
+}
+
+.about-page.journey-page .jr__line {
+  bottom: var(--end-h, 200px);
+}
+
+.about-page.journey-page .jr {
+  --end-h: 200px;
+  padding: 8px 0 0;
+}
+
+.about-page .jr__end {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: var(--end-h, 200px);
+}
+
+.about-page .jr__curl {
+  flex: none;
+  width: 132px;
+  height: 124px;
+  color: #245c86;
+  overflow: visible;
+  filter: url(#jr-ink);
+  mix-blend-mode: multiply;
+}
+
+.about-page .jr__curl path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1px;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.about-page .jr__curl-circle {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: 50%;
+  transform: scale(0);
+  transition: transform 0.52s cubic-bezier(0.2, 0.7, 0.2, 1) 1.05s;
+}
+
+.about-page .jr__end.is-reached .jr__curl path {
+  stroke-dashoffset: 0;
+}
+
+.about-page .jr__end.is-reached .jr__curl-circle {
+  transform: scale(1);
+}
+
+.about-page .jr__end-text {
+  margin: 12px 0 0;
+  color: var(--ink-d);
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-style: italic;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease 1.2s, transform 0.6s ease 1.2s;
+}
+
+.about-page .jr__end.is-reached .jr__end-text {
+  opacity: 1;
+  transform: none;
+}
+
+.about-page.journey-page .cs-title {
+  font-size: clamp(56px, 8vw, 112px);
+}
+
+html[lang='zh-CN'] .about-page.journey-page .cs-title {
+  font-size: clamp(44px, 6vw, 80px);
+  line-height: 1.1;
+}
+
+/* Journey card: match the article/project glass card material */
+.about-page.journey-page .about-card {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: var(--radius-lg);
+  background: var(--glass-light) !important;
+  backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 26px 65px -32px rgba(20, 60, 80, 0.38);
+}
+
+/* ---- Journey page: match Projects/Articles list page config ---- */
+.journey-page .page-hero {
+  margin-bottom: 24px;
+}
+
+.journey-page .journey-card {
+  width: 100%;
+  padding: clamp(28px, 4.5vw, 56px);
+}
+
+.journey-page .jr__line {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.journey-page .jr__line path {
+  opacity: 0.8;
+}
+
+.journey-page .jr__dot {
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(16, 38, 46, 0.35);
+}
+
+.journey-page .jr__stop.is-reached .jr__dot {
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(169, 215, 255, 0.2);
+}
+
+.journey-page .jr__art {
+  color: #a9d7ff;
+  opacity: 0.5;
+}
+
+.journey-page .jr__art svg {
+  filter: url(#jr-ink);
+  mix-blend-mode: normal;
+}
+
+.journey-page .jr__stop.is-reached .jr__art {
+  opacity: 0.95;
+}
+
+.journey-page .jr__text {
+  opacity: 0.35;
+}
+
+.journey-page .jr__org {
+  color: var(--accent);
+}
+
+.journey-page .jr__area {
+  color: #fff;
+}
+
+.journey-page .jr__what {
+  color: var(--ink-2);
+}
+
+.journey-page .jr__curl {
+  color: #a9d7ff;
+}
+
+.journey-page .jr__end-text {
+  color: #fff;
+}
+
+.journey-page .journey-card:hover {
+  transform: none;
+  border-color: var(--line);
+  background: var(--glass);
+}
+
+/* ---- Journey page: Why? pill + explanation bubble ---- */
+.journey-page .jr__item {
+  position: relative;
+}
+
+.journey-page .jr__move {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 26px 0 4px;
+}
+
+.journey-page .jr__why {
+  padding: 8px 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(16, 38, 46, 0.45);
+  color: #fff;
+  cursor: help;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.journey-page .jr__why:hover,
+.journey-page .jr__why:focus-visible,
+.journey-page .jr__move.is-open .jr__why {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink-d);
+  transform: scale(1.05);
+}
+
+.journey-page .jr__bubble {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 86px);
+  width: min(330px, 31vw);
+  margin: 0;
+  padding: 15px 18px;
+  border: 1px solid rgba(20, 48, 58, 0.16);
+  border-radius: 16px;
+  background: #fbfdfc;
+  color: var(--ink-d);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(-8px) scale(0.96);
+  transform-origin: 0 50%;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.22s;
+}
+
+.journey-page .jr__item--r .jr__bubble {
+  left: auto;
+  right: calc(50% + 86px);
+  text-align: right;
+  transform-origin: 100% 50%;
+  transform: translateY(-50%) translateX(8px) scale(0.96);
+}
+
+.journey-page .jr__move.is-open .jr__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+  transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+}
+
+.journey-page .jr__move.is-open .jr__bubble {
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  .journey-page .jr__move {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px 0 0 56px;
+  }
+  .journey-page .jr__bubble,
+  .journey-page .jr__item--r .jr__bubble {
+    position: static;
+    display: none;
+    width: 100%;
+    max-width: 340px;
+    text-align: left;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .journey-page .jr__move.is-open .jr__bubble {
+    display: block;
+    transform: none;
+  }
+}
+
+/* ---- Journey: start point / line-curl connection & unified color ---- */
+.journey-page .jr__line {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.journey-page .jr__curl {
+  color: rgba(255, 255, 255, 0.78);
+  mix-blend-mode: normal;
+}
+
+.journey-page .jr__line path,
+.journey-page .jr__curl path {
+  stroke-width: 3.2px;
+}
+
+/* Why pill sits after its stop, before the next one */
+.journey-page .jr__move {
+  padding: 6px 0 18px;
+}
+

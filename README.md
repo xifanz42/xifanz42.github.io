@@ -47,7 +47,7 @@ Run from the repository root:
 │   ├── layouts/SiteLayout.astro  # Head, theme, analytics, global scripts
 │   ├── lib/                      # Site config, feeds, URL helpers
 │   ├── pages/                    # Routes (English at /, Chinese under /zh-cn/)
-│   └── styles/                   # design.css (global), leadx.css (case studies)
+│   └── styles/                   # design.css + design/*, case-study.css + case-study/*
 ├── tests/
 │   ├── e2e/                      # Playwright smoke tests
 │   └── unit/                     # Vitest unit tests

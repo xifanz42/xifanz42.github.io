@@ -1,0 +1,168 @@
+/* ---- NL2SQL case study ---- */
+.leadx-page.nl2sql-page .cs-panel .role-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.leadx-page.nl2sql-page .cs-panel .role-panel[hidden],
+.leadx-page.nl2sql-page .dict-column[hidden],
+.leadx-page.nl2sql-page .dict-row[hidden] {
+  display: none !important;
+}
+
+.leadx-page.nl2sql-page .cs-panel .sql {
+  margin: 0;
+  padding: 16px 18px;
+  border: 0;
+  background: #12262c;
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.leadx-page.nl2sql-page .fbtn {
+  padding: 12px 20px;
+  border: 1.5px dashed rgba(20, 48, 58, 0.4);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink-d);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.leadx-page.nl2sql-page .fbtn:hover {
+  border-color: var(--ink-d);
+}
+
+.leadx-page.nl2sql-page .fbtn.on {
+  border: 1.5px solid #2f7fb8;
+  background: #2f7fb8;
+  color: #fff;
+}
+
+.leadx-page.nl2sql-page .dict-ctl {
+  margin-bottom: 0;
+}
+
+.leadx-page.nl2sql-page .dict-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.leadx-page.nl2sql-page .dict-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leadx-page.nl2sql-page .dict-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #12262c;
+  color: #e6eef0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leadx-page.nl2sql-page .dict-k {
+  color: #a9d8ff;
+  overflow-wrap: anywhere;
+}
+
+.leadx-page.nl2sql-page .dict-v {
+  color: #e6eef0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.leadx-page.nl2sql-page .nl2sql-diagram {
+  margin: 32px 0 0;
+}
+
+.leadx-page.nl2sql-page .nl2sql-diagram .fig-zoom {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(20, 48, 58, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  cursor: zoom-in;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.leadx-page.nl2sql-page .nl2sql-diagram .fig-zoom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 50px -30px rgba(20, 60, 80, 0.5);
+}
+
+.leadx-page.nl2sql-page .nl2sql-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.leadx-page.nl2sql-page .nl2sql-diagram figcaption {
+  margin-top: 12px;
+  color: #5b737b;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.leadx-page.nl2sql-page .lessons.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.leadx-page.nl2sql-page .cs-note a {
+  color: var(--ink-d);
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 48, 58, 0.35);
+  text-underline-offset: 3px;
+}
+
+.leadx-page.nl2sql-page .cs-note a:hover {
+  text-decoration-color: var(--ink-d);
+}
+
+@media (max-width: 1024px) {
+  .leadx-page.nl2sql-page .lessons.three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .leadx-page.nl2sql-page .dict-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .leadx-page.nl2sql-page .dict-ctl {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.leadx-page.nl2sql-page .paper-prose :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.leadx-page.nl2sql-page .paper-prose .repo-card-main {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.leadx-page.nl2sql-page .paper-prose .repo-card-main strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
