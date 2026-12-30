@@ -9,7 +9,7 @@ const PROJECT_DATA = {
     github: 'https://github.com/xifanz42/nl2sql_agent',
     next: 'leadx',
     en: {
-      eyebrow: 'Agent engineering · Personal project',
+      eyebrow: 'Evaluation system · Personal project',
       period: '2025 – now · Python, RAG',
       cardSummary:
         'An agent that asks for clarification before querying when a request is ambiguous. Exploring agent design, evaluation and controlled execution.',
@@ -31,7 +31,7 @@ const PROJECT_DATA = {
       ],
     },
     'zh-cn': {
-      eyebrow: 'Agent 工程 · 个人项目',
+      eyebrow: '评测体系 · 个人项目',
       period: '2025 – 至今 · Python、RAG',
       cardSummary:
         '一个在问题含糊时先追问澄清、再生成查询的 Agent。探索 Agent 设计、评测与可控执行。',

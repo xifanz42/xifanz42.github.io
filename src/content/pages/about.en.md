@@ -18,4 +18,4 @@ That means paying attention to observability and evaluation, checking whether a 
 
 ## Current interests
 
-Applied AI, agent engineering, LLM evaluation, data systems, and the practical work of making AI applications more reliable.
+Data product and analytics engineering: governed data models, data contracts, quality gates, entity and reference data, KPI definitions and telemetry. Alongside that, evaluation systems — golden sets, human adjudication and ablations — for making data tools and LLM-assisted tools measurable and trustworthy.

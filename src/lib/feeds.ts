@@ -97,8 +97,8 @@ export async function buildSearchJson(lang: Lang): Promise<Response> {
       permalink: withLang(lang, '/journey/'),
       summary:
         lang === 'zh-cn'
-          ? '从苏州到阿姆斯特丹、伦敦，再到数据与 AI 产品。'
-          : 'From Suzhou to Amsterdam and London, then into data and AI products.',
+          ? '从苏州到阿姆斯特丹、伦敦，再到数据产品与分析工程。'
+          : 'From Suzhou to Amsterdam and London, then into data product and analytics engineering.',
       tags: [],
       categories: [],
       content: [
@@ -138,8 +138,8 @@ export async function buildSectionRss(
     title: sectionLabel,
     description:
       lang === 'zh-cn'
-        ? '应用型 AI、Agent 工程与数据系统。'
-        : 'Applied AI, agent engineering, and data systems.',
+        ? '受治理的数据模型、数据质量、埋点与评测体系。'
+        : 'Governed data models, data quality, telemetry, and evaluation systems.',
     siteUrl: SITE.url,
     feedUrl,
     lang,

@@ -2,7 +2,7 @@
 title: "Articles"
 key: "articles-index"
 lang: "en"
-description: "Writing and ideas on applied AI, data systems, agent engineering, and learning through building."
+description: "Writing and ideas on data systems, LLM evaluation, analytics engineering, and learning through building."
 ---
 
 Things I've explored, learned, and thought about.

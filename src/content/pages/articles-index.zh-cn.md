@@ -2,7 +2,7 @@
 title: "文章"
 key: "articles-index"
 lang: "zh-cn"
-description: "关于应用型 AI、数据系统、Agent 工程，以及在构建中学习的记录。"
+description: "关于数据系统、LLM 评测、分析工程，以及在构建中学习的记录。"
 ---
 
 记录我探索、学习与思考过的事。

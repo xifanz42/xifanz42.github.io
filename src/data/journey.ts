@@ -42,12 +42,12 @@ export const journeyContent: Record<'en' | 'zh-cn', { endLabel: string; stops: J
       },
       {
         place: 'LeadX',
-        meta: 'Full-stack SaaS and product development',
+        meta: 'Data product engineering · schema, quality, telemetry',
         why: 'Building a Web3 compliance sales intelligence product with a startup team.',
       },
       {
         place: 'NL2SQL Agent',
-        meta: 'Agent engineering and LLM evaluation',
+        meta: 'LLM evaluation and SQL safety',
         why: 'Exploring clarification, controlled query execution, and how to evaluate agent behavior.',
       },
     ],
@@ -86,12 +86,12 @@ export const journeyContent: Record<'en' | 'zh-cn', { endLabel: string; stops: J
       },
       {
         place: 'LeadX',
-        meta: '全栈 SaaS 与产品开发',
+        meta: '数据产品工程 · 模型、质量与埋点',
         why: '与初创团队共同构建 Web3 合规销售情报产品。',
       },
       {
         place: 'NL2SQL Agent',
-        meta: 'Agent 工程与 LLM 评估',
+        meta: 'LLM 评测与 SQL 安全',
         why: '探索需求澄清、可控查询执行，以及如何评估 Agent 行为。',
       },
     ],
